@@ -1,0 +1,13 @@
+# Versions, resources and task scope
+
+[Paper catalogue](../README.md) · [Paper analyses](paper-notes.md) · [Methods and budgets](comparisons.md) · [Tasks and protocols](benchmarks.md) · [Timeline](timeline.md) · [Versions and resources](resources.md)
+
+Paper/PDF links identify primary texts, Code links identify author implementations, and Project links provide research descriptions or literature navigation. The corresponding FFSeg, DA-CoT, MedREAL, WordsToPixels-Survey, IC-Seg and RSReasoner resources are listed as Projects, covering research navigation, data preprocessing and launch configurations. Pinned commits locate versions; external models, data, SDKs and third-party licenses follow the authors' configurations.
+
+The [pinned OMG-LLaVA branch](https://github.com/lxtGH/OMG-Seg/tree/f3b26b609bae919760cd3ccf09c36179bb8624a0) contains the model and two-stage configurations. The OMG-LLaVA branch provides the model and pretraining/instruction-tuning configurations. Each selected configuration uses 1 epoch: per-device batch16 with accumulation2 for pretraining, and batch8 with accumulation2 for tuning. The README launches 8 processes, giving nominal global batches256/128. The model decodes masks from [SEG] hidden states and returns 0.1×Dice and 0.4×mask losses for valid pairs; object-projection supervision uses 10×mean squared error. Compare configuration budgets, paper hardware records and measured runtime costs separately. The root license text uses MIT; the root README declares Apache-2.0 for OMG-LLaVA. Third-party components retain their file-specific terms.
+
+Preprint and formal versions retain their respective titles, author lists and body versions. The STAMP extension is merged into one record. Three ECCV entries inherit recorded official acceptance evidence. Formal-only entries with unknown first submission retain the known publication year. OVCOS-Binding is an index shorthand; OVCamo names the dataset.
+
+Image referring, implicit reasoning, open-vocabulary output, target absence, video propagation, dynamic-prefix targets and volumetric segmentation have different inputs and annotations. Evaluate readable language CoT, mask consistency and factual explanations separately. cIoU/gIoU, J&F, Dice, empty-target accuracy and joint success retain their own denominators.
+
+Mask strings, residual region codes, visual inputs and explicit reasoning tokens measure different budgets. Cached-image queries/s and complete-video FPS describe different workloads. SAM/grounder updates, human clicks, GT boxes/masks and teacher verification belong to the corresponding supervision or feedback conditions.

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Author implementations</title><link rel="stylesheet" href="../style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+nav,header{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}hr{display:none!important}</style></head><body><main><h1 id="author-implementations">Author implementations</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="paper-notes.html">Paper analyses</a> · <a href="comparisons.html">Methods and budgets</a> · <a href="benchmarks.html">Tasks and protocols</a></p>
+<p>Code links identify author research implementations. Pinned revisions and file links locate components; data, models, environments and licenses follow each author's distribution.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Author implementation / pinned revision</th>
+<th>File entry points</th>
+<th>Implementation scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.00692">LISA</a></td>
+<td><a href="https://github.com/dvlab-research/LISA">Code</a> · <a href="https://github.com/dvlab-research/LISA/tree/3cb2d4301f1af4691bd4f3938335ef06e76f155a">3cb2d4301f</a></td>
+<td><a href="https://github.com/dvlab-research/LISA/blob/3cb2d4301f1af4691bd4f3938335ef06e76f155a/train_ds.py">train_ds.py</a> / <a href="https://github.com/dvlab-research/LISA/blob/3cb2d4301f1af4691bd4f3938335ef06e76f155a/model/segment_anything/automatic_mask_generator.py">model/segment_anything/automatic_mask_generator.py</a> / <a href="https://github.com/dvlab-research/LISA/blob/3cb2d4301f1af4691bd4f3938335ef06e76f155a/model/llava/train/llama_flash_attn_monkey_patch.py">model/llava/train/llama_flash_attn_monkey_patch.py</a> / <a href="https://github.com/dvlab-research/LISA/blob/3cb2d4301f1af4691bd4f3938335ef06e76f155a/model/llava/train/llava_trainer.py">model/llava/train/llava_trainer.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2311.03356">GLaMM</a></td>
+<td><a href="https://github.com/mbzuai-oryx/groundingLMM">Code</a> · <a href="https://github.com/mbzuai-oryx/groundingLMM/tree/1454b456cdd9ae9731915d2b79e9ff3553c3224a">1454b456cd</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2401.10229">OMG-Seg</a></td>
+<td><a href="https://github.com/lxtGH/OMG-Seg">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.14598">PSALM</a></td>
+<td><a href="https://github.com/zamling/PSALM">Code</a> · <a href="https://github.com/zamling/PSALM/tree/d5dbfdad0c9b51e6324f461ab886c28d9fc8e448">d5dbfdad0c</a></td>
+<td><a href="https://github.com/zamling/PSALM/blob/d5dbfdad0c9b51e6324f461ab886c28d9fc8e448/psalm/model/mask_decoder/Mask2Former_Simplify/main.py">psalm/model/mask_decoder/Mask2Former_Simplify/main.py</a> / <a href="https://github.com/zamling/PSALM/blob/d5dbfdad0c9b51e6324f461ab886c28d9fc8e448/psalm/model/mask_decoder/Mask2Former_Simplify/maskformer_train.py">psalm/model/mask_decoder/Mask2Former_Simplify/maskformer_train.py</a> / <a href="https://github.com/zamling/PSALM/blob/d5dbfdad0c9b51e6324f461ab886c28d9fc8e448/psalm/model/mask_decoder/mask_criterion/pretrain_criterion.py">psalm/model/mask_decoder/mask_criterion/pretrain_criterion.py</a> / <a href="https://github.com/zamling/PSALM/blob/d5dbfdad0c9b51e6324f461ab886c28d9fc8e448/scripts/train.sh">scripts/train.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.19389">OMG-LLaVA</a></td>
+<td><a href="https://github.com/lxtGH/OMG-Seg">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2409.10542">SAM4MLLM</a></td>
+<td><a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM">Code</a> · <a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM/tree/4a4df7c50fa5a7f008bedfdd5021d7e018091c9a">4a4df7c50f</a></td>
+<td><a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM/blob/4a4df7c50fa5a7f008bedfdd5021d7e018091c9a/sam4mllm_train.py">sam4mllm_train.py</a> / <a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM/blob/4a4df7c50fa5a7f008bedfdd5021d7e018091c9a/simple_infer.ipynb">simple_infer.ipynb</a> / <a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM/blob/4a4df7c50fa5a7f008bedfdd5021d7e018091c9a/to_chat_format.ipynb">to_chat_format.ipynb</a> / <a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM/blob/4a4df7c50fa5a7f008bedfdd5021d7e018091c9a/data/__init__.py">data/__init__.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2412.14006">InstructSeg</a></td>
+<td><a href="https://github.com/congvvc/InstructSeg">Code</a> · <a href="https://github.com/congvvc/InstructSeg/tree/01343144fc0797fa4114b28100325e3babe809e2">01343144fc</a></td>
+<td><a href="https://github.com/congvvc/InstructSeg/blob/01343144fc0797fa4114b28100325e3babe809e2/instructseg/model/mask_decoder/Mask2Former_Simplify/main.py">instructseg/model/mask_decoder/Mask2Former_Simplify/main.py</a> / <a href="https://github.com/congvvc/InstructSeg/blob/01343144fc0797fa4114b28100325e3babe809e2/instructseg/model/mask_decoder/Mask2Former_Simplify/maskformer_train.py">instructseg/model/mask_decoder/Mask2Former_Simplify/maskformer_train.py</a> / <a href="https://github.com/congvvc/InstructSeg/blob/01343144fc0797fa4114b28100325e3babe809e2/instructseg/train/__init__.py">instructseg/train/__init__.py</a> / <a href="https://github.com/congvvc/InstructSeg/blob/01343144fc0797fa4114b28100325e3babe809e2/instructseg/train/llava_trainer.py">instructseg/train/llava_trainer.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.01342">UFO</a></td>
+<td><a href="https://github.com/nnnth/UFO">Code</a> · <a href="https://github.com/nnnth/UFO/tree/6976de9b3b84d54b7ebdd38e99c422ecbc8ba1cc">6976de9b3b</a></td>
+<td><a href="https://github.com/nnnth/UFO/blob/6976de9b3b84d54b7ebdd38e99c422ecbc8ba1cc/InternVL/internvl_chat/eval/mmmu/main_eval_only.py">InternVL/internvl_chat/eval/mmmu/main_eval_only.py</a> / <a href="https://github.com/nnnth/UFO/blob/6976de9b3b84d54b7ebdd38e99c422ecbc8ba1cc/InternVL/internvl_chat/eval/domain_specific/drivelm/evaluate.py">InternVL/internvl_chat/eval/domain_specific/drivelm/evaluate.py</a> / <a href="https://github.com/nnnth/UFO/blob/6976de9b3b84d54b7ebdd38e99c422ecbc8ba1cc/InternVL/internvl_chat/eval/domain_specific/mme_rw/evaluate.py">InternVL/internvl_chat/eval/domain_specific/mme_rw/evaluate.py</a> / <a href="https://github.com/nnnth/UFO/blob/6976de9b3b84d54b7ebdd38e99c422ecbc8ba1cc/InternVL/internvl_chat/eval/domain_specific/rs_det/caculate.py">InternVL/internvl_chat/eval/domain_specific/rs_det/caculate.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.06520">Seg-Zero</a></td>
+<td><a href="https://github.com/JIA-Lab-research/Seg-Zero">Code</a> · <a href="https://github.com/JIA-Lab-research/Seg-Zero/tree/55077202ae09a465491587066c485add6e0e9985">55077202ae</a></td>
+<td><a href="https://github.com/JIA-Lab-research/Seg-Zero/blob/55077202ae09a465491587066c485add6e0e9985/training_scripts/run_visionreasoner_7b.sh">training_scripts/run_visionreasoner_7b.sh</a> / <a href="https://github.com/JIA-Lab-research/Seg-Zero/blob/55077202ae09a465491587066c485add6e0e9985/training_scripts/run_visionreasoner_7b_4x80G.sh">training_scripts/run_visionreasoner_7b_4x80G.sh</a> / <a href="https://github.com/JIA-Lab-research/Seg-Zero/blob/55077202ae09a465491587066c485add6e0e9985/training_scripts/run_visionreasoner_7b_8x46G.sh">training_scripts/run_visionreasoner_7b_8x46G.sh</a> / <a href="https://github.com/JIA-Lab-research/Seg-Zero/blob/55077202ae09a465491587066c485add6e0e9985/verl/trainer/main.py">verl/trainer/main.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.08625">SegAgent</a></td>
+<td><a href="https://github.com/aim-uofa/SegAgent">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.13026">HiMTok</a></td>
+<td><a href="https://github.com/yayafengzi/LMM-HiMTok">Code</a> · <a href="https://github.com/yayafengzi/LMM-HiMTok/tree/67e7ecf1bb73059125de50397d96efa05e9aa997">67e7ecf1bb</a></td>
+<td><a href="https://github.com/yayafengzi/LMM-HiMTok/blob/67e7ecf1bb73059125de50397d96efa05e9aa997/eval/evaluate_mask_perception.py">eval/evaluate_mask_perception.py</a> / <a href="https://github.com/yayafengzi/LMM-HiMTok/blob/67e7ecf1bb73059125de50397d96efa05e9aa997/convert_mask2tokens.py">convert_mask2tokens.py</a> / <a href="https://github.com/yayafengzi/LMM-HiMTok/blob/67e7ecf1bb73059125de50397d96efa05e9aa997/inference_internvl.py">inference_internvl.py</a> / <a href="https://github.com/yayafengzi/LMM-HiMTok/blob/67e7ecf1bb73059125de50397d96efa05e9aa997/eval/eval_pope.py">eval/eval_pope.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.18135">MLLM-For3D</a></td>
+<td><a href="https://github.com/tmllab/2025_NeurIPS_MLLM-For3D">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.07962">GLUS</a></td>
+<td><a href="https://github.com/GLUS-video/GLUS">Code</a> · <a href="https://github.com/GLUS-video/GLUS/tree/8fd138badfe09d0426299a6dbf063eaddfc58782">8fd138badf</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.11008">MediSee</a></td>
+<td><a href="https://github.com/Edisonhimself/MediSee">Code</a> · <a href="https://github.com/Edisonhimself/MediSee/tree/5b2cd5d74b76b7c3cdac64ef0c1fad8000dc7008">5b2cd5d74b</a></td>
+<td><a href="https://github.com/Edisonhimself/MediSee/blob/5b2cd5d74b76b7c3cdac64ef0c1fad8000dc7008/evaluate.py">evaluate.py</a> / <a href="https://github.com/Edisonhimself/MediSee/blob/5b2cd5d74b76b7c3cdac64ef0c1fad8000dc7008/evaluate.sh">evaluate.sh</a> / <a href="https://github.com/Edisonhimself/MediSee/blob/5b2cd5d74b76b7c3cdac64ef0c1fad8000dc7008/inference_one_image.py">inference_one_image.py</a> / <a href="https://github.com/Edisonhimself/MediSee/blob/5b2cd5d74b76b7c3cdac64ef0c1fad8000dc7008/inference_one_image.sh">inference_one_image.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.20256">Omni-R1</a></td>
+<td><a href="https://github.com/aim-uofa/Omni-R1">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.11538">Veason-R1</a></td>
+<td><a href="https://github.com/SitongGong/Veason-R1">Code</a> · <a href="https://github.com/SitongGong/Veason-R1/tree/c9bb4c9f7197f35ac089180b9679b9251daa747e">c9bb4c9f71</a></td>
+<td><a href="https://github.com/SitongGong/Veason-R1/blob/c9bb4c9f7197f35ac089180b9679b9251daa747e/training_scripts/run_qwen2_5_3b_revos_keyframe_sam_sft_mod.sh">training_scripts/run_qwen2_5_3b_revos_keyframe_sam_sft_mod.sh</a> / <a href="https://github.com/SitongGong/Veason-R1/blob/c9bb4c9f7197f35ac089180b9679b9251daa747e/training_scripts/run_qwen2_5_7b_revos_keyframe_sam_sft_mod.sh">training_scripts/run_qwen2_5_7b_revos_keyframe_sam_sft_mod.sh</a> / <a href="https://github.com/SitongGong/Veason-R1/blob/c9bb4c9f7197f35ac089180b9679b9251daa747e/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/SitongGong/Veason-R1/blob/c9bb4c9f7197f35ac089180b9679b9251daa747e/verl/trainer/main_sam3.py">verl/trainer/main_sam3.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.14153">LENS</a></td>
+<td><a href="https://github.com/hustvl/LENS">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.11173">CoPRS</a></td>
+<td><a href="https://github.com/ZhenyuLU-Heliodore/CoPRS">Code</a> · <a href="https://github.com/ZhenyuLU-Heliodore/CoPRS/tree/37142db7876f1a1cc59ffb0b9916446fca43a203">37142db787</a></td>
+<td><a href="https://github.com/ZhenyuLU-Heliodore/CoPRS/blob/37142db7876f1a1cc59ffb0b9916446fca43a203/verl/trainer/evaluate.py">verl/trainer/evaluate.py</a> / <a href="https://github.com/ZhenyuLU-Heliodore/CoPRS/blob/37142db7876f1a1cc59ffb0b9916446fca43a203/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/ZhenyuLU-Heliodore/CoPRS/blob/37142db7876f1a1cc59ffb0b9916446fca43a203/scripts/eval/__init__.py">scripts/eval/__init__.py</a> / <a href="https://github.com/ZhenyuLU-Heliodore/CoPRS/blob/37142db7876f1a1cc59ffb0b9916446fca43a203/scripts/eval/eval_refcoco_val_8X80G.sh">scripts/eval/eval_refcoco_val_8X80G.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.16785">LENS-Keypoints</a></td>
+<td><a href="https://github.com/HKUST-LongGroup/LENS">Code</a> · <a href="https://github.com/HKUST-LongGroup/LENS/tree/8ef2da983a42e097704924c6675ade4c2fc50aa7">8ef2da983a</a></td>
+<td><a href="https://github.com/HKUST-LongGroup/LENS/blob/8ef2da983a42e097704924c6675ade4c2fc50aa7/eval.py">eval.py</a> / <a href="https://github.com/HKUST-LongGroup/LENS/blob/8ef2da983a42e097704924c6675ade4c2fc50aa7/eval_routing.py">eval_routing.py</a> / <a href="https://github.com/HKUST-LongGroup/LENS/blob/8ef2da983a42e097704924c6675ade4c2fc50aa7/eval_small_object.py">eval_small_object.py</a> / <a href="https://github.com/HKUST-LongGroup/LENS/blob/8ef2da983a42e097704924c6675ade4c2fc50aa7/train.py">train.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.19592">DecAF</a></td>
+<td><a href="https://github.com/HYUNJS/DecAF/tree/bf385b9a7fc73201dd79bd967cc0154a8888c0bc">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.12110">MediRound</a></td>
+<td><a href="https://github.com/Edisonhimself/MediRound">Code</a> · <a href="https://github.com/Edisonhimself/MediRound/tree/770a5c7c5a4255c1ffb3e154823e66e3734a982d">770a5c7c5a</a></td>
+<td><a href="https://github.com/Edisonhimself/MediRound/blob/770a5c7c5a4255c1ffb3e154823e66e3734a982d/train_ds.py">train_ds.py</a> / <a href="https://github.com/Edisonhimself/MediRound/blob/770a5c7c5a4255c1ffb3e154823e66e3734a982d/train_stage1.sh">train_stage1.sh</a> / <a href="https://github.com/Edisonhimself/MediRound/blob/770a5c7c5a4255c1ffb3e154823e66e3734a982d/train_stage2.sh">train_stage2.sh</a> / <a href="https://github.com/Edisonhimself/MediRound/blob/770a5c7c5a4255c1ffb3e154823e66e3734a982d/scripts/train_stage1.sh">scripts/train_stage1.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.16077">VideoSeg-R1</a></td>
+<td><a href="https://github.com/euyis1019/VideoSeg-R1">Project</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.00395">STAMP</a></td>
+<td><a href="https://github.com/HKUST-LongGroup/STAMP">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.19302">Think2Seg-RS</a></td>
+<td><a href="https://github.com/Ricardo-XZ/Think2Seg-RS">Code</a> · <a href="https://github.com/Ricardo-XZ/Think2Seg-RS/tree/1d35fa991bb8d37e713958d18737eb8e564f48ce">1d35fa991b</a></td>
+<td><a href="https://github.com/Ricardo-XZ/Think2Seg-RS/blob/1d35fa991bb8d37e713958d18737eb8e564f48ce/src/eval/run_think2seg-rs_internvl.sh">src/eval/run_think2seg-rs_internvl.sh</a> / <a href="https://github.com/Ricardo-XZ/Think2Seg-RS/blob/1d35fa991bb8d37e713958d18737eb8e564f48ce/src/eval/run_think2seg-rs_llava.sh">src/eval/run_think2seg-rs_llava.sh</a> / <a href="https://github.com/Ricardo-XZ/Think2Seg-RS/blob/1d35fa991bb8d37e713958d18737eb8e564f48ce/src/eval/run_think2seg-rs_qwen.sh">src/eval/run_think2seg-rs_qwen.sh</a> / <a href="https://github.com/Ricardo-XZ/Think2Seg-RS/blob/1d35fa991bb8d37e713958d18737eb8e564f48ce/src/eval/run_think2seg-rs_refsegrs-zero-shot.sh">src/eval/run_think2seg-rs_refsegrs-zero-shot.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.20013">SegEarth-R2</a></td>
+<td><a href="https://github.com/earth-insights/SegEarth-R2">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.24702">EVOL-SAM3</a></td>
+<td><a href="https://github.com/AHideoKuzeA/Evol-SAM3">Code</a> · <a href="https://github.com/AHideoKuzeA/Evol-SAM3/tree/29b46c21c31f892224360c0d6fd1f8038412bf30">29b46c21c3</a></td>
+<td><a href="https://github.com/AHideoKuzeA/Evol-SAM3/blob/29b46c21c31f892224360c0d6fd1f8038412bf30/sam3/agent/inference.py">sam3/agent/inference.py</a> / <a href="https://github.com/AHideoKuzeA/Evol-SAM3/blob/29b46c21c31f892224360c0d6fd1f8038412bf30/sam3/train/masks_ops.py">sam3/train/masks_ops.py</a> / <a href="https://github.com/AHideoKuzeA/Evol-SAM3/blob/29b46c21c31f892224360c0d6fd1f8038412bf30/sam3/agent/helpers/mask_overlap_removal.py">sam3/agent/helpers/mask_overlap_removal.py</a> / <a href="https://github.com/AHideoKuzeA/Evol-SAM3/blob/29b46c21c31f892224360c0d6fd1f8038412bf30/sam3/agent/helpers/masks.py">sam3/agent/helpers/masks.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://ojs.aaai.org/index.php/AAAI/article/download/38382/42344">RISE</a></td>
+<td><a href="https://github.com/mrazhou/RISE">Code</a> · <a href="https://github.com/mrazhou/RISE/tree/b95b76f44fa144b55d96ab29907edc7afd4fb419">b95b76f44f</a></td>
+<td><a href="https://github.com/mrazhou/RISE/blob/b95b76f44fa144b55d96ab29907edc7afd4fb419/evaluation_scripts/vis_mask.py">evaluation_scripts/vis_mask.py</a> / <a href="https://github.com/mrazhou/RISE/blob/b95b76f44fa144b55d96ab29907edc7afd4fb419/training_scripts/run_qwen2_5_3b_ImageNet.sh">training_scripts/run_qwen2_5_3b_ImageNet.sh</a> / <a href="https://github.com/mrazhou/RISE/blob/b95b76f44fa144b55d96ab29907edc7afd4fb419/training_scripts/run_qwen2_5_3b_refCOCOg.sh">training_scripts/run_qwen2_5_3b_refCOCOg.sh</a> / <a href="https://github.com/mrazhou/RISE/blob/b95b76f44fa144b55d96ab29907edc7afd4fb419/training_scripts/run_qwen2_5_7b_ImageNet.sh">training_scripts/run_qwen2_5_7b_ImageNet.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/986125cd550dc80cbd9241410190f733-Paper-Conference.pdf">OpenEndedSeg</a></td>
+<td><a href="https://github.com/BCV-Uniandes/open-ended_segmentation_benchmark">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.2155/">WordsToPixels-Survey</a></td>
+<td><a href="https://github.com/wyzjack/Awesome-LLM-Visual-Segmentation">Project</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Polamreddy_CG-Reasoner_Centroid-Guided_Positional_Reasoning_Segmentation_for_Medical_Imaging_with_a_CVPR_2026_paper.html">CG-Reasoner</a></td>
+<td><a href="https://github.com/lpmm2025/CG-Reasoner">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Towards_Streaming_Referring_Video_Segmentation_via_Large_Language_Model_CVPR_2026_paper.html">StreamingRVOS</a></td>
+<td><a href="https://github.com/wkzhang636/StreamingRVOS">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.03054">IBISAgent</a></td>
+<td><a href="https://github.com/Yankai96/IBISAgent">Code</a> · <a href="https://github.com/Yankai96/IBISAgent/tree/ab89901c728a15febf9dbee63ec5c7c2c05920a3">ab89901c72</a></td>
+<td><a href="https://github.com/Yankai96/IBISAgent/blob/ab89901c728a15febf9dbee63ec5c7c2c05920a3/verl/trainer/main_eval.py">verl/trainer/main_eval.py</a> / <a href="https://github.com/Yankai96/IBISAgent/blob/ab89901c728a15febf9dbee63ec5c7c2c05920a3/verl/trainer/main_generation.py">verl/trainer/main_generation.py</a> / <a href="https://github.com/Yankai96/IBISAgent/blob/ab89901c728a15febf9dbee63ec5c7c2c05920a3/verl/trainer/main_generation_server.py">verl/trainer/main_generation_server.py</a> / <a href="https://github.com/Yankai96/IBISAgent/blob/ab89901c728a15febf9dbee63ec5c7c2c05920a3/verl/trainer/main_ppo.py">verl/trainer/main_ppo.py</a></td>
+<td>Implements clicks, mask feedback, termination and length rewards; training GT-error maps and test-time predicted masks follow separate pathways.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.09981">DR2Seg</a></td>
+<td><a href="https://github.com/harrylin-hyl/DR2Seg">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.03320">MedSAM-Agent</a></td>
+<td><a href="https://github.com/CUHK-AIM-Group/MedSAM-Agent">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.03595">Refer-Agent</a></td>
+<td><a href="https://github.com/iSEE-Laboratory/Refer-Agent">Code</a> · <a href="https://github.com/iSEE-Laboratory/Refer-Agent/tree/2df842c251b26213963e97408204a0969bcf6d1b">2df842c251</a></td>
+<td><a href="https://github.com/iSEE-Laboratory/Refer-Agent/blob/2df842c251b26213963e97408204a0969bcf6d1b/GroundMoRe/evaluate_groundmore.py">GroundMoRe/evaluate_groundmore.py</a> / <a href="https://github.com/iSEE-Laboratory/Refer-Agent/blob/2df842c251b26213963e97408204a0969bcf6d1b/eval/Ovis_infer_groundmore.py">eval/Ovis_infer_groundmore.py</a> / <a href="https://github.com/iSEE-Laboratory/Refer-Agent/blob/2df842c251b26213963e97408204a0969bcf6d1b/eval/Ovis_infer_mevis.py">eval/Ovis_infer_mevis.py</a> / <a href="https://github.com/iSEE-Laboratory/Refer-Agent/blob/2df842c251b26213963e97408204a0969bcf6d1b/eval/Ovis_infer_reasonvos.py">eval/Ovis_infer_reasonvos.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.04454">Seg-ReSearch</a></td>
+<td><a href="https://github.com/iSEE-Laboratory/Seg-ReSearch">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.00152">Dr-Seg</a></td>
+<td><a href="https://github.com/eVI-group-SCU/Dr-Seg">Code</a> · <a href="https://github.com/eVI-group-SCU/Dr-Seg/tree/1873f80ae1131e328e6c43f4bc569be86ae01049">1873f80ae1</a></td>
+<td><a href="https://github.com/eVI-group-SCU/Dr-Seg/blob/1873f80ae1131e328e6c43f4bc569be86ae01049/training_scripts/run_drseg_7b_4x80G.sh">training_scripts/run_drseg_7b_4x80G.sh</a> / <a href="https://github.com/eVI-group-SCU/Dr-Seg/blob/1873f80ae1131e328e6c43f4bc569be86ae01049/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/eVI-group-SCU/Dr-Seg/blob/1873f80ae1131e328e6c43f4bc569be86ae01049/evaluation_scripts/calculate_iou.py">evaluation_scripts/calculate_iou.py</a> / <a href="https://github.com/eVI-group-SCU/Dr-Seg/blob/1873f80ae1131e328e6c43f4bc569be86ae01049/evaluation_scripts/eval_segmentation_drseg.sh">evaluation_scripts/eval_segmentation_drseg.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.01305">AG-VAS</a></td>
+<td><a href="https://github.com/xiaozhen228/AG-VAS">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.01108">GroundedSurg</a></td>
+<td><a href="https://github.com/gaash-lab/GroundedSurg">Code</a> · <a href="https://github.com/gaash-lab/GroundedSurg/tree/c90899d8da11cbbe1413221087e58f053a3b6b7f">c90899d8da</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.04002">DPAD</a></td>
+<td><a href="https://github.com/mrazhou/DPAD">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.12382">SPARROW</a></td>
+<td><a href="https://github.com/RISys-Lab/SPARROW">Code</a> · <a href="https://github.com/RISys-Lab/SPARROW/tree/44f25b1de0a5835b4d778f4827efdd2733deb7f4">44f25b1de0</a></td>
+<td><a href="https://github.com/RISys-Lab/SPARROW/blob/44f25b1de0a5835b4d778f4827efdd2733deb7f4/sparrow/eval/run_ddetr_sam2.py">sparrow/eval/run_ddetr_sam2.py</a> / <a href="https://github.com/RISys-Lab/SPARROW/blob/44f25b1de0a5835b4d778f4827efdd2733deb7f4/eval/eval_gcg_infer.py">eval/eval_gcg_infer.py</a> / <a href="https://github.com/RISys-Lab/SPARROW/blob/44f25b1de0a5835b4d778f4827efdd2733deb7f4/eval/eval_gcg_metrics.py">eval/eval_gcg_metrics.py</a> / <a href="https://github.com/RISys-Lab/SPARROW/blob/44f25b1de0a5835b4d778f4827efdd2733deb7f4/eval/eval_grounding.py">eval/eval_grounding.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.14382">StAR</a></td>
+<td><a href="https://github.com/ysj9909/StAR">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.19026">SELF1E</a></td>
+<td><a href="https://github.com/ANDYZAQ/SELF1E/tree/4b9c56557600a06f04afe973ab23e378c091e379">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.02040">WISE</a></td>
+<td><a href="https://github.com/mrazhou/WISE">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.15670">PixDLM</a></td>
+<td><a href="https://github.com/XIEFOX/PixDLM">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.18562">AnchorSeg</a></td>
+<td><a href="https://github.com/rui-qian/AnchorSeg">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.07334">RCoT-Seg</a></td>
+<td><a href="https://github.com/Victor-wjw/RCoT-Seg">Project</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.12953">Seg-Agent</a></td>
+<td><a href="https://github.com/Fanye12/Seg-Agent">Project</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.17531">IC-Seg</a></td>
+<td><a href="https://github.com/iSEE-Laboratory/IC-Seg">Project</a> · <a href="https://github.com/iSEE-Laboratory/IC-Seg/tree/dc63ae7d82a14f26cdf429bfe17f135742766b3c">dc63ae7d82</a></td>
+<td><a href="https://github.com/iSEE-Laboratory/IC-Seg/blob/dc63ae7d82a14f26cdf429bfe17f135742766b3c/examples/train/IC-Seg/eval.sh">examples/train/IC-Seg/eval.sh</a> / <a href="https://github.com/iSEE-Laboratory/IC-Seg/blob/dc63ae7d82a14f26cdf429bfe17f135742766b3c/examples/train/IC-Seg/train_4b.sh">examples/train/IC-Seg/train_4b.sh</a> / <a href="https://github.com/iSEE-Laboratory/IC-Seg/blob/dc63ae7d82a14f26cdf429bfe17f135742766b3c/examples/train/IC-Seg/train_8b.sh">examples/train/IC-Seg/train_8b.sh</a> / <a href="https://github.com/iSEE-Laboratory/IC-Seg/blob/dc63ae7d82a14f26cdf429bfe17f135742766b3c/examples/data_preprocess/IC-Seg/IC-Seg.py">examples/data_preprocess/IC-Seg/IC-Seg.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.20110">SetCon</a></td>
+<td><a href="https://github.com/rookiexiong7/SetCon">Code</a> · <a href="https://github.com/rookiexiong7/SetCon/tree/dc90e7e76446b886eca061f8013b2e5c8e10e050">dc90e7e764</a></td>
+<td><a href="https://github.com/rookiexiong7/SetCon/blob/dc90e7e76446b886eca061f8013b2e5c8e10e050/third_parts/sam3/agent/inference.py">third_parts/sam3/agent/inference.py</a> / <a href="https://github.com/rookiexiong7/SetCon/blob/dc90e7e76446b886eca061f8013b2e5c8e10e050/third_parts/sam3/train/masks_ops.py">third_parts/sam3/train/masks_ops.py</a> / <a href="https://github.com/rookiexiong7/SetCon/blob/dc90e7e76446b886eca061f8013b2e5c8e10e050/third_parts/sam3/agent/helpers/mask_overlap_removal.py">third_parts/sam3/agent/helpers/mask_overlap_removal.py</a> / <a href="https://github.com/rookiexiong7/SetCon/blob/dc90e7e76446b886eca061f8013b2e5c8e10e050/third_parts/sam3/agent/helpers/masks.py">third_parts/sam3/agent/helpers/masks.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.19410">VASA</a></td>
+<td><a href="https://github.com/Wayne2Wang/VASA">Code</a> · <a href="https://github.com/Wayne2Wang/VASA/tree/7310a0b0c6a876ff39a272f2398caf0234fe289e">7310a0b0c6</a></td>
+<td><a href="https://github.com/Wayne2Wang/VASA/blob/7310a0b0c6a876ff39a272f2398caf0234fe289e/src/inference.py">src/inference.py</a> / <a href="https://github.com/Wayne2Wang/VASA/blob/7310a0b0c6a876ff39a272f2398caf0234fe289e/src/engine/agent_core.py">src/engine/agent_core.py</a> / <a href="https://github.com/Wayne2Wang/VASA/blob/7310a0b0c6a876ff39a272f2398caf0234fe289e/src/engine/helpers/mask_overlap_removal.py">src/engine/helpers/mask_overlap_removal.py</a> / <a href="https://github.com/Wayne2Wang/VASA/blob/7310a0b0c6a876ff39a272f2398caf0234fe289e/src/engine/helpers/masks.py">src/engine/helpers/masks.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.22658">SegCompass</a></td>
+<td><a href="https://github.com/ZhenyuLU-Heliodore/SegCompass">Code</a> · <a href="https://github.com/ZhenyuLU-Heliodore/SegCompass/tree/79513a216274388a98cf866cde1bfb99bda8259a">79513a2162</a></td>
+<td><a href="https://github.com/ZhenyuLU-Heliodore/SegCompass/blob/79513a216274388a98cf866cde1bfb99bda8259a/verl/trainer/evaluate.py">verl/trainer/evaluate.py</a> / <a href="https://github.com/ZhenyuLU-Heliodore/SegCompass/blob/79513a216274388a98cf866cde1bfb99bda8259a/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/ZhenyuLU-Heliodore/SegCompass/blob/79513a216274388a98cf866cde1bfb99bda8259a/sae_harness/sae_trainer.py">sae_harness/sae_trainer.py</a> / <a href="https://github.com/ZhenyuLU-Heliodore/SegCompass/blob/79513a216274388a98cf866cde1bfb99bda8259a/sae_lens/evals.py">sae_lens/evals.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.26102">InstructSAM</a></td>
+<td><a href="https://github.com/DCDmllm/InstructSAM">Code</a> · <a href="https://github.com/DCDmllm/InstructSAM/tree/df09978cb53db89dc8e2c0bdef6b3e2efbd84c2e">df09978cb5</a></td>
+<td><a href="https://github.com/DCDmllm/InstructSAM/blob/df09978cb53db89dc8e2c0bdef6b3e2efbd84c2e/evaluation/eval_inst2seg.py">evaluation/eval_inst2seg.py</a> / <a href="https://github.com/DCDmllm/InstructSAM/blob/df09978cb53db89dc8e2c0bdef6b3e2efbd84c2e/evaluation/eval_reasonseg.py">evaluation/eval_reasonseg.py</a> / <a href="https://github.com/DCDmllm/InstructSAM/blob/df09978cb53db89dc8e2c0bdef6b3e2efbd84c2e/evaluation/eval_refcoco_ap.py">evaluation/eval_refcoco_ap.py</a> / <a href="https://github.com/DCDmllm/InstructSAM/blob/df09978cb53db89dc8e2c0bdef6b3e2efbd84c2e/evaluation/eval_roborefit.py">evaluation/eval_roborefit.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.26621">MedVol-R1</a></td>
+<td><a href="https://github.com/AdvancingEther/MedVol-R1">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.29894">VisHarness</a></td>
+<td><a href="https://github.com/fyw1999/VisHarness">Code</a> · <a href="https://github.com/fyw1999/VisHarness/tree/cb59baa2698d28aed5e673c58baeb13df82e554b">cb59baa269</a></td>
+<td><a href="https://github.com/fyw1999/VisHarness/blob/cb59baa2698d28aed5e673c58baeb13df82e554b/environment/create_main_env.sh">environment/create_main_env.sh</a> / <a href="https://github.com/fyw1999/VisHarness/blob/cb59baa2698d28aed5e673c58baeb13df82e554b/recipe/visharness/main_visharness.py">recipe/visharness/main_visharness.py</a> / <a href="https://github.com/fyw1999/VisHarness/blob/cb59baa2698d28aed5e673c58baeb13df82e554b/visharness/agent_loop/__init__.py">visharness/agent_loop/__init__.py</a> / <a href="https://github.com/fyw1999/VisHarness/blob/cb59baa2698d28aed5e673c58baeb13df82e554b/visharness/agent_loop/action_parser.py">visharness/agent_loop/action_parser.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.06819">VideoSEG-O3</a></td>
+<td><a href="https://github.com/Dmmm1997/VideoSEG-O3">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.26142">PAYN</a></td>
+<td><a href="https://github.com/YuhanLiu231/PAYN">Code</a> · <a href="https://github.com/YuhanLiu231/PAYN/tree/f1e735d3bae0ef0746ba588b750fabbd9d4aa5d0">f1e735d3ba</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.28724">CCRC</a></td>
+<td><a href="https://github.com/user-jinhong/CCRC">Project</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.31533">MV-GEL</a></td>
+<td><a href="https://github.com/kbali1297/MV-GEL">Code</a> · <a href="https://github.com/kbali1297/MV-GEL/tree/100e3be03f00db903de8122a7f958d7051f83548">100e3be03f</a></td>
+<td><a href="https://github.com/kbali1297/MV-GEL/blob/100e3be03f00db903de8122a7f958d7051f83548/baselines/patchalign3d/src/inference/eval.py">baselines/patchalign3d/src/inference/eval.py</a> / <a href="https://github.com/kbali1297/MV-GEL/blob/100e3be03f00db903de8122a7f958d7051f83548/baselines/partslip/GLIP/maskrcnn_benchmark/engine/alter_trainer.py">baselines/partslip/GLIP/maskrcnn_benchmark/engine/alter_trainer.py</a> / <a href="https://github.com/kbali1297/MV-GEL/blob/100e3be03f00db903de8122a7f958d7051f83548/baselines/partslip/GLIP/maskrcnn_benchmark/engine/inference.py">baselines/partslip/GLIP/maskrcnn_benchmark/engine/inference.py</a> / <a href="https://github.com/kbali1297/MV-GEL/blob/100e3be03f00db903de8122a7f958d7051f83548/baselines/partslip/GLIP/maskrcnn_benchmark/engine/singlepath_trainer.py">baselines/partslip/GLIP/maskrcnn_benchmark/engine/singlepath_trainer.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.00544">GEAR-Seg</a></td>
+<td><a href="https://github.com/AgRoboticsResearch/GEAR-Seg">Code</a></td>
+<td></td>
+<td>Candidate generation, description and ID selection define the implementation; candidate recall constrains the full task.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.04779">DGSeg</a></td>
+<td><a href="https://github.com/RZZeng/DGSeg">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.11581">CycleGRPO</a></td>
+<td><a href="https://github.com/devinxzhang/CycleGRPO">Code</a> · <a href="https://github.com/devinxzhang/CycleGRPO/tree/9efd21261dbe7c9637d9a8a29e27185c67cf750c">9efd21261d</a></td>
+<td><a href="https://github.com/devinxzhang/CycleGRPO/blob/9efd21261dbe7c9637d9a8a29e27185c67cf750c/evaluation/bbox/run_qwen25vl_groundingsuite_parallel.sh">evaluation/bbox/run_qwen25vl_groundingsuite_parallel.sh</a> / <a href="https://github.com/devinxzhang/CycleGRPO/blob/9efd21261dbe7c9637d9a8a29e27185c67cf750c/evaluation/dlc_bench/inference.py">evaluation/dlc_bench/inference.py</a> / <a href="https://github.com/devinxzhang/CycleGRPO/blob/9efd21261dbe7c9637d9a8a29e27185c67cf750c/evaluation/dlc_bench/inference_bbox.py">evaluation/dlc_bench/inference_bbox.py</a> / <a href="https://github.com/devinxzhang/CycleGRPO/blob/9efd21261dbe7c9637d9a8a29e27185c67cf750c/evaluation/dlc_bench/inference_bbox_gemma4.py">evaluation/dlc_bench/inference_bbox_gemma4.py</a></td>
+<td>Reward implementations include graded mask-token matching, denseworld/dam branches and format/repetition terms; evaluate them separately from actual pixel IoU.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.15374">OP-HRG</a></td>
+<td><a href="https://github.com/sajeedmehrab/op-hrg">Code</a> · <a href="https://github.com/sajeedmehrab/op-hrg/tree/eab9e30bb222a42e9a806177c1beb403a2e8b60c">eab9e30bb2</a></td>
+<td><a href="https://github.com/sajeedmehrab/op-hrg/blob/eab9e30bb222a42e9a806177c1beb403a2e8b60c/evaluation/run_eval.sh">evaluation/run_eval.sh</a> / <a href="https://github.com/sajeedmehrab/op-hrg/blob/eab9e30bb222a42e9a806177c1beb403a2e8b60c/training/reward_function/ophrg_reward.py">training/reward_function/ophrg_reward.py</a> / <a href="https://github.com/sajeedmehrab/op-hrg/blob/eab9e30bb222a42e9a806177c1beb403a2e8b60c/training/verl/trainer/main.py">training/verl/trainer/main.py</a> / <a href="https://github.com/sajeedmehrab/op-hrg/blob/eab9e30bb222a42e9a806177c1beb403a2e8b60c/training/verl/workers/reward/__init__.py">training/verl/workers/reward/__init__.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.01077">VespaSeg</a></td>
+<td><a href="https://github.com/Savidilsh/VespaSeg">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.20325">AgriScope</a></td>
+<td><a href="https://github.com/boudiafA/AgriScope">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.21402">SIRA</a></td>
+<td><a href="https://github.com/linxir226/SIRA">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.09478">InstanceBench</a></td>
+<td><a href="https://github.com/aierwaixi/InstanceBench">Code</a> · <a href="https://github.com/aierwaixi/InstanceBench/tree/b3feb0b4f2fea65e3651e9ed41516d263fd0e1ad">b3feb0b4f2</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.23416">GeoReason</a></td>
+<td><a href="https://github.com/Fanc0126/GeoReason">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.04472">EVOG</a></td>
+<td><a href="https://github.com/viscom-tongji/EVOG">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.15844">OVB</a></td>
+<td><a href="https://github.com/OpenVisionBanana/OpenVisionBanana">Code</a> · <a href="https://github.com/OpenVisionBanana/OpenVisionBanana/tree/d457d3f7fe3a871d757956167ed552a1b4762ad8">d457d3f7fe</a></td>
+<td><a href="https://github.com/OpenVisionBanana/OpenVisionBanana/blob/d457d3f7fe3a871d757956167ed552a1b4762ad8/common/training/masked_reduction.py">common/training/masked_reduction.py</a> / <a href="https://github.com/OpenVisionBanana/OpenVisionBanana/blob/d457d3f7fe3a871d757956167ed552a1b4762ad8/evaluation/depth/inference_partial_flux2_klein_img2img.py">evaluation/depth/inference_partial_flux2_klein_img2img.py</a> / <a href="https://github.com/OpenVisionBanana/OpenVisionBanana/blob/d457d3f7fe3a871d757956167ed552a1b4762ad8/evaluation/imgedit/inference_flux2_klein_imgedit.py">evaluation/imgedit/inference_flux2_klein_imgedit.py</a> / <a href="https://github.com/OpenVisionBanana/OpenVisionBanana/blob/d457d3f7fe3a871d757956167ed552a1b4762ad8/evaluation/instanceseg/inference_flux2_klein_instanceseg.py">evaluation/instanceseg/inference_flux2_klein_instanceseg.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.32536">RSReasoner</a></td>
+<td><a href="https://github.com/Ricardo-XZ/RSReasoner">Project</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.35590">GeoScope</a></td>
+<td><a href="https://github.com/YeeCharm/GeoScope">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.04416">Objev</a></td>
+<td><a href="https://github.com/FudanCVL/Objev">Code</a> · <a href="https://github.com/FudanCVL/Objev/tree/cd2016087b57c8fb5bdca27f8ff3e6e5848751f0">cd2016087b</a></td>
+<td><a href="https://github.com/FudanCVL/Objev/blob/cd2016087b57c8fb5bdca27f8ff3e6e5848751f0/scripts/evaluate.py">scripts/evaluate.py</a> / <a href="https://github.com/FudanCVL/Objev/blob/cd2016087b57c8fb5bdca27f8ff3e6e5848751f0/scripts/train.py">scripts/train.py</a> / <a href="https://github.com/FudanCVL/Objev/blob/cd2016087b57c8fb5bdca27f8ff3e6e5848751f0/demo.py">demo.py</a> / <a href="https://github.com/FudanCVL/Objev/blob/cd2016087b57c8fb5bdca27f8ff3e6e5848751f0/objev/__init__.py">objev/__init__.py</a></td>
+<td></td>
+</tr>
+<tr><td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Jin_CoSMo3D_Open-World_Promptable_3D_Semantic_Segmentation_through_LLM-Guided_Canonical_Spatial_CVPR_2026_paper.pdf">CoSMo3D</a></td><td><a href="https://github.com/JinLi998/CoSMo3D">Code</a> · <a href="https://github.com/JinLi998/CoSMo3D/tree/a068c0a2a8955899a4601f72e4f46837ce983f13">a068c0a2a8</a></td><td><a href="https://github.com/JinLi998/CoSMo3D/blob/a068c0a2a8955899a4601f72e4f46837ce983f13/train_code/train_release.py">train_code/train_release.py</a> / <a href="https://github.com/JinLi998/CoSMo3D/blob/a068c0a2a8955899a4601f72e4f46837ce983f13/release_module/network/canoncolor_bbox_pre.py">release_module/network/canoncolor_bbox_pre.py</a> / <a href="https://github.com/JinLi998/CoSMo3D/blob/a068c0a2a8955899a4601f72e4f46837ce983f13/release_module/training/data_release.py">release_module/training/data_release.py</a> / <a href="https://github.com/JinLi998/CoSMo3D/blob/a068c0a2a8955899a4601f72e4f46837ce983f13/release_module/training/loss_bbox.py">release_module/training/loss_bbox.py</a> / <a href="https://github.com/JinLi998/CoSMo3D/blob/a068c0a2a8955899a4601f72e4f46837ce983f13/eval_benchmark/eval_benchmark.py">eval_benchmark/eval_benchmark.py</a></td><td>At pinned commit a068c0a2a8955899a4601f72e4f46837ce983f13, release training defaults to canonical-color weight 0.2 and bbox weight 5, dropping color for the last 30 epochs. The paper reports weights 1/10/3 and contrastive-only warm-up before adding regularizers. Keep release schedule and paper protocol separate. Selected training, model, data, box-loss and evaluation entries were inspected; weights, data and environment are separate, and root license is unconfirmed.</td></tr></tbody>
+</table>
+</main></body></html>

@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome Reasoning &amp; Semantic Segmentation</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+nav,header{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}hr{display:none!important}</style></head><body><main><h1 id="awesome-reasoning--semantic-segmentation">Awesome Reasoning &amp; Semantic Segmentation</h1>
+<p>Papers, author implementations and evaluation protocols for reasoning, referring and semantic segmentation. The collection follows implicit intent, target identity, spatial grounding, pixel outputs and corrective feedback, with explicit distinctions between language/pixel supervision, MLLM–mask interfaces, evidence access and complete budgets.</p>
+<p><a href="docs/paper-notes.html">Paper analyses</a> · <a href="docs/comparisons.html">Methods and budgets</a> · <a href="docs/benchmarks.html">Tasks and protocols</a> · <a href="docs/timeline.html">Timeline</a> · <a href="docs/resources.html">Versions and resources</a> · <a href="docs/implementation.html">Author implementations</a> · <a href="docs/interactive-rl.html">Interaction and rewards</a> · <a href="docs/mask-representation.html">Mask representations</a> · <a href="docs/temporal-transfer.html">Temporal transfer</a> · <a href="awesome.html">Web edition</a> · <a href="data/papers.json">JSON</a> · <a href="data/papers.csv">CSV</a></p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/GLaMM-figure2.png"><img alt="A unified language, region and pixel framework" decoding="async" height="705" loading="lazy" src="assets/figures/GLaMM-figure2.png" width="1985"/></a></p>
+<p class="figure-caption"><strong>A unified language, region and pixel framework.</strong> Global image encoding, region encoding and pixel decoding connect scene understanding, region interpretation and pixel grounding around the language model.</p>
+<p class="figure-credit">Figure 2 · Hanoona Rasheed et al. · <a href="https://arxiv.org/abs/2311.03356v3">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<p><strong>Research resources:</strong> <a href="#data-and-metrics">Data and metrics</a> · <a href="#code-and-resources">Author code and resources</a> · <a href="docs/figure-credits.md">Figure credits</a></p>
+<h2 id="news">News</h2>
+<ul><li><strong>2026-12-17</strong>: Clarified same239-image annotation controls versus1.2k scaling, author-reported acceptance and formal-version date bases.</li><li><strong>2026-12-17</strong>: Added streaming reinvocation triggers, GT-endpoint trajectory supervision, same-region token pseudo-targets and open-vocabulary camouflage prompting.</li><li><strong>2026-12-17</strong>: Added open-description evaluation mapping, medical rejection/centroid proxies, 3D-part scope, 4D temporal queries and video-anchor permissions.</li><li><strong>2026-12-17</strong>: Added joint grounded-phrase/mask metrics, prompt-point selection and decoder tuning, training losses and original/effective test populations.</li><li><strong>2026-12-17</strong>: Added offline-video frame permissions, tool/PRM search budgets, hierarchical-mask length ablations, multiview pseudo-labels and geometric-reward conditions.</li><li><strong>2026-12-17</strong>: Added effective-test image counts, dual-role video expressions, fixed mask rewards, survey-evidence scope and medical position-label permissions.</li><li><strong>2026-12-17</strong>: Added reward-scoring workers, semantic-brick encoding costs, 3D related-object samples and separate medical VQA/explicit-organ evaluation units.</li><li><strong>2026-12-17</strong>: Added per-SEG mask costs, DT runtime metrics, medical-dialogue units and candidate-refinement protocols, separating 3D scene evaluation from single-scene ablations.</li><li><strong>2026-12-17</strong>: Added hard-subset, training/inference-rollout, click-error-region, remote-sensing rejection and mask-string token-budget conditions.</li><li><strong>2026-12-17</strong>: Added 3D-affordance and anomaly-task roles, empty-mask rejection metrics, queue-ranked rewards and complete retrieval/medical-interaction budgets.</li><li><strong>2026-12-17</strong>: Added weather image-query units, navigation-depth tolerance intervals, revised benchmark splits and GT-crop reward conditions.</li><li><strong>2026-12-17</strong>: Added online referent shifts, keyframe proxies, query budgets and training-sampling conditions, separating REC, pixel and trajectory-consistency metrics.</li><li><strong>2026-12-17</strong>: Added instance-set thresholds, joint policy/tool training, GT-demonstration permissions, user clarification and attention-based tracklet selection protocols.</li><li><strong>2026-12-17</strong>: Added change-segmentation empty-target decisions, position-preserving compression, visual-memory and volumetric-reward protocols; clarified FlowSeg printed Avg versus equal-domain aggregation.</li><li><strong>2026-12-17</strong>: Added structured-localization training, cyclic token rewards, causal-video budgets, active panoramic search and CAD geometry protocols, plus the DGSeg author-reported acceptance note.</li><li><strong>2026-12-17</strong>: Added separate measurement boundaries for joint medical evidence success, mask-prefix budgets, flood edge energy and cached-query throughput.</li><li><strong>2026-12-17</strong>: Added target-expression-set and task-row units, separated training memory from deployment budgets, and clarified medical-instance, latent-interface and trainable-parameter comparisons.</li><li><strong>2026-12-17</strong>: Separated video predicate states and action intervals, driving-depth data permissions, conditional format-recovery rates, and empty-target and cost protocols for spline segmentation.</li><li><strong>2026-12-17</strong>: Separated GeoScope instruction pairs, RSReasoner targets and queries, and Objev question groups; added comparison conditions for medical positional outcomes, remote-sensing revisits and complete system costs.</li><li><strong>2026-12-17</strong>: Updated formal-source records for DR²Seg, UFO, OMG and ECCV chapters, separating online publication, citation years and source-specific author forms.</li><li><strong>2026-12-17</strong>: Added page, author and date notes for 10 formal sources, distinguishing IJCV online publication, issue month and conference schedules.</li><li><strong>2026-12-17</strong>: Verified 30 CVPR proceedings records, added the GenMask and STAMP conference identities, and separated source-specific author metadata for Veason-R1 and related papers.</li><li><strong>2026-12-17</strong>: Separated the read VideoGLaMM version date, ACL/ICML proceedings metadata and ECCV acceptance records, preserving source-specific authors and experimental settings.</li><li><strong>2026-12-17</strong>: Added WISE short/long-rationale training and inference budgets, plus GroundedSurg tool-level annotations, image–query evaluation and spatial-prompt protocols.</li><li><strong>2026-12-17</strong>: Separated the read SAM-R1 v1 date from the later v2 update; methods and experimental values are labeled by v1.</li><li><strong>2026-12-17</strong>: Clarified domain-dependent comparisons for the GenMask sampling formula and listed the VideoSeg-R1/VideoSeg-RL author entry as a Project.</li><li><strong>2026-12-17</strong>: Clarified cumulative LAC lexical levels, GT-aware evaluation mapping and OPAL dual-forward training budgets; completed author-name forms from the ICLR version.</li><li><strong>2026-12-17</strong>: Added DR²Seg description self-rewards, group-conditioned length multipliers and training/inference budgets, with manuscript and PMLR author-name forms recorded separately.</li><li><strong>2026-12-17</strong>: Added PAYN spatial sampling/index transfer and VideoSEG-O3 active SEG-mask calibration and grouped-advantage settings for budget-matched comparisons.</li><li><strong>2026-12-17</strong>: Listed the Seg-Agent and RCoT-Seg author entries as Projects, clarified segmentation-feedback and temporal-spatial reasoning comparisons, and normalized MedVol-R1 author-name fields.</li><li><strong>2026-12-17</strong>: Added pinned SIRA dual alignment with 64 query slots and VespaSeg first-expression, box-center prompt and timing-cache settings for protocol-matched comparisons.</li><li><strong>2026-12-17</strong>: Verified CCRC against the ECAI 2025 proceedings, separating publisher-platform and arXiv dates; its author Project links change-segmentation results and protocols.</li><li><strong>2026-12-17</strong>: Added pinned EVOG and GeoReason release settings; listed RSReasoner as an author dataset/protocol Project.</li><li><strong>2026-12-17</strong>: Clarified CycleGRPO release sampling groups, parent-quality/proxy-reward normalization and joint-task gradient settings.</li><li><strong>2026-12-17</strong>: Clarified VASA persistent-mask editing, inspection prompts, budget exhaustion and termination fallbacks.</li><li><strong>2026-12-17</strong>: Clarified MV-GEL camera conventions, area/length-weighted metrics, cumulative view unions and timing allocation.</li><li><strong>2026-12-17</strong>: Clarified InstructSAM matching-quality targets, loss normalization and demo versus ReasonSeg candidate-selection protocols.</li><li><strong>2026-12-17</strong>: Clarified SPARROW proposal selection, released Stage2 defaults and detection-data configuration alongside paper comparison settings.</li><li><strong>2026-12-16</strong>: Clarified VisHarness launch overrides, per-turn advantages, local error constraints and null-target/missing-prediction evaluation.</li><li><strong>2026-12-16</strong>: Clarified Refer-Agent text-derived attribute checks, released iteration budgets and ReasonVOS evaluation coverage.</li><li><strong>2026-12-16</strong>: Clarified OP-HRG box matching, external-baseline improvement rewards, object/part normalization and active-vision settings.</li><li><strong>2026-12-16</strong>: Clarified Open Vision Banana rewrite entry points, color decoding, sample units and IoU evaluation conditions.</li><li><strong>2026-12-16</strong>: Clarified Objev candidate scoring, per-question training normalization, and exact-set/group accuracy conditions.</li><li><strong>2026-12-16</strong>: Clarified source settings for keypoint slots, rewards and staged training; separated EVOL-SAM3 paper and released ReasonSeg conflict-fallback policies.</li><li><strong>2026-12-16</strong>: Clarified interactive-evaluation state provenance, retrieval-process rewards, concept-token interfaces and quantile-service scales; separated the DPAD release continuous-caption reward from its paper binary definition.</li><li><strong>2026-12-16</strong>: Clarified CLIP crop rewards, video-keyframe GT conditions and sparse-slot rewards; separated Think2Seg-RS release sampling settings and classified IC-Seg resources as a preprocessing/configuration Project.</li><li><strong>2026-12-16</strong>: Clarified gate-supervision granularity, squared-IoU rewards, prompted segmentation and the active StAR reward route; separated release-script configurations from paper training conditions.</li><li><strong>2026-12-16</strong>: Documented GCG source matching, IBISAgent reward-component scales and STAMP per-SEG forward costs; separated AnchorSeg release-script and paper training configurations.</li><li><strong>2026-12-16</strong>: Clarified segmentation-loss branches, empty-target aggregation and mask-perception answer metrics; separated SAM4MLLM paper Qwen settings from its released LLaVA training example.</li><li><strong>2026-12-16</strong>: Clarified Seg-RSI full-Dev selection, fixed-prompt screening and prompt-presentation counts, and LISA sample units, splits and gIoU/cIoU aggregation.</li>
+<li><p><strong>2026-12-13</strong>: Seg-RSI co-adapts an offline harness and SAM2 decoder with a fixed VLM; FFSeg combines supervised fusion with two visual revisits. Objev measures candidate decisions, while PSG separates active and vacant temporal states. Comparisons retain GT access, candidate ceilings, cohort denominators and complete costs.</p>
+</li>
+<li><p><strong>2026-12-08</strong>: Organized 140 papers and 73 author-code links; refined video and unified-task categories while retaining distinctions in supervision, proxy rewards, absent-target handling and temporal denominators.</p>
+</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="docs/development.html">Development and research questions</a></li>
+<li><a href="#research-insights">Research Insights</a></li>
+<li><a href="#classics-and-foundations">Classics and foundations</a></li>
+<li><a href="#semantic-spatial-and-embedding-interfaces">Semantic, spatial and embedding interfaces</a></li>
+<li><a href="#native-pixels-and-discrete-masks">Native pixels and discrete masks</a></li>
+<li><a href="#text-prompts-and-interaction">Text prompts and interaction</a></li>
+<li><a href="#reinforcement-learning-reasoning-compression-and-deployment">Reinforcement learning, reasoning compression and deployment</a></li>
+<li><a href="#interactive-correction-and-medical-segmentation">Interactive correction and medical segmentation</a></li>
+<li><a href="#active-perception-change-and-remote-sensing">Active perception, change and remote sensing</a></li>
+<li><a href="#3d-geometry-and-volumetric-segmentation">3D, geometry and volumetric segmentation</a></li>
+<li><a href="#multiple-targets-and-grouped-evaluation">Multiple targets and grouped evaluation</a></li>
+<li><a href="#benchmarks-and-evaluation">Benchmarks and evaluation</a></li>
+<li><a href="#unified-segmentation-and-multitask-models">Unified segmentation and multitask models</a></li>
+<li><a href="#video-temporal-and-streaming-segmentation">Video temporal and streaming segmentation</a></li>
+<li><a href="#background-surveys">Background surveys</a></li>
+</ul>
+<h2 id="research-insights">Research Insights</h2>
+<h3 id="1-representations-and-pixel-interfaces">1. Representations and pixel interfaces</h3>
+<ul>
+<li><p><strong>Representations from language to pixels.</strong> <a href="https://arxiv.org/abs/2308.00692">LISA</a> connects SEG hidden states to mask decoding, <a href="https://arxiv.org/abs/2311.03356">GLaMM</a> interleaves phrases with pixels, and <a href="https://arxiv.org/abs/2503.13026">HiMTok</a> uses hierarchical discrete mask tokens. Match backbones, supervision and decoder budgets, then compare target identity, boundary errors, representation capacity and complete runtime. The HiMTok mask-perception entry evaluates multiple-choice answer accuracy; measure that capability, mask-token representation and pixel IoU separately. <a href="https://arxiv.org/abs/2509.06321">Text4Seg++</a> autoregressively encodes masks with box-wise semantic bricks. Match tokenizers, resolutions and SAM settings when comparing complete mask strings and box-coordinate costs. The <a href="https://arxiv.org/abs/2503.13026">HiMTok</a> mixed-length fine-tuning ablation gives82.8% cIoU with16 tokens on RefCOCO val;32 tokens add2.5 percentage points. Match fine-tuning recipes and report boundary detail, generation and decoding costs together.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/InstructSeg-figure2.png"><img alt="A multi-granularity text-to-mask interface" decoding="async" height="789" loading="lazy" src="assets/figures/InstructSeg-figure2.png" width="1932"/></a></p>
+<p class="figure-caption"><strong>A multi-granularity text-to-mask interface.</strong> InstructSeg connects video perception, text fusion and mask prediction in an end-to-end pipeline, linking language representations to the pixel-decoding budget.</p>
+<p class="figure-credit">Figure 2 · Cong Wei et al. · <a href="https://arxiv.org/abs/2412.14006v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Native masks and backend costs.</strong> <a href="https://arxiv.org/abs/2603.23906">GenMask</a> and <a href="https://arxiv.org/abs/2610.29409">LLMSeg</a> connect pixel generation to backends such as a VAE or spline rasterization; <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.html">FCLM</a> studies latent alignment of region tokens. Account for representation conversion, resolution, active parameters and postprocessing while evaluating region understanding and boundary generation separately. <a href="https://arxiv.org/abs/2608.13980">FIRM</a> separates fixed-codebook lookup from continuous PACR refinement. At matched code granularity, resolution and training recipe, jointly report renderer supervision, pixel gains and additional computation. <a href="https://arxiv.org/abs/2512.00395">STAMP</a> times dialogue generation separately from parallel mask forwards at each SEG. Report text length, SEG count, patch resolution and optional SAM refinement as separate cost components.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/LLMSeg-figure2.png"><img alt="From geometry representations to pixel correction" decoding="async" height="600" loading="lazy" src="assets/figures/LLMSeg-figure2.png" width="1301"/></a></p>
+<p class="figure-caption"><strong>From geometry representations to pixel correction.</strong> LLMSeg localizes instances, predicts box-confined B-splines and uses signed focus boxes for boundary additions and removals.</p>
+<p class="figure-credit">Figure 2 · Abdullah Hamdi et al. · <a href="https://arxiv.org/abs/2610.29409v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="2-target-sets-and-candidate-selection">2. Target sets and candidate selection</h3>
+<ul>
+<li><p><strong>Instance completeness and query logic.</strong> <a href="https://arxiv.org/abs/2605.26102">InstructSAM</a> extends union masks into instance sets, while <a href="https://arxiv.org/abs/2610.09478">InstanceBench</a> tests identity retention through different logical paths to the same target. Evaluate complete target sets, missed instances and query-induced identity switches together. <a href="https://arxiv.org/abs/2605.20110">SetCon</a> unions masks on gRefCOCO and performs set matching with F1@0.5 on MUSE. Match the 0.7 confidence threshold and target set when comparing coverage, missed instances and duplicate predictions.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/Rea2Seg-figure1.png"><img alt="Interfaces for target generation and candidate discrimination" decoding="async" height="925" loading="lazy" src="assets/figures/Rea2Seg-figure1.png" width="956"/></a></p>
+<p class="figure-caption"><strong>Interfaces for target generation and candidate discrimination.</strong> Rea2Seg connects candidate discovery and discriminative selection; the figure compares spatial prompting, latent-embedding decoding and candidate selection.</p>
+<p class="figure-credit">Figure 1 · Xinyan Gao et al. · <a href="https://arxiv.org/abs/2606.09303v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Candidate references and deployed selection.</strong> <a href="https://arxiv.org/abs/2612.04416">Objev</a> decides among supplied candidates and <a href="https://arxiv.org/abs/2606.09303">Rea2Seg</a> ranks multiple candidates. Report candidate recall, a single-candidate oracle and a greedy-union reference, then test deployed selection under matched pools, thresholds and sampling budgets to locate candidate-coverage and selection-decision errors separately. Read <a href="https://arxiv.org/abs/2605.29461">FlowSeg</a> candidate oracles alongside deployed cIoU. Preserve per-domain failure-subset values and the author Avg separately, comparing gains under explicit aggregation weights.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/Rea2Seg-figure3.png"><img alt="Candidate discovery, scoring and reranking" decoding="async" height="698" loading="lazy" src="assets/figures/Rea2Seg-figure3.png" width="935"/></a></p>
+<p class="figure-caption"><strong>Candidate discovery, scoring and reranking.</strong> An attention-driven generator supplies candidate regions; a mask evaluator reasons about and scores candidates before reranking them for output.</p>
+<p class="figure-credit">Figure 3 · Xinyan Gao et al. · <a href="https://arxiv.org/abs/2606.09303v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="3-temporal-roles-and-persistent-identity">3. Temporal roles and persistent identity</h3>
+<ul>
+<li><p><strong>Temporal validity and object roles.</strong> <a href="https://arxiv.org/abs/2611.13785">PSG</a> distinguishes active/vacant states and <a href="https://arxiv.org/abs/2506.02356">InterRVOS</a> separates actors from targets. Score query satisfaction at each time, target identity and mask propagation separately, retaining future-frame permissions and actual evidence access. <a href="https://arxiv.org/abs/2610.25090">TCoVP</a> organizes its temporal chain over 16 frames sampled from the complete video and controls mask propagation with the predicted action interval. Record full-video evidence access, serialized output and action-valid intervals separately. <a href="https://arxiv.org/abs/2604.11411">ORVOS</a> allows the correct referent to change with events under a fixed query. Define online identity evaluation through the arrived prefix, fixed past mask outputs and post-event recovery together.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/VideoGLaMM-figure4.png"><img alt="Cross-frame language descriptions and pixel identity" decoding="async" height="1602" loading="lazy" src="assets/figures/VideoGLaMM-figure4.png" width="4407"/></a></p>
+<p class="figure-caption"><strong>Cross-frame language descriptions and pixel identity.</strong> Grounded video responses connect objects and phrases to per-frame pixel masks, making target identity and mask propagation visible along the temporal axis.</p>
+<p class="figure-credit">Figure 4 · Shehan Munasinghe et al. · <a href="https://arxiv.org/abs/2411.04923v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Streaming caches and reconstructed identity.</strong> <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Towards_Streaming_Referring_Video_Segmentation_via_Large_Language_Model_CVPR_2026_paper.html">StreamingRVOS</a> caches semantics and invokes the model again on demand; <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Meng_ST4R-Splat_Spatio-Temporal_Referring_Segmentation_in_4D_Gaussian_Splatting_CVPR_2026_paper.html">ST4R</a> separates identity and state caches in reconstructed fields. Match history length and visible frames, then report semantic updates, tracking drift, reinvocation and reconstruction costs. <a href="https://arxiv.org/abs/2607.02922">STAC</a> handles current frames and compressed history separately. With matched query visibility, jointly report online/offline quality, EMA warm-up and complete processing latency. <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Towards_Streaming_Referring_Video_Segmentation_via_Large_Language_Model_CVPR_2026_paper.html">StreamingRVOS</a> controls reinvocation jointly through predicted mask confidence and adjacent pixel overlap. Match arrived frames, motion magnitude and tool budgets, jointly reporting trigger frequency, semantic identity retention and propagation quality.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/VideoGLaMM-figure2.png"><img alt="Aggregation of spatial and temporal information" decoding="async" height="372" loading="lazy" src="assets/figures/VideoGLaMM-figure2.png" width="1059"/></a></p>
+<p class="figure-caption"><strong>Aggregation of spatial and temporal information.</strong> VideoGLaMM combines local and global features through dual spatio-temporal encoders and vision–language adapters, then aligns language responses with per-frame pixel decoding.</p>
+<p class="figure-credit">Figure 2 · Shehan Munasinghe et al. · <a href="https://arxiv.org/abs/2411.04923v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="4-interactive-feedback-and-learning-credit">4. Interactive feedback and learning credit</h3>
+<ul>
+<li><p><strong>Where corrective information comes from.</strong> <a href="https://arxiv.org/abs/2605.17531">IC-Seg</a> obtains user clarification, <a href="https://arxiv.org/abs/2611.04472">EVOG</a> revisits point prompts, and <a href="https://arxiv.org/abs/2609.34863">SWiM</a> revisits candidates during training. Treat new user information, model self-checking and tool feedback as separate axes, evaluating correction and stopping under complete interaction budgets. For SWiM, report ground-truth-selected training memory, default single-response inference and additional WM/MV budgets separately; match candidate counts when comparing distillation gains. <a href="https://arxiv.org/abs/2601.03054">IBISAgent</a> supervises clicks through training GT error regions and uses predicted masks/history for deployment decisions. Match segmentation tools and complete trajectory budgets while evaluating click selection, pixel gains and stopping separately.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/EVOG-figure1.png"><img alt="Visual grounding and query alignment" decoding="async" height="4053" loading="lazy" src="assets/figures/EVOG-figure1.png" width="7596"/></a></p>
+<p class="figure-caption"><strong>Visual grounding and query alignment.</strong> EVOG combines its overall grounding pipeline with query diversification and alignment, showing how language queries become explicit visual object prompts.</p>
+<p class="figure-credit">Figure 1 · Jun Huang et al. · <a href="https://arxiv.org/abs/2611.04472v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Update targets and reward interfaces.</strong> <a href="https://arxiv.org/abs/2605.23500">GRTO</a> jointly updates policies and tools; <a href="https://arxiv.org/abs/2608.01354">PixVL</a> constructs language cycles from annotated masks and assigns mask-token credit. Match supervision access, candidate counts and rollout budgets before checking local pixel gains, language capabilities and complete inference costs. <a href="https://arxiv.org/abs/2612.05647">Seg-RSI</a> keeps the VLM fixed while evolving its harness and SAM2 decoder. Evaluate fixed-prompt screening and full-Dev per-task-gIoU selection on their respective cohorts, reporting development-set queries and offline training budgets. The selected <a href="https://arxiv.org/abs/2403.14598">PSALM</a> segmentation branch aggregates pixel and conditional-classification losses, while <a href="https://arxiv.org/abs/2412.14006">InstructSeg</a> adds language loss when supplied. Align task sampling, loss branches and weights before comparing retained language capability and pixel quality.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/PixVL-figure3.png"><img alt="Reward transfer in the mask–text cycle" decoding="async" height="941" loading="lazy" src="assets/figures/PixVL-figure3.png" width="1672"/></a></p>
+<p class="figure-caption"><strong>Reward transfer in the mask–text cycle.</strong> Temporally separated views and hard confusers verify captions. The selected caption conditions mask rollouts, and its reward weights mask-token advantages.</p>
+<p class="figure-credit">Figure 3 · Yicheng Xiao et al. · <a href="https://arxiv.org/abs/2608.01354v2">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="5-medical-acceptance-and-complete-costs">5. Medical acceptance and complete costs</h3>
+<ul>
+<li><p><strong>Joint medical outcomes and backend controls.</strong> <a href="https://arxiv.org/abs/2608.10635">MedUP</a>'s Joint.5 combines answer and mask success; <a href="https://arxiv.org/abs/2603.01108">GroundedSurg</a> separates box grounding from box-to-mask execution. Preserve patient, image and task units, then report presence decisions, localization, pixel quality and independent external evaluation. <a href="https://arxiv.org/abs/2612.01507">SPIRE</a> jointly reports mask overlap, positional-answer accuracy and mask–text consistency. Hold the LLM judge and Text2Centroid version fixed, then interpret pixel and positional-semantic changes separately. <a href="https://arxiv.org/abs/2505.11872">PRS-Med</a> maps GT-mask bounding-box centers to quadrant position labels. Group by source image and available patient identifiers, comparing position answers, mask quality and same-question joint success with explicit thresholds. <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shen_R2-Seg_Training-Free_OOD_Medical_Tumor_Segmentation_via_Anatomical_Reasoning_and_CVPR_2026_paper.html">R2-Seg</a> uses patient-level80/20 splits and three rejection levels on a1:1 positive/negative-slice main test. Fix thresholds, vary prevalence and jointly report pixel quality, sensitivity, specificity and false positives per scan.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/GroundedSurg-figure2.png"><img alt="Surgical images, queries and spatial annotations" decoding="async" height="514" loading="lazy" src="assets/figures/GroundedSurg-figure2.png" width="2003"/></a></p>
+<p class="figure-caption"><strong>Surgical images, queries and spatial annotations.</strong> GroundedSurg connects surgical images, structured descriptions, and human and clinician verification to query and spatial-annotation construction.</p>
+<p class="figure-credit">Figure 2 · Tajamul Ashraf et al. · <a href="https://arxiv.org/abs/2603.01108v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Input compression and region output.</strong> <a href="https://arxiv.org/abs/2608.26142">PAYN</a> compresses visual inputs, while <a href="https://arxiv.org/abs/2608.10635">MedUP</a> compresses region outputs. Match tasks and pixel metrics, account jointly for encoding, generation, decoding, postprocessing and interactions, and plot quality against complete costs. <a href="https://arxiv.org/abs/2602.03320">MedSAM-Agent</a> separates final-mask quality, positive gains, post-peak degradation and tool-call cost. Match simulated-trajectory supervision and tool versions when comparing quality-cost curves across the complete interaction.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/FastReasonSeg-figure1.png"><img alt="The computation path for image and video reasoning segmentation" decoding="async" height="645" loading="lazy" src="assets/figures/FastReasonSeg-figure1.png" width="2042"/></a></p>
+<p class="figure-caption"><strong>The computation path for image and video reasoning segmentation.</strong> The FastReasonSeg framework connects visual input, digital-twin representations and segmentation output, supporting stage-by-stage examination of representation and decoding costs.</p>
+<p class="figure-credit">Figure 1 · Yiqing Shen et al. · <a href="https://arxiv.org/abs/2511.12368v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="6-intermediate-evidence-and-cross-domain-capability">6. Intermediate evidence and cross-domain capability</h3>
+<ul>
+<li><p><strong>Intermediate evidence and grounding requirements.</strong> <a href="https://arxiv.org/abs/2611.32536">RSReasoner</a> controls queries over fixed targets; <a href="https://arxiv.org/abs/2612.03399">FFSeg</a> fuses fixed perception models with whole-image/local revisiting. Match additional supervision and image visibility, then test inference demand, spatial grounding and answer changes after perturbing key evidence. RSReasoner pairs 5,800 targets with 75,400 queries across 13 conditions. Analyze query changes within target pairs, preserving grouped splits by source image and OSM entity.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/GeoReason-figure2.png"><img alt="Reasoning length and spatial fidelity" decoding="async" height="1267" loading="lazy" src="assets/figures/GeoReason-figure2.png" width="4159"/></a></p>
+<p class="figure-caption"><strong>Reasoning length and spatial fidelity.</strong> GeoReason compares mask spatial fidelity along reasoning chains, supporting joint examination of localization error and evidence retention.</p>
+<p class="figure-credit">Figure 2 · Cheng Fan et al. · <a href="https://arxiv.org/abs/2610.23416v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Task partitions across domains.</strong> <a href="https://arxiv.org/abs/2311.03356">GLaMM</a>'s dense language grounding and <a href="https://arxiv.org/abs/2605.26102">InstructSAM</a>'s instance sets use different output units. Group evaluations by task, instance and patient/video source, reporting specialization, retained general capabilities and complete output coverage before interpreting cross-domain means. <a href="https://arxiv.org/abs/2308.00692">LISA</a> equally averages sample IoUs for gIoU and pools pixel intersections/unions for cIoU. Report equal-sample and union-size-weighted results on the same split, stratifying target sizes. <a href="https://arxiv.org/abs/2603.17680">WeatherReasonSeg</a> separates image-query pairs from real and synthetic weather. Group multi-dimensional queries by source image, jointly reporting gIoU, cIoU and GT-localized tool references. <a href="https://arxiv.org/abs/2311.03356">GLaMM</a> mask recall jointly requires mask IoU and BERT similarity each&gt;0.5 and normalizes by GT-mask count. Match assignment and text-model versions, comparing phrase coverage, language alignment and pixel overlap side by side.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/ConverSeg-figure3.png"><img alt="Comparing coverage by concept category" decoding="async" height="677" loading="lazy" src="assets/figures/ConverSeg-figure3.png" width="1546"/></a></p>
+<p class="figure-caption"><strong>Comparing coverage by concept category.</strong> ConverSeg groups concepts into five categories and compares their distributions with existing benchmarks, making capability coverage explicit.</p>
+<p class="figure-credit">Figure 3 · Aadarsh Sahoo et al. · <a href="https://arxiv.org/abs/2602.13195v1">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h2 id="data-and-metrics">Data and metrics</h2>
+<p><a href="docs/benchmarks.md">Tasks, data and metrics</a> · <a href="docs/comparisons.md">Method and experimental comparisons</a> · <a href="docs/mask-representation.md">Mask representations and interfaces</a> · <a href="data/mask-representation.json">Mask-representation JSON</a> · <a href="data/interactive-rl.json">Interaction and learning JSON</a> · <a href="data/papers.json">Paper JSON</a> · <a href="data/papers.csv">Paper CSV</a></p>
+<p>Read data origins, annotations, splits, evaluation denominators and complete computation budgets with explicit image, video, instance, patient and task units.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/GLaMM-figure4.png"><img alt="Hierarchical construction of pixel-grounding data" decoding="async" height="720" loading="lazy" src="assets/figures/GLaMM-figure4.png" width="1522"/></a></p>
+<p class="figure-caption"><strong>Hierarchical construction of pixel-grounding data.</strong> The GranD annotation pipeline connects object attributes, relational descriptions, scene graphs and contextual information, making the origins of region annotations and language descriptions explicit.</p>
+<p class="figure-credit">Figure 4 · Hanoona Rasheed et al. · <a href="https://arxiv.org/abs/2311.03356v3">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h2 id="code-and-resources">Code and resources</h2>
+<p><a href="docs/implementation.md">Author implementations</a> · <a href="docs/resources.md">Versions and resources</a> · <a href="docs/paper-notes.md">Per-paper analyses and entry points</a> · <a href="docs/figure-credits.md">Figure credits</a></p>
+<p>Read author implementations alongside model interfaces, candidate construction, feedback paths and training inputs. Use version entry points and per-paper analyses to examine visual input, mask representations and call budgets. The figure connects hard-confuser construction with verifier inputs.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/PixVL-figure4.png"><img alt="Interfaces for constructing hard confusers" decoding="async" height="800" loading="lazy" src="assets/figures/PixVL-figure4.png" width="3200"/></a></p>
+<p class="figure-caption"><strong>Interfaces for constructing hard confusers.</strong> PixVL constructs verifier options using region indexing, neighbor retrieval and same-image structural negatives, connecting candidate filtering to training inputs. The dot cloud and set diagrams are schematic.</p>
+<p class="figure-credit">Figure 4 · Yicheng Xiao et al. · <a href="https://arxiv.org/abs/2608.01354v2">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h2 id="papers">Papers</h2>
+<p>Entries retain first-submission and formal-publication precision, read versions and conference status. Preprints are organized by technical topic. Classics follow chronological order; other categories use reverse chronology.</p>
+<h3 id="classics-and-foundations">Classics and foundations</h3>
+<ul>
+<li><p><strong>[2023-08-01][LISA] LISA: Reasoning Segmentation via Large Language Model</strong> · CVPR 2024 · published · first submission · Read version: 2308.00692v3</p>
+<p><a href="https://arxiv.org/abs/2308.00692">Paper</a> · <a href="https://arxiv.org/pdf/2308.00692v3">PDF</a> · <a href="https://github.com/dvlab-research/LISA">Code</a></p>
+<p>Connects a SEG output hidden vector to pixel decoding and introduces ReasonSeg for implicit-query segmentation.</p>
+</li>
+<li><p><strong>[2023-11-06][GLaMM] GLaMM: Pixel Grounding Large Multimodal Model</strong> · CVPR 2024 · published · first submission · Read version: 2311.03356v3</p>
+<p><a href="https://arxiv.org/abs/2311.03356">Paper</a> · <a href="https://arxiv.org/pdf/2311.03356v3">PDF</a> · <a href="https://github.com/mbzuai-oryx/groundingLMM">Code</a></p>
+<p>Interleaves conversational phrases and pixel masks, supporting dense language grounding with GranD and grounded-conversation generation protocols.</p>
+</li>
+<li><p><strong>[2024-01-18][OMG-Seg] OMG-Seg  : Is One Model Good Enough For All Segmentation?</strong> · CVPR 2024 · published · first submission · Read version: 2401.10229v2</p>
+<p><a href="https://arxiv.org/abs/2401.10229">Paper</a> · <a href="https://arxiv.org/pdf/2401.10229v2">PDF</a> · <a href="https://github.com/lxtGH/OMG-Seg">Code</a></p>
+<p>Unifies image/video/open-vocabulary/visual-prompt segmentation as query-mask classification, supplying shared perception for later MLLM pixel interfaces.</p>
+</li>
+<li><p><strong>[2024-03-21][PSALM] PSALM: Pixelwise SegmentAtion with Large Multi-Modal Model</strong> · ECCV 2024 · published · first submission · Read version: 2403.14598v1</p>
+<p><a href="https://arxiv.org/abs/2403.14598">Paper</a> · <a href="https://arxiv.org/pdf/2403.14598v1">PDF</a> · <a href="https://github.com/zamling/PSALM">Code</a></p>
+<p>Separates LLM-updated mask proposals from conditional classification, unifying class-, sentence- and visual-prompt segmentation.</p>
+</li>
+<li><p><strong>[2024-06-27][OMG-LLaVA] OMG-LLaVA  : Bridging Image-level, Object-level, Pixel-level Reasoning and Understanding</strong> · NeurIPS 2024 · published · first submission · Read version: 2406.19389v2</p>
+<p><a href="https://arxiv.org/abs/2406.19389">Paper</a> · <a href="https://arxiv.org/pdf/2406.19389v2">PDF</a> · <a href="https://github.com/lxtGH/OMG-Seg">Code</a></p>
+<p>A unified perception module encodes pixel/object tokens and connects language outputs to a frozen mask decoder through perception priors, reducing duplicate visual encoders.</p>
+</li>
+<li><p><strong>[2024-09-01][SAM4MLLM] SAM4MLLM: Enhance Multi-Modal Large Language Model for Referring Expression Segmentation</strong> · ECCV 2024 · published · first submission · Read version: 2409.10542v3</p>
+<p><a href="https://arxiv.org/abs/2409.10542">Paper</a> · <a href="https://arxiv.org/pdf/2409.10542v3">PDF</a> · <a href="https://github.com/AI-Application-and-Integration-Lab/SAM4MLLM">Code</a></p>
+<p>Converts mask supervision into textual boxes/positive-and-negative points, comparing one-pass PPG with two-round active-query PQPP.</p>
+</li>
+<li><p><strong>[2024-12-18][InstructSeg] InstructSeg: Unifying Instructed Visual Segmentation with Multi-modal Large Language Models</strong> · ICCV 2025 · published · first submission · Read version: 2412.14006v1</p>
+<p><a href="https://arxiv.org/abs/2412.14006">Paper</a> · <a href="https://arxiv.org/pdf/2412.14006v1">PDF</a> · <a href="https://github.com/congvvc/InstructSeg">Code</a></p>
+<p>Unifies image/video referring and reasoning segmentation through object-aware reference-frame compression and visually guided multigranular text fusion.</p>
+</li>
+<li><p><strong>[2025-03-03][UFO] UFO: A Unified Approach to Fine-grained Visual Perception via Open-ended Language Interface</strong> · NeurIPS 2025 · published · first submission · Read version: 2503.01342v3</p>
+<p><a href="https://arxiv.org/abs/2503.01342">Paper</a> · <a href="https://arxiv.org/pdf/2503.01342v3">PDF</a> · <a href="https://github.com/nnnth/UFO">Code</a></p>
+<p>Retrieves MLLM image features with mask-token hidden vectors to generate pixel masks, using multiple tokens for upsampling.</p>
+</li>
+<li><p><strong>[2025-03-17][HiMTok] HiMTok: Learning Hierarchical Mask Tokens for Image Segmentation with Large Multimodal Model</strong> · ICCV 2025 · published · first submission · Read version: 2503.13026v2</p>
+<p><a href="https://arxiv.org/abs/2503.13026">Paper</a> · <a href="https://arxiv.org/pdf/2503.13026v2">PDF</a> · <a href="https://github.com/yayafengzi/LMM-HiMTok">Code</a></p>
+<p>Learns a hierarchical mask tokenizer with at most 32 discrete tokens, supporting coarse-to-fine prediction and mask decoding without the original image.</p>
+</li>
+<li><p><strong>[2025-04-10][GLUS] GLUS: Global-Local Reasoning Unified into A Single Large Language Model for Video Segmentation</strong> · arXiv 2025 · preprint · first submission · Read version: 2504.07962v1</p>
+<p><a href="https://arxiv.org/abs/2504.07962">Paper</a> · <a href="https://arxiv.org/pdf/2504.07962v1">PDF</a> · <a href="https://github.com/GLUS-video/GLUS">Code</a></p>
+<p>Combines sparse global-context frames with locally consecutive query frames and jointly optimizes SAM2 memory with an MLLM for video-target persistence.</p>
+</li>
+</ul>
+<h3 id="semantic-spatial-and-embedding-interfaces">Semantic, spatial and embedding interfaces</h3>
+<ul>
+<li><p><strong>[2026-12-02][FFSeg] FFSeg: Freeze-and-Fuse for Remote Sensing Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2612.03399v1</p>
+<p><a href="https://arxiv.org/abs/2612.03399">Paper</a> · <a href="https://arxiv.org/pdf/2612.03399v1">PDF</a> · <a href="https://github.com/zhangyifan25/FFSeg">Project</a></p>
+<p>Combines fixed prompted VLMs and SAM with two supervised fusion networks and global/local revisiting for remote-sensing reasoning segmentation.</p>
+</li>
+<li><p><strong>[2026-09-17][AgriScope] AgriScope: Pixel-Grounded Multimodal Understanding for Agricultural Images</strong> · arXiv 2026 · preprint · first submission · Read version: 2609.20325v1</p>
+<p><a href="https://arxiv.org/abs/2609.20325">Paper</a> · <a href="https://arxiv.org/pdf/2609.20325v1">PDF</a> · <a href="https://github.com/boudiafA/AgriScope">Code</a></p>
+<p>Connects biological semantics, dense spatial features and language SEG states for agricultural images, with domain-specific multitask pixel-language data.</p>
+</li>
+<li><p><strong>[2026-09-08][SCoSeg] SCoSeg: What–Where Specialization with Semantic Conditioning for Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2609.08867v2</p>
+<p><a href="https://arxiv.org/abs/2609.08867">Paper</a> · <a href="https://arxiv.org/pdf/2609.08867v2">PDF</a></p>
+<p>Uses semantic prompts in coarse-box prediction and ROI refinement before SAM3 jointly reads semantic/spatial prompts.</p>
+</li>
+<li><p><strong>[2026-07-06][DGSeg] DGSeg: Dynamic Gating of Semantic–Spatial Guided Predictions for Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2607.04779v1</p>
+<p><a href="https://arxiv.org/abs/2607.04779">Paper</a> · <a href="https://arxiv.org/pdf/2607.04779v1">PDF</a> · <a href="https://github.com/RZZeng/DGSeg">Code</a></p>
+<p>Feeds semantic descriptions and spatial boxes to independent SAM3 branches, then dynamically gates their pixel outputs.</p>
+</li>
+<li><p><strong>[2026-05-28][FlowSeg] FlowSeg: Dynamic Semantic Guidance for LLM-Conditioned Segmentation</strong> · ICML 2026 · published · first submission · Read version: 2605.29461v1</p>
+<p><a href="https://arxiv.org/abs/2605.29461">Paper</a> · <a href="https://arxiv.org/pdf/2605.29461v1">PDF</a> · <a href="https://proceedings.mlr.press/v306/zhang26bb.html">Proceedings</a> · <a href="https://zkzhang98.github.io/FlowSeg_page">Project</a></p>
+<p>Continuously updates language conditions and candidate queries within the mask decoder to reduce semantic target-selection errors.</p>
+</li>
+<li><p><strong>[2026-05-21][SegCompass] SegCompass: Exploring Interpretable Alignment with Sparse Autoencoders for Enhanced Reasoning Segmentation</strong> · CVPR 2026 · published · first submission · Read version: 2605.22658v1</p>
+<p><a href="https://arxiv.org/abs/2605.22658">Paper</a> · <a href="https://arxiv.org/pdf/2605.22658v1">PDF</a> · <a href="https://github.com/ZhenyuLU-Heliodore/SegCompass">Code</a></p>
+<p>Uses a fixed sparse autoencoder to form concept-slot heatmaps linking CoT hidden states and pixel decoding.</p>
+</li>
+<li><p><strong>[2026-05-08][Qwen3-VL-Seg] Qwen3-VL-Seg: Unlocking Open-World Referring Segmentation with Vision-Language Grounding</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.07141v1</p>
+<p><a href="https://arxiv.org/abs/2605.07141">Paper</a> · <a href="https://arxiv.org/pdf/2605.07141v1">PDF</a></p>
+<p>Uses predicted boxes as structural priors for a compact native mask decoder and explicitly evaluates recovery of general MLLM capabilities.</p>
+</li>
+<li><p><strong>[2026-04-20][AnchorSeg] AnchorSeg: Language Grounded Query Banks for Reasoning Segmentation</strong> · ACL 2026 · published · first submission · Read version: 2604.18562v3</p>
+<p><a href="https://arxiv.org/abs/2604.18562">Paper</a> · <a href="https://arxiv.org/pdf/2604.18562v3">PDF</a> · <a href="https://github.com/rui-qian/AnchorSeg">Code</a></p>
+<p>Separates SEG spatial anchors from multiple context queries and aligns language/pixels with token-mask cycle consistency.</p>
+</li>
+<li><p><strong>[2026][FCLM] Hugging Visual Prompt and Segmentation Tokens: Consistency Learning for Fine-Grained Visual Understanding in MLLMs</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-Hugging</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Aligns visual-region position tokens and output SEG through two-stage self-reconstruction/latent consistency, jointly supporting captioning and grounding.</p>
+</li>
+<li><p><strong>[2026][OVCOS-Binding] Training-Free Open-Vocabulary Camouflaged Object Segmentation via Fine-Grained Object Binding and Adaptive Hybrid Prompt</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-OVCamo</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Ren_Training-Free_Open-Vocabulary_Camouflaged_Object_Segmentation_via_Fine-Grained_Object_Binding_and_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Ren_Training-Free_Open-Vocabulary_Camouflaged_Object_Segmentation_via_Fine-Grained_Object_Binding_and_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Binds SAM prompts to offline MLLM descriptions and CLIP region statistics for open-vocabulary camouflaged objects.</p>
+</li>
+<li><p><strong>[2025-11-10][NOVO] NOVO: Bridging LLaVA and SAM with Visual-only Prompts for Reasoning Segmentation</strong> · arXiv 2025 · preprint · first submission · Read version: 2511.06651v1</p>
+<p><a href="https://arxiv.org/abs/2511.06651">Paper</a> · <a href="https://arxiv.org/pdf/2511.06651v1">PDF</a></p>
+<p>Converts MLLM SEG–visual-patch similarity into masks and positive/negative point prompts, then uses SAM candidates to refine boundaries and instance outputs.</p>
+</li>
+<li><p><strong>[2025-10-19][LENS-Keypoints] Robust Reasoning Segmentation for Open-World MLLMs without Catastrophic Forgetting</strong> · IJCV 2026 · published · first submission · Read version: 2510.16785v2</p>
+<p><a href="https://arxiv.org/abs/2510.16785">Paper</a> · <a href="https://arxiv.org/pdf/2510.16785v2">PDF</a> · <a href="https://github.com/HKUST-LongGroup/LENS">Code</a></p>
+<p>Trains a keypoint head on accessible intermediate features of a frozen MLLM to add segmentation tools, while separately evaluating general tasks and routing.</p>
+</li>
+<li><p><strong>[2025-10-13][CoPRS] CoPRS: Learning Positional Prior from Chain-of-Thought for Reasoning Segmentation</strong> · ICLR 2026 · published · first submission · Read version: 2510.11173v3</p>
+<p><a href="https://arxiv.org/abs/2510.11173">Paper</a> · <a href="https://arxiv.org/pdf/2510.11173v3">PDF</a> · <a href="https://github.com/ZhenyuLU-Heliodore/CoPRS">Code</a></p>
+<p>Generates a condensed position token after CoT, directly queries pixel features for a supervised heatmap and combines GRPO with pixel losses.</p>
+</li>
+<li><p><strong>[2025-08-19][LENS] LENS: Learning to Segment Anything with Unified Reinforced Reasoning</strong> · AAAI 2026 · published · first submission · Read version: 2508.14153v2</p>
+<p><a href="https://arxiv.org/abs/2508.14153">Paper</a> · <a href="https://arxiv.org/pdf/2508.14153v2">PDF</a> · <a href="https://github.com/hustvl/LENS">Code</a></p>
+<p>Appends contextual queries after CoT and box generation to connect SAM2, jointly optimizing format/box/mask rewards and pixel supervision.</p>
+</li>
+<li><p><strong>[2025-07-17][HRSeg] HRSeg: High-Resolution Visual Perception and Enhancement for Reasoning Segmentation</strong> · arXiv 2025 · preprint · first submission · Read version: 2507.12883v2</p>
+<p><a href="https://arxiv.org/abs/2507.12883">Paper</a> · <a href="https://arxiv.org/pdf/2507.12883v2">PDF</a></p>
+<p>Adds global/local high-resolution features and region interaction to SAM proposals, learning semantic similarity and IoP to select/merge target masks.</p>
+</li>
+</ul>
+<h3 id="native-pixels-and-discrete-masks">Native pixels and discrete masks</h3>
+<ul>
+<li><p><strong>[2026-11-11][OVB] Open Vision Banana: A Fully Open Recipe for Generative Visual Perception</strong> · arXiv 2026 · preprint · first submission · Read version: 2611.15844v1</p>
+<p><a href="https://arxiv.org/abs/2611.15844">Paper</a> · <a href="https://arxiv.org/pdf/2611.15844v1">PDF</a> · <a href="https://github.com/OpenVisionBanana/OpenVisionBanana">Code</a></p>
+<p>Uses a public image generator to render perception outputs as RGB, reads masks through deterministic colors and ensembles reordered legends to improve binding.</p>
+</li>
+<li><p><strong>[2026-10-21][LLMSeg] LLMSeg: Training-Free Text-Prompted Image Segmentation with B-Splines</strong> · arXiv 2026 · preprint · first submission · Read version: 2610.29409v1</p>
+<p><a href="https://arxiv.org/abs/2610.29409">Paper</a> · <a href="https://arxiv.org/pdf/2610.29409v1">PDF</a></p>
+<p>A fixed general MLLM emits rasterizable B-spline boundaries and revises them over multiple turns, using a deterministic mask backend.</p>
+</li>
+<li><p><strong>[2026-09-28][SegBanana] SegBanana: Steering Unified Multimodal Models into Medical Segmenters</strong> · arXiv 2026 · preprint · first submission · Read version: 2609.34235v1</p>
+<p><a href="https://arxiv.org/abs/2609.34235">Paper</a> · <a href="https://arxiv.org/pdf/2609.34235v1">PDF</a></p>
+<p>Combines retrieved medical support examples, fixed image generation/editing and comparative feedback in a state-controlled mask-construction process.</p>
+</li>
+<li><p><strong>[2026-08-14][FIRM] FIRM: Fine-Grained Intra-Token Representation of Masks for Remote Sensing Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.13980v1</p>
+<p><a href="https://arxiv.org/abs/2608.13980">Paper</a> · <a href="https://arxiv.org/pdf/2608.13980v1">PDF</a> · <a href="https://github.com/earth-insights/FIRM">Code</a></p>
+<p>Predicts binary subgrid-pattern codes within each visual token and restores boundaries with a continuous residual renderer.</p>
+</li>
+<li><p><strong>[2026-08-11][MedUP] MedUP: Bridging Medical Understanding and Perception with Adaptive Region Tokens</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.10635v3</p>
+<p><a href="https://arxiv.org/abs/2608.10635">Paper</a> · <a href="https://arxiv.org/pdf/2608.10635v3">PDF</a></p>
+<p>Uses fidelity-constrained adaptive region codes for medical region inputs, segmentation, QA and multiregion output, with separate joint-evidence success evaluation.</p>
+</li>
+<li><p><strong>[2026-08-02][PixVL] PixVL: Self-Supervised Training of Pixel-Level MLLMs via a Unified Mask--Text Consistency Cycle</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.01354v2</p>
+<p><a href="https://arxiv.org/abs/2608.01354">Paper</a> · <a href="https://arxiv.org/pdf/2608.01354v2">PDF</a></p>
+<p>Combines mask-to-text descriptions with text-to-mask cycle checks to study discriminative language and pixel-output credit assignment.</p>
+</li>
+<li><p><strong>[2026-03-25][GenMask] GenMask: Adapting DiT for Segmentation via Direct Mask Generation</strong> · CVPR 2026 · published · first submission · Read version: 2603.23906v2</p>
+<p><a href="https://arxiv.org/abs/2603.23906">Paper</a> · <a href="https://arxiv.org/pdf/2603.23906v2">PDF</a></p>
+<p>Adapts an image-generation DiT to deterministic one-step mask generation, retains joint image generation and compares VAE mask readout with a dedicated segmentation head.</p>
+</li>
+<li><p><strong>[2026-03-19][SELF1E] Rethinking MLLM Itself as a Segmenter with a Single Segmentation Token</strong> · CVPR 2026 · published · first submission · Read version: 2603.19026v1</p>
+<p><a href="https://arxiv.org/abs/2603.19026">Paper</a> · <a href="https://arxiv.org/pdf/2603.19026v1">PDF</a> · <a href="https://github.com/ANDYZAQ/SELF1E/tree/4b9c56557600a06f04afe973ab23e378c091e379">Code</a></p>
+<p>Multiplies a single SEG representation by high-resolution image features to produce masks; residual feature restoration and amplification address localization losses from visual compression.</p>
+</li>
+<li><p><strong>[2025-11-29][STAMP] Better, Stronger, Faster: Tackling the Trilemma in MLLM-based Segmentation with Simultaneous Textual Mask Prediction</strong> · CVPR 2026 · published · first submission · Read version: 2512.00395v1</p>
+<p><a href="https://arxiv.org/abs/2512.00395">Paper</a> · <a href="https://arxiv.org/pdf/2512.00395v1">PDF</a> · <a href="https://github.com/HKUST-LongGroup/STAMP">Code</a></p>
+<p>Uses two-stage parallel patch masks; STAMPlus extends this with structured target IDs, shared multiclass masks and one checkpoint across tasks.</p>
+</li>
+<li><p><strong>[2025-09-08][Text4Seg++] Text4Seg++: Advancing Image Segmentation via Generative Language Modeling</strong> · arXiv 2025 · preprint · first submission · Read version: 2509.06321v1</p>
+<p><a href="https://arxiv.org/abs/2509.06321">Paper</a> · <a href="https://arxiv.org/pdf/2509.06321v1">PDF</a></p>
+<p>Autoregressively represents masks as binary semantic bricks inside boxes, unifying referring, reasoning, target-absent and remote-sensing segmentation in one language model.</p>
+</li>
+</ul>
+<h3 id="text-prompts-and-interaction">Text prompts and interaction</h3>
+<ul>
+<li><p><strong>[2026-05-28][VisHarness] Train the Agent, Not the Expert: Learning to Harness Heterogeneous Experts for Multi-Turn Visual Reasoning</strong> · NeurIPS 2026 (accepted) · first submission · Read version: 2605.29894v2</p>
+<p><a href="https://arxiv.org/abs/2605.29894">Paper</a> · <a href="https://arxiv.org/pdf/2605.29894v2">PDF</a> · <a href="https://github.com/fyw1999/VisHarness">Code</a></p>
+<p>Trains segmentation/counting tool policies through SFT and multiturn GRPO over fixed visual experts, using text placeholders to bound visual-history costs.</p>
+</li>
+<li><p><strong>[2026-05-19][VASA] Vision Harnessing Agent for Open Ad-hoc Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.19410v2</p>
+<p><a href="https://arxiv.org/abs/2605.19410">Paper</a> · <a href="https://arxiv.org/pdf/2605.19410v2">PDF</a> · <a href="https://github.com/Wayne2Wang/VASA">Code</a></p>
+<p>Uses fixed VLM/SAM3 experts, persistent working masks, deterministic set editing, planning and recovery for ad-hoc visual concepts.</p>
+</li>
+<li><p><strong>[2026-05-17][IC-Seg] Don't Guess, Just Ask: Resolving Ambiguity in Referring Segmentation via Multi-turn Clarification</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.17531v2</p>
+<p><a href="https://arxiv.org/abs/2605.17531">Paper</a> · <a href="https://arxiv.org/pdf/2605.17531v2">PDF</a> · <a href="https://github.com/iSEE-Laboratory/IC-Seg">Project</a></p>
+<p>Clarifies the user's intended target before grounding/segmentation, training when to ask and stop with trajectory, turn and step signals.</p>
+</li>
+<li><p><strong>[2026-05-13][Seg-Agent] Seg-Agent: Test-Time Multimodal Reasoning for Training-Free Language-Guided Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.12953v1</p>
+<p><a href="https://arxiv.org/abs/2605.12953">Paper</a> · <a href="https://arxiv.org/pdf/2605.12953v1">PDF</a> · <a href="https://github.com/Fanye12/Seg-Agent">Project</a></p>
+<p>Uses multiview box proposals, visual selection and revision to improve segmentation with fixed models and no added task training.</p>
+</li>
+<li><p><strong>[2026-02-13][ConverSeg] Conversational Image Segmentation: Grounding Abstract Concepts with Scalable Supervision</strong> · CVPR 2026 · published · first submission · Read version: 2602.13195v1</p>
+<p><a href="https://arxiv.org/abs/2602.13195">Paper</a> · <a href="https://arxiv.org/pdf/2602.13195v1">PDF</a></p>
+<p>Trains segmentation on conversational intent and positive/negative targets, supplies a benchmark with human queries and explicitly handles target-absent instructions.</p>
+</li>
+<li><p><strong>[2026-01-24][CoT-Seg] CoT-Seg: Rethinking Segmentation with Chain-of-Thought Reasoning and Self-Correction</strong> · arXiv 2026 · preprint · first submission · Read version: 2601.17420v1</p>
+<p><a href="https://arxiv.org/abs/2601.17420">Paper</a> · <a href="https://arxiv.org/pdf/2601.17420v1">PDF</a></p>
+<p>Uses a reasoner to generate capability-compatible meta-queries; an evaluator inspects masks, proposes region additions/subtractions and can roll back. External retrieval is optional.</p>
+</li>
+<li><p><strong>[2025-12-31][EVOL-SAM3] Evolving, Not Training: Zero-Shot Reasoning Segmentation via Evolutionary Prompting</strong> · arXiv 2025 · preprint · first submission · Read version: 2512.24702v1</p>
+<p><a href="https://arxiv.org/abs/2512.24702">Paper</a> · <a href="https://arxiv.org/pdf/2512.24702v1">PDF</a> · <a href="https://github.com/AHideoKuzeA/Evol-SAM3">Code</a></p>
+<p>Evolves textual prompts on frozen MLLM/SAM3 through semantic gates, pairwise tournaments and geometric-candidate arbitration as test-time search.</p>
+</li>
+<li><p><strong>[2025-12-30][RSAgent] RSAgent: Learning to Reason and Act for Text-Guided Segmentation via Multi-Turn Tool Invocations</strong> · arXiv 2025 · preprint · first submission · Read version: 2512.24023v1</p>
+<p><a href="https://arxiv.org/abs/2512.24023">Paper</a> · <a href="https://arxiv.org/pdf/2512.24023v1">PDF</a></p>
+<p>Learns zoom, rotation, SAM2 prompts and stopping through synthetic multi-turn tool-trajectory cold starts and joint process/terminal GRPO.</p>
+</li>
+<li><p><strong>[2025-12-11][GETok] Grounding Everything in Tokens for Multimodal Large Language Models</strong> · CVPR 2026 · published · first submission · Read version: 2512.10554v2</p>
+<p><a href="https://arxiv.org/abs/2512.10554">Paper</a> · <a href="https://arxiv.org/pdf/2512.10554v2">PDF</a></p>
+<p>Adds 2D grid and offset/delete tokens to the language vocabulary, representing points, boxes, masks and polylines through proposal then refinement.</p>
+</li>
+<li><p><strong>[2025-06-04][RSVP] RSVP: Reasoning Segmentation via Visual Prompting and Multi-modal Chain-of-Thought</strong> · ACL 2025 · published · first submission · Read version: 2506.04277v1</p>
+<p><a href="https://arxiv.org/abs/2506.04277">Paper</a> · <a href="https://arxiv.org/pdf/2506.04277v1">PDF</a></p>
+<p>Compresses MLLM reasoning into grid-region IDs and object names as spatial/semantic prompts for a trained vision-language segmentation module.</p>
+</li>
+<li><p><strong>[2025-03-11][SegAgent] SegAgent: Exploring Pixel Understanding Capabilities in MLLMs by Imitating Human Annotator Trajectories</strong> · CVPR 2025 · published · first submission · Read version: 2503.08625v1</p>
+<p><a href="https://arxiv.org/abs/2503.08625">Paper</a> · <a href="https://arxiv.org/pdf/2503.08625v1">PDF</a> · <a href="https://github.com/aim-uofa/SegAgent">Code</a></p>
+<p>Simulates human annotation clicks from GT errors, learns a multi-turn policy that inspects masks and uses a PRM to select candidate actions.</p>
+</li>
+</ul>
+<h3 id="reinforcement-learning-reasoning-compression-and-deployment">Reinforcement learning, reasoning compression and deployment</h3>
+<ul>
+<li><p><strong>[2026-11-11][HISD] Hint-Informed Self-Distillation for Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2611.14931v1</p>
+<p><a href="https://arxiv.org/abs/2611.14931">Paper</a> · <a href="https://arxiv.org/pdf/2611.14931v1">PDF</a></p>
+<p>An EMA teacher conditioned on annotation-derived Segment Hints rescores student trajectories, changing token-update magnitudes only for positive advantages.</p>
+</li>
+<li><p><strong>[2026-10-30][DA-CoT] Attention Maps Know When to Think: Training-Free Difficulty-Aware Chain-of-Thought for Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2610.41618v1</p>
+<p><a href="https://arxiv.org/abs/2610.41618">Paper</a> · <a href="https://arxiv.org/pdf/2610.41618v1">PDF</a> · <a href="https://github.com/chanseul01/DA-CoT">Project</a></p>
+<p>Uses attention entropy to choose CoT or direct answering and switches strategies once when coordinate formatting fails.</p>
+</li>
+<li><p><strong>[2026-09-28][SWiM] Revisit to Segment: Working Memory Distillation for Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2609.34863v3</p>
+<p><a href="https://arxiv.org/abs/2609.34863">Paper</a> · <a href="https://arxiv.org/pdf/2609.34863v3">PDF</a></p>
+<p>Distills working memory from revisited attempts into a single-pass segmentation policy, combining token-level JSD and pixel-outcome GRPO.</p>
+</li>
+<li><p><strong>[2026-09-25][LIRSeg] Skip the Talk, Re-Focus on Vision: Latent Reasoning for Reasoning Segmentation in Multimodal Large Language Models</strong> · arXiv 2026 · preprint · first submission · Read version: 2609.30783v1</p>
+<p><a href="https://arxiv.org/abs/2609.30783">Paper</a> · <a href="https://arxiv.org/pdf/2609.30783v1">PDF</a></p>
+<p>Replaces long explicit CoT with 4 learned latent tokens, using spatial alignment and RL for target inference and localization.</p>
+</li>
+<li><p><strong>[2026-08-15][FloodReasonBench] FloodReasonBench: Benchmarking VLM Reasoning Segmentation for Embodied Flood Response at the Edge</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.15410v1</p>
+<p><a href="https://arxiv.org/abs/2608.15410">Paper</a> · <a href="https://arxiv.org/pdf/2608.15410v1">PDF</a></p>
+<p>Separates flood-language segmentation from Jetson prefix computation, compressed-feature communication and remote processing to expose split-point quality/cost tradeoffs.</p>
+</li>
+<li><p><strong>[2026-08-02][VespaSeg] VespaSeg: A Resource-Aware Ground-then-Segment Pipeline for Referring Expression Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.01077v1</p>
+<p><a href="https://arxiv.org/abs/2608.01077">Paper</a> · <a href="https://arxiv.org/pdf/2608.01077v1">PDF</a> · <a href="https://github.com/Savidilsh/VespaSeg">Code</a></p>
+<p>Uses Florence-2 and MobileSAM in a compact ground-then-segment pipeline, reporting mask quality, model memory and cached-image query costs separately.</p>
+</li>
+<li><p><strong>[2026-07-16][OP-HRG] Reasoning-Guided Part-Level Visual Grounding via Reinforcement Learning</strong> · arXiv 2026 · preprint · first submission · Read version: 2607.15374v1</p>
+<p><a href="https://arxiv.org/abs/2607.15374">Paper</a> · <a href="https://arxiv.org/pdf/2607.15374v1">PDF</a> · <a href="https://github.com/sajeedmehrab/op-hrg">Code</a></p>
+<p>Combines object-to-part hierarchical localization, reflection and optional crop re-encoding with part-specific GRPO and anti-degradation rewards.</p>
+</li>
+<li><p><strong>[2026-07-13][CycleGRPO] Actor as Its Own Critic: Unifying Region Understanding and Localization via CycleGRPO</strong> · ECCV 2026 (accepted) · accepted · first submission · Read version: 2607.11581v2</p>
+<p><a href="https://arxiv.org/abs/2607.11581">Paper</a> · <a href="https://arxiv.org/pdf/2607.11581v2">PDF</a> · <a href="https://github.com/devinxzhang/CycleGRPO">Code</a></p>
+<p>Trains region description and reverse localization in one model through a cycle, testing capability tradeoffs against one-direction optimization.</p>
+</li>
+<li><p><strong>[2026-07-07][SegAnswer] Segmentation before Answering: Pixel Grounding for MLLM Visual Reasoning</strong> · arXiv 2026 · preprint · first submission · Read version: 2607.05798v1</p>
+<p><a href="https://arxiv.org/abs/2607.05798">Paper</a> · <a href="https://arxiv.org/pdf/2607.05798v1">PDF</a></p>
+<p>Uses segmentation as a visual-thinking action, reinserting predicted-region patches before answers and post-training on final-answer rewards.</p>
+</li>
+<li><p><strong>[2026-06-26][PAYN] Position Is All You Need: A Free Lunch Token Compression Strategy for MLLM-based Referring Expression Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.26142v1</p>
+<p><a href="https://arxiv.org/abs/2608.26142">Paper</a> · <a href="https://arxiv.org/pdf/2608.26142v1">PDF</a> · <a href="https://github.com/YuhanLiu231/PAYN">Code</a></p>
+<p>Studies spatial distortion under visual-token compression, using spatially uniform selection and original position IDs for referring-segmentation quality/compute tradeoffs.</p>
+</li>
+<li><p><strong>[2026-05-22][GRTO] GRTO: Group Relative Tool Optimization for Referring Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.23500v4</p>
+<p><a href="https://arxiv.org/abs/2605.23500">Paper</a> · <a href="https://arxiv.org/pdf/2605.23500v4">PDF</a></p>
+<p>Jointly optimizes MLLM policies and differentiable segmentation tools, distinguishing fixed-tool GRPO, offline tool bootstrap and joint post-training.</p>
+</li>
+<li><p><strong>[2026-04-02][WISE] Efficient Reasoning via Thought Compression for Language Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2604.02040v1</p>
+<p><a href="https://arxiv.org/abs/2604.02040">Paper</a> · <a href="https://arxiv.org/pdf/2604.02040v1">PDF</a> · <a href="https://github.com/mrazhou/WISE">Code</a></p>
+<p>Trains a sequence of short thought, answer and subsequent long explanation; self-similarity/length feedback compresses reasoning, and inference omits the long explanation.</p>
+</li>
+<li><p><strong>[2026-03-15][StAR] StAR: Segment Anything Reasoner</strong> · arXiv 2026 · preprint · first submission · Read version: 2603.14382v2</p>
+<p><a href="https://arxiv.org/abs/2603.14382">Paper</a> · <a href="https://arxiv.org/pdf/2603.14382v2">PDF</a> · <a href="https://github.com/ysj9909/StAR">Code</a></p>
+<p>Builds ReasonSeg-X/R and scales prompt-based reasoning segmentation through graded pixel rewards, extreme-advantage sampling and multi-response mask aggregation.</p>
+</li>
+<li><p><strong>[2026-03-04][DPAD] Discriminative Perception via Anchored Description for Reasoning Segmentation</strong> · CVPR 2026 · published · first submission · Read version: 2603.04002v1</p>
+<p><a href="https://arxiv.org/abs/2603.04002">Paper</a> · <a href="https://arxiv.org/pdf/2603.04002v1">PDF</a> · <a href="https://github.com/mrazhou/DPAD">Code</a></p>
+<p>Adds a target-anchored caption-relative semantic reward to GRPO geometry rewards, encouraging focused localization and shorter responses.</p>
+</li>
+<li><p><strong>[2026-02-25][Dr-Seg] Dr. Seg: Revisiting GRPO Training for Visual Large Language Models through Perception-Oriented Design</strong> · CVPR 2026 · published · first submission · Read version: 2603.00152v2</p>
+<p><a href="https://arxiv.org/abs/2603.00152">Paper</a> · <a href="https://arxiv.org/pdf/2603.00152v2">PDF</a> · <a href="https://github.com/eVI-group-SCU/Dr-Seg">Code</a></p>
+<p>Encourages multiview exploration with look evidence prompts and applies GRPO to continuous box/count/point rewards normalized by historical quantiles.</p>
+</li>
+<li><p><strong>[2026-01-15][DR2Seg] DR²Seg: Decomposed Two-Stage Rollouts for Efficient Reasoning Segmentation in Multimodal Large Language Models</strong> · ICML 2026 · published · first submission · Read version: 2601.09981v2</p>
+<p><a href="https://arxiv.org/abs/2601.09981">Paper</a> · <a href="https://arxiv.org/pdf/2601.09981v2">PDF</a> · <a href="https://github.com/harrylin-hyl/DR2Seg">Code</a></p>
+<p>During training, refers again using a model-generated target description, combining description verification and conditional length rewards to compress reasoning.</p>
+</li>
+<li><p><strong>[2026][RISE] Reasoning via Implicit Self-supervised Emergence for Instruction Segmentation</strong> · AAAI 2026 · published · publication_year · Read version: AAAI2026-38382</p>
+<p><a href="https://ojs.aaai.org/index.php/AAAI/article/download/38382/42344">Paper</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/download/38382/42344">PDF</a> · <a href="https://github.com/mrazhou/RISE">Code</a></p>
+<p>Trains localization using frozen-CLIP semantic similarity between predicted regions/instructions without training GT boxes or masks, then connects SAM2.</p>
+</li>
+<li><p><strong>[2025-11-15][FastReasonSeg] Fast Reasoning Segmentation for Images and Videos</strong> · CVPR 2026 · published · first submission · Read version: 2511.12368v1</p>
+<p><a href="https://arxiv.org/abs/2511.12368">Paper</a> · <a href="https://arxiv.org/pdf/2511.12368v1">PDF</a></p>
+<p>Distills reasoning and tool plans over structured digital twins, optimizing small language models with GT segmentation rewards and teacher-reasoning scores.</p>
+</li>
+<li><p><strong>[2025-06-27][Seg-R1] Seg-R1: Segmentation Can Be Surprisingly Simple with Reinforcement Learning</strong> · arXiv 2025 · preprint · first submission · Read version: 2506.22624v1</p>
+<p><a href="https://arxiv.org/abs/2506.22624">Paper</a> · <a href="https://arxiv.org/pdf/2506.22624v1">PDF</a></p>
+<p>Learns GRPO box/point/label policies from foreground-mask GT, tests transfer to textual referring/implicit segmentation and exposes exploitation of structural rewards.</p>
+</li>
+<li><p><strong>[2025-05-29][PixelThink] PixelThink: Towards Efficient Chain-of-Pixel Reasoning</strong> · arXiv 2025 · preprint · first submission · Read version: 2505.23727v1</p>
+<p><a href="https://arxiv.org/abs/2505.23727">Paper</a> · <a href="https://arxiv.org/pdf/2505.23727v1">PDF</a></p>
+<p>Modulates training length rewards with external difficulty and generation-probability margins, evaluating segmentation/explanation through composite per-token measures.</p>
+</li>
+<li><p><strong>[2025-05-28][SAM-R1] SAM-R1: Leveraging SAM for Reward Feedback in Multimodal Segmentation via Reinforcement Learning</strong> · arXiv 2025 · preprint · first submission · Read version: 2505.22596v1</p>
+<p><a href="https://arxiv.org/abs/2505.22596">Paper</a> · <a href="https://arxiv.org/pdf/2505.22596v1">PDF</a></p>
+<p>Feeds GT quality of SAM masks into GRPO and uses asymmetric clipping with a token-aggregated optimization objective.</p>
+</li>
+<li><p><strong>[2025-03-09][Seg-Zero] Seg-Zero: Reasoning-Chain Guided Segmentation via Cognitive Reinforcement</strong> · arXiv 2025 · preprint · first submission · Read version: 2503.06520v3</p>
+<p><a href="https://arxiv.org/abs/2503.06520">Paper</a> · <a href="https://arxiv.org/pdf/2503.06520v3">PDF</a> · <a href="https://github.com/JIA-Lab-research/Seg-Zero">Code</a></p>
+<p>Learns box/point geometry with GRPO without CoT cold-start annotations, decoupling reasoning and a frozen segmenter.</p>
+</li>
+</ul>
+<h3 id="interactive-correction-and-medical-segmentation">Interactive correction and medical segmentation</h3>
+<ul>
+<li><p><strong>[2026-12-03][Seg-RSI] Seg-RSI: Harness-Tool Co-Evolution for Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2612.05647v1</p>
+<p><a href="https://arxiv.org/abs/2612.05647">Paper</a> · <a href="https://arxiv.org/pdf/2612.05647v1">PDF</a></p>
+<p>Keeps the VLM fixed while offline execution diagnostics co-evolve the agent harness and SAM2 decoder, selecting versions by complete-system development-set gains.</p>
+</li>
+<li><p><strong>[2026-12-01][SPIRE] SPIRE: Spatially-grounded Progressive Injection with Reciprocal Exchange for Medical Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2612.01507v1</p>
+<p><a href="https://arxiv.org/abs/2612.01507">Paper</a> · <a href="https://arxiv.org/pdf/2612.01507v1">PDF</a></p>
+<p>Uses multigranular spatial latent states, paired attention biases and reciprocal vision-language feedback to generate medical masks and location explanations jointly.</p>
+</li>
+<li><p><strong>[2026-10-20][SurgReasonSeg] Complexity-Aware Surgical Video Reasoning Segmentation with Digital Twin and Context Memory</strong> · arXiv 2026 · preprint · first submission · Read version: 2610.28776v1</p>
+<p><a href="https://arxiv.org/abs/2610.28776">Paper</a> · <a href="https://arxiv.org/pdf/2610.28776v1">PDF</a></p>
+<p>Indexes surgical-video digital-twin candidate masks and selects targets using two reasoning-length adapters, temporal windows and case memory.</p>
+</li>
+<li><p><strong>[2026-09-18][SIRA] SIRA: Reasoning-Aware Surgical Instrument Segmentation via Query-Anchored Alignment</strong> · arXiv 2026 · preprint · first submission · Read version: 2609.21402v1</p>
+<p><a href="https://arxiv.org/abs/2609.21402">Paper</a> · <a href="https://arxiv.org/pdf/2609.21402v1">PDF</a> · <a href="https://github.com/linxir226/SIRA">Code</a></p>
+<p>Separates surgical-target SEG states from 64 global QUERY representations, and aligns each query with both pixel features and target prompts.</p>
+</li>
+<li><p><strong>[2026-08-27][MedREAL] From Reasoning to Pixels: Grounded Medical Multimodal LLMs for VQA and Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.26856v1</p>
+<p><a href="https://arxiv.org/abs/2608.26856">Paper</a> · <a href="https://arxiv.org/pdf/2608.26856v1">PDF</a> · <a href="https://github.com/NUST-Machine-Intelligence-Laboratory/MedREAL">Project</a></p>
+<p>Pools reasoning representations from QA hidden states and fuses SAM visual context to produce medical answers and evidence masks jointly.</p>
+</li>
+<li><p><strong>[2026-08-10][MedPixel] MedPixel: A Unified Pixel-Language Model for Medical Reasoning and Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.09818v1</p>
+<p><a href="https://arxiv.org/abs/2608.09818">Paper</a> · <a href="https://arxiv.org/pdf/2608.09818v1">PDF</a></p>
+<p>Combines medical pixel-language alignment and offline pixel preferences for explicit/implicit, explanatory and interactive segmentation.</p>
+</li>
+<li><p><strong>[2026-03-01][AG-VAS] AG-VAS: Anchor-Guided Zero-Shot Visual Anomaly Segmentation with Large Multimodal Models</strong> · CVPR 2026 · published · first submission · Read version: 2603.01305v2</p>
+<p><a href="https://arxiv.org/abs/2603.01305">Paper</a> · <a href="https://arxiv.org/pdf/2603.01305v2">PDF</a> · <a href="https://github.com/xiaozhen228/AG-VAS">Code</a></p>
+<p>Jointly decodes absolute anomaly and normal/anomaly-relative semantic anchors, separately evaluating anomaly regions and empty-mask rejection on normal images.</p>
+</li>
+<li><p><strong>[2026-03-01][GroundedSurg] GroundedSurg: A Multi-Procedure Benchmark for Language-Conditioned Surgical Tool Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2603.01108v1</p>
+<p><a href="https://arxiv.org/abs/2603.01108">Paper</a> · <a href="https://arxiv.org/pdf/2603.01108v1">PDF</a> · <a href="https://github.com/gaash-lab/GroundedSurg">Code</a></p>
+<p>Builds a language-conditioned surgical-instrument instance benchmark and compares pipelines in which MLLMs predict boxes/points for frozen mask backends.</p>
+</li>
+<li><p><strong>[2026-02-03][MedSAM-Agent] MedSAM-Agent: Empowering Interactive Medical Image Segmentation with Multi-turn Agentic Reinforcement Learning</strong> · arXiv 2026 · preprint · first submission · Read version: 2602.03320v1</p>
+<p><a href="https://arxiv.org/abs/2602.03320">Paper</a> · <a href="https://arxiv.org/pdf/2602.03320v1">PDF</a> · <a href="https://github.com/CUHK-AIM-Group/MedSAM-Agent">Code</a></p>
+<p>Cold-starts from simulated-expert mixed box/click trajectories, then learns medical multi-turn segmentation and stopping with terminal-quality and process-cost rewards.</p>
+</li>
+<li><p><strong>[2026-01-06][IBISAgent] IBISAgent: Reinforcing Pixel-Level Visual Reasoning in MLLMs for Universal Biomedical Object Referring and Segmentation</strong> · CVPR 2026 · published · first submission · Read version: 2601.03054v4</p>
+<p><a href="https://arxiv.org/abs/2601.03054">Paper</a> · <a href="https://arxiv.org/pdf/2601.03054v4">PDF</a> · <a href="https://github.com/Yankai96/IBISAgent">Code</a></p>
+<p>Learns medical segmentation corrections through visible mask feedback, positive/negative clicks and stopping, using cold-start trajectories and fine-grained RL.</p>
+</li>
+<li><p><strong>[2026][R2-Seg] R2-Seg: Training-Free OOD Medical Tumor Segmentation via Anatomical Reasoning and Statistical Rejection</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-R2-Seg</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shen_R2-Seg_Training-Free_OOD_Medical_Tumor_Segmentation_via_Anatomical_Reasoning_and_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Shen_R2-Seg_Training-Free_OOD_Medical_Tumor_Segmentation_via_Anatomical_Reasoning_and_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Plans anatomical-anchor ROIs with an LLM, then combines frozen BioMedParse, distribution tests and tiered gates to suppress out-of-domain tumor false positives.</p>
+</li>
+<li><p><strong>[2026][CG-Reasoner] CG-Reasoner: Centroid-Guided Positional Reasoning Segmentation for Medical Imaging with a Robust Visual-Text Consistency Metric</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-CG-Reasoner</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Polamreddy_CG-Reasoner_Centroid-Guided_Positional_Reasoning_Segmentation_for_Medical_Imaging_with_a_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Polamreddy_CG-Reasoner_Centroid-Guided_Positional_Reasoning_Segmentation_for_Medical_Imaging_with_a_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/lpmm2025/CG-Reasoner">Code</a></p>
+<p>Maps textual locations to lesion centroids, jointly trains language/segmentation with spatial loss and introduces a three-part PRScore.</p>
+</li>
+<li><p><strong>[2025-11-15][MediRound] MediRound: Multi-Round Entity-Level Reasoning Segmentation in Medical Images</strong> · arXiv 2025 · preprint · first submission · Read version: 2511.12110v5</p>
+<p><a href="https://arxiv.org/abs/2511.12110">Paper</a> · <a href="https://arxiv.org/pdf/2511.12110v5">PDF</a> · <a href="https://github.com/Edisonhimself/MediRound">Code</a></p>
+<p>References earlier entity masks in medical multi-turn conversations and uses quality prediction with SEG-state revision to reduce cross-turn error propagation.</p>
+</li>
+<li><p><strong>[2025-06-12][MedSeg-R] MedSeg-R: Reasoning Segmentation in Medical Images with Multimodal Large Language Models</strong> · arXiv 2025 · preprint · first submission · Read version: 2506.10465v1</p>
+<p><a href="https://arxiv.org/abs/2506.10465">Paper</a> · <a href="https://arxiv.org/pdf/2506.10465v1">PDF</a></p>
+<p>Connects Mistral language understanding with SAM pixel modules for implicit medical queries and constructs multi-turn MedSeg-QA from clinician-reviewed captions.</p>
+</li>
+<li><p><strong>[2025-05-17][PRS-Med] PRS-Med: Position Reasoning Segmentation in Medical Imaging</strong> · arXiv 2025 · preprint · first submission · Read version: 2505.11872v4</p>
+<p><a href="https://arxiv.org/abs/2505.11872">Paper</a> · <a href="https://arxiv.org/pdf/2505.11872v4">PDF</a></p>
+<p>Converts GT-mask geometry to spatial QA and jointly trains location explanations with a lightweight medical mask decoder.</p>
+</li>
+<li><p><strong>[2025-04-15][MediSee] MediSee: Reasoning-based Pixel-level Perception in Medical Images</strong> · arXiv 2025 · preprint · first submission · Read version: 2504.11008v2</p>
+<p><a href="https://arxiv.org/abs/2504.11008">Paper</a> · <a href="https://arxiv.org/pdf/2504.11008v2">PDF</a> · <a href="https://github.com/Edisonhimself/MediSee">Code</a></p>
+<p>Uses separate segmentation/detection routers to softly fuse two candidate tokens, jointly producing explanations, boxes and medical masks.</p>
+</li>
+</ul>
+<h3 id="active-perception-change-and-remote-sensing">Active perception, change and remote sensing</h3>
+<ul>
+<li><p><strong>[2026-11-24][RSReasoner] RSReasoner: Reformulating and Auditing Geospatial Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2611.32536v1</p>
+<p><a href="https://arxiv.org/abs/2611.32536">Paper</a> · <a href="https://arxiv.org/pdf/2611.32536v1">PDF</a> · <a href="https://github.com/Ricardo-XZ/RSReasoner">Project</a></p>
+<p>Reconstructs remote-sensing queries along explicit/implicit category and perceptual/inferential attribute axes, diagnosing category and mixed-attribute shortcuts at fixed targets.</p>
+</li>
+<li><p><strong>[2026-10-16][GeoReason] GeoReason: Bridging Logical Reasoning and Spatial Fidelity in Remote Sensing Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2610.23416v1</p>
+<p><a href="https://arxiv.org/abs/2610.23416">Paper</a> · <a href="https://arxiv.org/pdf/2610.23416v1">PDF</a> · <a href="https://github.com/Fanc0126/GeoReason">Code</a></p>
+<p>Places SEG spatial anchors in the question prefix and uses localization CoT with patch-to-token supervision to reduce spatial drift after long generation.</p>
+</li>
+<li><p><strong>[2026-07-02][PanoSeeker] Seek to Segment: Active Perception for Panoramic Referring Segmentation</strong> · ECCV 2026 (accepted) · accepted · first submission · Read version: 2607.02497v1</p>
+<p><a href="https://arxiv.org/abs/2607.02497">Paper</a> · <a href="https://arxiv.org/pdf/2607.02497v1">PDF</a></p>
+<p>Studies active panoramic referring segmentation under restricted fields of view, using spatial-canvas memory and SFT/GRPO for search before segmentation.</p>
+</li>
+<li><p><strong>[2026-07-01][GEAR-Seg] GEAR-Seg: A Grounded Explainable Agent for Reasoning Segmentation and Data Engine</strong> · arXiv 2026 · preprint · first submission · Read version: 2607.00544v1</p>
+<p><a href="https://arxiv.org/abs/2607.00544">Paper</a> · <a href="https://arxiv.org/pdf/2607.00544v1">PDF</a> · <a href="https://github.com/AgRoboticsResearch/GEAR-Seg">Code</a></p>
+<p>Separates SAM candidates, dense mask descriptions and text-only reasoning, and uses generated QA/masks to supervise student models.</p>
+</li>
+<li><p><strong>[2026-06-27][CCRC] CCRC: A Change-Aware Captioning and Reasoning Chain for Image Change Captioning and Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2606.28724v1</p>
+<p><a href="https://arxiv.org/abs/2606.28724">Paper</a> · <a href="https://arxiv.org/pdf/2606.28724v1">PDF</a> · <a href="https://github.com/user-jinhong/CCRC">Project</a></p>
+<p>Separates two-image change descriptions and pixel localization into semantic/segmentation chains, using a segmentability flag for nonlocalizable changes.</p>
+</li>
+<li><p><strong>[2026-05-31][MTRS] An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2606.00987v1</p>
+<p><a href="https://arxiv.org/abs/2606.00987">Paper</a> · <a href="https://arxiv.org/pdf/2606.00987v1">PDF</a></p>
+<p>Introduces language-referred change segmentation and MTRefSeg-21K, with a two-stage change-aware MTRefSeg-R1 baseline.</p>
+</li>
+<li><p><strong>[2026-04-17][PixDLM] PixDLM: A Dual-Path Multimodal Language Model for UAV Reasoning Segmentation</strong> · CVPR 2026 · published · first submission · Read version: 2604.15670v2</p>
+<p><a href="https://arxiv.org/abs/2604.15670">Paper</a> · <a href="https://arxiv.org/pdf/2604.15670v2">PDF</a> · <a href="https://github.com/XIEFOX/PixDLM">Code</a></p>
+<p>Introduces UAV implicit-query DRSeg and hierarchically injects high-resolution structure into low-resolution semantics for pixel decoding.</p>
+</li>
+<li><p><strong>[2026-03-19][TerraScope] TerraScope: Pixel-Grounded Visual Reasoning for Earth Observation</strong> · CVPR 2026 · published · first submission · Read version: 2603.19039v1</p>
+<p><a href="https://arxiv.org/abs/2603.19039">Paper</a> · <a href="https://arxiv.org/pdf/2603.19039v1">PDF</a></p>
+<p>For remote-sensing spatial QA, iteratively feeds visual evidence from segmented regions back into the MLLM and combines optical/SAR semantic routing.</p>
+</li>
+<li><p><strong>[2025-12-23][SegEarth-R2] SegEarth-R2: Towards Comprehensive Language-guided Segmentation for Remote Sensing Images</strong> · CVPR 2026 · published · first submission · Read version: 2512.20013v1</p>
+<p><a href="https://arxiv.org/abs/2512.20013">Paper</a> · <a href="https://arxiv.org/pdf/2512.20013v1">PDF</a> · <a href="https://github.com/earth-insights/SegEarth-R2">Code</a></p>
+<p>LaSeRS spans granularity, multiple targets, implicit questions and expression variation; internal-attention supervision and dynamic SEG queries improve remote-sensing mask decoding.</p>
+</li>
+<li><p><strong>[2025-12-22][Think2Seg-RS] Bridging Semantics and Geometry: A Decoupled LVLM-SAM Framework for Reasoning Segmentation in Optical Remote Sensing</strong> · ISPRS JPRS 2026 · published · first submission · Read version: 2512.19302v2</p>
+<p><a href="https://arxiv.org/abs/2512.19302">Paper</a> · <a href="https://arxiv.org/pdf/2512.19302v2">PDF</a> · <a href="https://github.com/Ricardo-XZ/Think2Seg-RS">Code</a></p>
+<p>Trains remote-sensing geometric prompts directly with GT IoU of frozen-SAM2 output masks, examining semantic-region versus instance-boundary objectives.</p>
+</li>
+</ul>
+<h3 id="3d-geometry-and-volumetric-segmentation">3D, geometry and volumetric segmentation</h3>
+<ul>
+<li><p><strong>[2026-11-04][DSRS] DSRS: Teaching MLLMs to Perceive, Reason, and Segment in Complex Driving Scenes</strong> · arXiv 2026 · preprint · first submission · Read version: 2611.06160v1</p>
+<p><a href="https://arxiv.org/abs/2611.06160">Paper</a> · <a href="https://arxiv.org/pdf/2611.06160v1">PDF</a></p>
+<p>Injects monocular relative-depth geometry into an MLLM through hierarchical interactions for implicit driving-scene targets and pixel outputs.</p>
+</li>
+<li><p><strong>[2026-06-30][MV-GEL] MV-GEL: Language-Driven Multi-View Geometric Entity Localization on Meshes</strong> · ECCV 2026 (accepted) · accepted · first submission · Read version: 2606.31533v2</p>
+<p><a href="https://arxiv.org/abs/2606.31533">Paper</a> · <a href="https://arxiv.org/pdf/2606.31533v2">PDF</a> · <a href="https://github.com/kbali1297/MV-GEL">Code</a></p>
+<p>Uses text-conditioned view ranking and an adapted 2D segmenter to ground CAD mesh faces/edges.</p>
+</li>
+<li><p><strong>[2026-05-26][MedVol-R1] MedVol-R1: Reward-Driven Evidence Grounding for Volumetric Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.26621v1</p>
+<p><a href="https://arxiv.org/abs/2605.26621">Paper</a> · <a href="https://arxiv.org/pdf/2605.26621v1">PDF</a> · <a href="https://github.com/AdvancingEther/MedVol-R1">Code</a></p>
+<p>Uses key axial slices and boxes as inspectable evidence anchors, training an LVLM to select them before fixed MedSAM2 propagates volumetric masks.</p>
+</li>
+<li><p><strong>[2026-03-11][WalkGPT] WalkGPT: Grounded Vision-Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation</strong> · CVPR 2026 · published · first submission · Read version: 2603.10703v1</p>
+<p><a href="https://arxiv.org/abs/2603.10703">Paper</a> · <a href="https://arxiv.org/pdf/2603.10703v1">PDF</a></p>
+<p>Shares a SAM visual encoder and combines multiscale queries with calibrated SEG projection to jointly generate navigation language, region masks and textual distances.</p>
+</li>
+<li><p><strong>[2026-03-02][HAMMER] HAMMER: Harnessing MLLM via Cross-Modal Integration for Intention-Driven 3D Affordance Grounding</strong> · CVPR 2026 · published · first submission · Read version: 2603.02329v1</p>
+<p><a href="https://arxiv.org/abs/2603.02329">Paper</a> · <a href="https://arxiv.org/pdf/2603.02329v1">PDF</a></p>
+<p>Uses an MLLM to interpret interaction-reference images and maps hierarchical semantics to 3D point-cloud affordance regions.</p>
+</li>
+<li><p><strong>[2026][CoSMo3D] CoSMo3D: Open-World Promptable 3D Semantic Segmentation through LLM-Guided Canonical Spatial Modeling</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-CoSMo3D</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Jin_CoSMo3D_Open-World_Promptable_3D_Semantic_Segmentation_through_LLM-Guided_Canonical_Spatial_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Jin_CoSMo3D_Open-World_Promptable_3D_Semantic_Segmentation_through_LLM-Guided_Canonical_Spatial_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/JinLi998/CoSMo3D">Code</a></p>
+<p>Uses LLM-assisted cross-category canonical-data alignment and shared geometric/language part representations to improve arbitrary-pose 3D part segmentation.</p>
+</li>
+<li><p><strong>[2026][GeoCGA] Geometry-Aware Cross-Modal Graph Alignment for Referring Segmentation in 3D Gaussian Splatting</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-GeoCGA</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Tao_Geometry-Aware_Cross-Modal_Graph_Alignment_for_Referring_Segmentation_in_3D_Gaussian_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Tao_Geometry-Aware_Cross-Modal_Graph_Alignment_for_Referring_Segmentation_in_3D_Gaussian_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Parses spatial entity relations with an LLM, matches semantic and 3D-Gaussian object graphs and imposes cross-view geometric consistency.</p>
+</li>
+<li><p><strong>[2026][ST4R-Splat] ST4R-Splat: Spatio-Temporal Referring Segmentation in 4D Gaussian Splatting</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-ST4R-Splat</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Meng_ST4R-Splat_Spatio-Temporal_Referring_Segmentation_in_4D_Gaussian_Splatting_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Meng_ST4R-Splat_Spatio-Temporal_Referring_Segmentation_in_4D_Gaussian_Splatting_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Separates 4D instance identity from temporal state, using MLLM spatial/state descriptions to learn cross-time Gaussian referring fields.</p>
+</li>
+<li><p><strong>[2025-10-18][REALM] REALM: An MLLM-Agent Framework for Open World 3D Reasoning Segmentation and Editing on Gaussian Splatting</strong> · CVPR 2026 · published · first submission · Read version: 2510.16410v3</p>
+<p><a href="https://arxiv.org/abs/2510.16410">Paper</a> · <a href="https://arxiv.org/pdf/2510.16410v3">PDF</a></p>
+<p>Selects targets by multiview voting over a 3D Gaussian instance field, then refines 3D selection with local-view pseudo masks to connect implicit language and 3D editing.</p>
+</li>
+<li><p><strong>[2025-06-29][R2S] Enhancing Spatial Reasoning in Multimodal Large Language Models through Reasoning-based Segmentation</strong> · arXiv 2025 · preprint · first submission · Read version: 2506.23120v1</p>
+<p><a href="https://arxiv.org/abs/2506.23120">Paper</a> · <a href="https://arxiv.org/pdf/2506.23120v1">PDF</a></p>
+<p>Segments question-relevant objects first, then rereads point clouds with instance-level visual priors for complex 3D relational target localization.</p>
+</li>
+<li><p><strong>[2025-03-23][MLLM-For3D] MLLM-For3D: Adapting Multimodal Large Language Model for 3D Reasoning Segmentation</strong> · arXiv 2025 · preprint · first submission · Read version: 2503.18135v2</p>
+<p><a href="https://arxiv.org/abs/2503.18135">Paper</a> · <a href="https://arxiv.org/pdf/2503.18135v2">PDF</a> · <a href="https://github.com/tmllab/2025_NeurIPS_MLLM-For3D">Code</a></p>
+<p>Transfers multiview pseudo masks and SEG features from frozen 2D reasoning segmentation into a trainable 3D point-cloud network.</p>
+</li>
+</ul>
+<h3 id="multiple-targets-and-grouped-evaluation">Multiple targets and grouped evaluation</h3>
+<ul>
+<li><p><strong>[2026-12-01][Objev] Objev: A Unified Object-Centric Decision Model</strong> · arXiv 2026 · preprint · first submission · Read version: 2612.04416v1</p>
+<p><a href="https://arxiv.org/abs/2612.04416">Paper</a> · <a href="https://arxiv.org/pdf/2612.04416v1">PDF</a> · <a href="https://github.com/FudanCVL/Objev">Code</a></p>
+<p>Unifies image referring, implicit segmentation, video-track selection and association as parallel Yes/No decisions over supplied candidates.</p>
+</li>
+<li><p><strong>[2026-11-26][GeoScope] GeoScope: What to Mask and What to Merge in Remote Sensing Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2611.35590v1</p>
+<p><a href="https://arxiv.org/abs/2611.35590">Paper</a> · <a href="https://arxiv.org/pdf/2611.35590v1">PDF</a> · <a href="https://github.com/YeeCharm/GeoScope">Code</a></p>
+<p>Uses paired instructions on the same image to test changes in identity, scope, membership and grouping, jointly reading multiple mask tokens to reduce repeated grounding of similar instances.</p>
+</li>
+<li><p><strong>[2026-08-24][DRAgent] DRAgent: Discriminative Reasoning Agent for Referring Expression Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.22885v1</p>
+<p><a href="https://arxiv.org/abs/2608.22885">Paper</a> · <a href="https://arxiv.org/pdf/2608.22885v1">PDF</a></p>
+<p>Uses an MLLM as a two-stage detector-candidate selector and studies filtered reasoning-chain supervision for referring segmentation.</p>
+</li>
+<li><p><strong>[2026-08-05][EgoAfford] EgoAfford: A Dataset and Benchmark for Role-Structured Egocentric Affordance Grounding</strong> · arXiv 2026 · preprint · first submission · Read version: 2608.04533v2</p>
+<p><a href="https://arxiv.org/abs/2608.04533">Paper</a> · <a href="https://arxiv.org/pdf/2608.04533v2">PDF</a></p>
+<p>Jointly annotates action-related objects, tools, destinations and functional regions, connecting static masks with manipulation diagnostics.</p>
+</li>
+<li><p><strong>[2026-06-08][Rea2Seg] Reason Twice: Segmentation via Candidate Discovery and Comparative Reasoning</strong> · arXiv 2026 · preprint · first submission · Read version: 2606.09303v1</p>
+<p><a href="https://arxiv.org/abs/2606.09303">Paper</a> · <a href="https://arxiv.org/pdf/2606.09303v1">PDF</a></p>
+<p>Expands mask candidates through attention/semantic diversity and uses a multimodal evaluator to rank estimated candidate IoU.</p>
+</li>
+<li><p><strong>[2026-05-25][InstructSAM] InstructSAM: Segment Any Instance with Any Instructions</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.26102v2</p>
+<p><a href="https://arxiv.org/abs/2605.26102">Paper</a> · <a href="https://arxiv.org/pdf/2605.26102v2">PDF</a> · <a href="https://github.com/DCDmllm/InstructSAM">Code</a></p>
+<p>Uses parallel learned queries and instance-level matching to distinguish single-target, multitarget and absent-target instruction segmentation.</p>
+</li>
+<li><p><strong>[2026-05-19][SetCon] SetCon: Towards Open-Ended Referring Segmentation via Set-Level Concept Prediction</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.20110v2</p>
+<p><a href="https://arxiv.org/abs/2605.20110">Paper</a> · <a href="https://arxiv.org/pdf/2605.20110v2">PDF</a> · <a href="https://github.com/rookiexiong7/SetCon">Code</a></p>
+<p>Predicts global and finer set concepts, sharing set scope for open-target-set masks and semantic label assignment.</p>
+</li>
+</ul>
+<h3 id="benchmarks-and-evaluation">Benchmarks and evaluation</h3>
+<ul>
+<li><p><strong>[2026-10-07][InstanceBench] InstanceBench: Diagnosing Referential Reasoning and Target Identity in Referring Expression Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2610.09478v1</p>
+<p><a href="https://arxiv.org/abs/2610.09478">Paper</a> · <a href="https://arxiv.org/pdf/2610.09478v1">PDF</a> · <a href="https://github.com/aierwaixi/InstanceBench">Code</a></p>
+<p>Builds TCES evaluation over minimal expressions, paraphrases and alternative referring logic for the same image/target, exposing identity instability beneath pixel scores.</p>
+</li>
+<li><p><strong>[2026-03-18][WeatherReasonSeg] WeatherReasonSeg: A Benchmark for Weather-Aware Reasoning Segmentation in Visual Language Models</strong> · arXiv 2026 · preprint · first submission · Read version: 2603.17680v1</p>
+<p><a href="https://arxiv.org/abs/2603.17680">Paper</a> · <a href="https://arxiv.org/pdf/2603.17680v1">PDF</a></p>
+<p>Uses controlled synthetic weather and real adverse weather to test implicit-query segmentation robustness across reasoning dimensions.</p>
+</li>
+<li><p><strong>[2026][OpenEndedSeg] Benchmarking Open-ended Segmentation</strong> · ICLR 2026 · published · publication_year · Read version: ICLR2026-986125cd</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/986125cd550dc80cbd9241410190f733-Paper-Conference.pdf">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/986125cd550dc80cbd9241410190f733-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/BCV-Uniandes/open-ended_segmentation_benchmark">Code</a></p>
+<p>Examines mapping free descriptions to closed-set classes, introduces lexical-alignment curves and improves OPAL region descriptions through contrastive training.</p>
+</li>
+</ul>
+<h3 id="unified-segmentation-and-multitask-models">Unified segmentation and multitask models</h3>
+<ul>
+<li><p><strong>[2026-11-10][PSG] The Target Is a Predicate: Predicate-State Grounding for Semantic-Level Video Reasoning Segmentation</strong> · EMNLP Findings 2026 · published · first submission · Read version: 2611.13785v1</p>
+<p><a href="https://arxiv.org/abs/2611.13785">Paper</a> · <a href="https://arxiv.org/pdf/2611.13785v1">PDF</a></p>
+<p>Represents video targets as time-varying query predicates, predicts active/vacant states and binds states to frames to decide mask output.</p>
+</li>
+<li><p><strong>[2026-11-03][EVOG] Beyond Token Representations: Explicit Visual Object Grounding for Video Reasoning Segmentation</strong> · NeurIPS 2026 (accepted) · first submission · Read version: 2611.04472v1</p>
+<p><a href="https://arxiv.org/abs/2611.04472">Paper</a> · <a href="https://arxiv.org/pdf/2611.04472v1">PDF</a> · <a href="https://github.com/viscom-tongji/EVOG">Code</a></p>
+<p>Combines explicit boxes/confident point sets, multistep point revision and training-time same-target paraphrase consistency for video grounding.</p>
+</li>
+</ul>
+<h3 id="video-temporal-and-streaming-segmentation">Video temporal and streaming segmentation</h3>
+<ul>
+<li><p><strong>[2026-10-18][TCoVP] Think Visually Across Space and Time: Grounded Reasoning for Video Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2610.25090v1</p>
+<p><a href="https://arxiv.org/abs/2610.25090">Paper</a> · <a href="https://arxiv.org/pdf/2610.25090v1">PDF</a></p>
+<p>Supervises intermediate evidence and mask execution with explicit video-primitive chains containing entity IDs, states, times, boxes and validity intervals.</p>
+</li>
+<li><p><strong>[2026-07-03][STAC] STAC: Selective Spatiotemporal Aggregation and Compression for Video Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2607.02922v1</p>
+<p><a href="https://arxiv.org/abs/2607.02922">Paper</a> · <a href="https://arxiv.org/pdf/2607.02922v1">PDF</a> · <a href="https://github.com/MCG-NKU/nku-video">Code</a></p>
+<p>Combines spatial-bidirectional/temporal-causal Mamba enhancement with redundancy-adaptive history compression and differentiable retention thresholds.</p>
+</li>
+<li><p><strong>[2026-06-05][VideoSEG-O3] VideoSEG-O3: A Multi-turn Reinforcement Learning Framework for Reasoning Video Object Segmentation</strong> · ICML 2026 · published · first submission · Read version: 2606.06819v1</p>
+<p><a href="https://arxiv.org/abs/2606.06819">Paper</a> · <a href="https://arxiv.org/pdf/2606.06819v1">PDF</a> · <a href="https://github.com/Dmmm1997/VideoSEG-O3">Code</a></p>
+<p>Requests temporal intervals/high-resolution keyframes over multiple turns and adds mask-confidence feedback to the SEG-position GRPO surrogate alongside pixel supervision.</p>
+</li>
+<li><p><strong>[2026-05-14][SteerSeg] SteerSeg: Attention Steering for Reasoning Video Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.14908v1</p>
+<p><a href="https://arxiv.org/abs/2605.14908">Paper</a> · <a href="https://arxiv.org/pdf/2605.14908v1">PDF</a></p>
+<p>Learns soft prompts to align fixed-MLLM attention with targets, combining CoT attributes and dual-granularity attention for SAM2-track selection.</p>
+</li>
+<li><p><strong>[2026-05-08][RCoT-Seg] RCoT-Seg: Reinforced Chain-of-Thought for Video Reasoning and Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2605.07334v1</p>
+<p><a href="https://arxiv.org/abs/2605.07334">Paper</a> · <a href="https://arxiv.org/pdf/2605.07334v1">PDF</a> · <a href="https://github.com/Victor-wjw/RCoT-Seg">Project</a></p>
+<p>Unifies video descriptions, keyframe generation/self-checking and high-resolution grounding in one multitask MLLM, with fixed SAM2 propagation.</p>
+</li>
+<li><p><strong>[2026-04-13][ORVOS] Online Reasoning Video Object Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2604.11411v1</p>
+<p><a href="https://arxiv.org/abs/2604.11411">Paper</a> · <a href="https://arxiv.org/pdf/2604.11411v1">PDF</a></p>
+<p>Introduces an online protocol with no future frames and event-dependent targets; framewise prompt updates and a temporal token reservoir adapt to referent shifts.</p>
+</li>
+<li><p><strong>[2026-03-23][TrajSeg] Learning Trajectory-Aware Multimodal Large Language Models for Video Reasoning Segmentation</strong> · arXiv 2026 · preprint · first submission · Read version: 2603.21488v1</p>
+<p><a href="https://arxiv.org/abs/2603.21488">Paper</a> · <a href="https://arxiv.org/pdf/2603.21488v1">PDF</a> · <a href="https://github.com/haodi19/TrajSeg">Code</a></p>
+<p>Adds trajectory-to-text training to text-to-trajectory learning, converts trajectory tokens to framewise prompts and unifies keyframe and memory-propagation decoding.</p>
+</li>
+<li><p><strong>[2026-03-12][SPARROW] SPARROW: Learning Spatial Precision and Temporal Referential Consistency in Pixel-Grounded Video MLLMs</strong> · CVPR 2026 · published · first submission · Read version: 2603.12382v1</p>
+<p><a href="https://arxiv.org/abs/2603.12382">Paper</a> · <a href="https://arxiv.org/pdf/2603.12382v1">PDF</a> · <a href="https://github.com/RISys-Lab/SPARROW">Code</a></p>
+<p>Improves video-language segmentation with training-time trajectory-semantic aggregation and internal box proposals, as a plug-in for several RVOS backbones.</p>
+</li>
+<li><p><strong>[2026-03-02][SDAM] Training-Free Spatio-temporal Decoupled Reasoning Video Segmentation with Adaptive Object Memory</strong> · AAAI 2026 · published · first submission · Read version: 2603.01545v1</p>
+<p><a href="https://arxiv.org/abs/2603.01545">Paper</a> · <a href="https://arxiv.org/pdf/2603.01545v1">PDF</a></p>
+<p>Combines motion-driven candidate sampling, joint MLLM/SAM confidence for frame selection and bidirectional Cutie object-memory propagation, without extra task fine-tuning.</p>
+</li>
+<li><p><strong>[2026-02-04][Seg-ReSearch] Seg-ReSearch: Segmentation with Interleaved Reasoning and External Search</strong> · ICML 2026 · published · first submission · Read version: 2602.04454v1</p>
+<p><a href="https://arxiv.org/abs/2602.04454">Paper</a> · <a href="https://arxiv.org/pdf/2602.04454v1">PDF</a> · <a href="https://github.com/iSEE-Laboratory/Seg-ReSearch">Code</a></p>
+<p>Alternates reasoning with external text/image search, then selects frames for video-target localization requiring fresh knowledge.</p>
+</li>
+<li><p><strong>[2026-02-03][Refer-Agent] Refer-Agent: A Collaborative Multi-Agent System with Reasoning and Reflection for Referring Video Object Segmentation</strong> · CVPR 2026 · published · first submission · Read version: 2602.03595v2</p>
+<p><a href="https://arxiv.org/abs/2602.03595">Paper</a> · <a href="https://arxiv.org/pdf/2602.03595v2">PDF</a> · <a href="https://github.com/iSEE-Laboratory/Refer-Agent">Code</a></p>
+<p>Refines video-object localization through coarse-to-fine frame selection, dynamic visual mosaics and two-stage existence/consistency reflection, followed by frozen-segmenter propagation.</p>
+</li>
+<li><p><strong>[2026][VIRST] VIRST: Video-Instructed Reasoning Assistant for SpatioTemporal Segmentation</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-VIRST</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Hong_VIRST_Video-Instructed_Reasoning_Assistant_for_SpatioTemporal_Segmentation_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Hong_VIRST_Video-Instructed_Reasoning_Assistant_for_SpatioTemporal_Segmentation_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Combines whole-video semantics and local mask propagation through two spatiotemporal feature-fusion stages and dynamic multi-anchor memory.</p>
+</li>
+<li><p><strong>[2026][StreamingRVOS] Towards Streaming Referring Video Segmentation via Large Language Model</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-StreamingRVOS</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Towards_Streaming_Referring_Video_Segmentation_via_Large_Language_Model_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Towards_Streaming_Referring_Video_Segmentation_via_Large_Language_Model_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/wkzhang636/StreamingRVOS">Code</a></p>
+<p>Passes previous SEG semantics through INFO and recalls the MLLM on demand using mask confidence/adjacent-frame consistency.</p>
+</li>
+<li><p><strong>[2026][SPOT] SPOT: Spatiotemporal Prompt Optimization for Motion-Stabilized MLLM-Guided Video Segmentation</strong> · CVPR 2026 · published · publication_year · Read version: CVPR2026-SPOT</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fan_SPOT_Spatiotemporal_Prompt_Optimization_for_Motion-Stabilized_MLLM-Guided_Video_Segmentation_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Fan_SPOT_Spatiotemporal_Prompt_Optimization_for_Motion-Stabilized_MLLM-Guided_Video_Segmentation_CVPR_2026_paper.pdf">PDF</a></p>
+<p>Uses GT endpoints to construct a Brownian-bridge prompt-trajectory constraint, adapting an MLLM with box/point-label supervision and frozen framewise SAM.</p>
+</li>
+<li><p><strong>[2025-11-20][VideoSeg-R1] VideoSeg-R1: Reasoning Video Object Segmentation via Reinforcement Learning</strong> · AAAI 2026 · published · first submission · Read version: 2511.16077v1</p>
+<p><a href="https://arxiv.org/abs/2511.16077">Paper</a> · <a href="https://arxiv.org/pdf/2511.16077v1">PDF</a> · <a href="https://github.com/euyis1019/VideoSeg-R1">Project</a></p>
+<p>Trains box/positive-and-negative-point prompts with difficulty-tiered length penalties, then uses hierarchical frame selection, SAM2 and XMem propagation at inference.</p>
+</li>
+<li><p><strong>[2025-10-22][DecAF] Decomposed Attention Fusion in MLLMs for Training-Free Video Reasoning Segmentation</strong> · ICLR 2026 · published · first submission · Read version: 2510.19592v2</p>
+<p><a href="https://arxiv.org/abs/2510.19592">Paper</a> · <a href="https://arxiv.org/pdf/2510.19592v2">PDF</a> · <a href="https://github.com/HYUNJS/DecAF/tree/bf385b9a7fc73201dd79bd967cc0154a8888c0bc">Code</a></p>
+<p>Extracts point prompts from frozen MLLMs with object-minus-background attention and complementary video/frame fusion, then selects SAM2 trajectories.</p>
+</li>
+<li><p><strong>[2025-08-15][Veason-R1] Reinforcing Video Reasoning Segmentation to Think Before It Segments</strong> · CVPR 2026 · published · first submission · Read version: 2508.11538v1</p>
+<p><a href="https://arxiv.org/abs/2508.11538">Paper</a> · <a href="https://arxiv.org/pdf/2508.11538v1">PDF</a> · <a href="https://github.com/SitongGong/Veason-R1">Code</a></p>
+<p>Jointly reinforces whole-video keyframe selection and multi-object box localization, then completes video reasoning segmentation through SAM2 propagation.</p>
+</li>
+<li><p><strong>[2025-06-03][InterRVOS] InterRVOS: Interaction-aware Referring Video Object Segmentation</strong> · CVPR 2026 · published · first submission · Read version: 2506.02356v3</p>
+<p><a href="https://arxiv.org/abs/2506.02356">Paper</a> · <a href="https://arxiv.org/pdf/2506.02356v3">PDF</a></p>
+<p>Predicts actor and target separately in interactions and supervises selected layer/head attention with GT masks, extending evaluation beyond the subject alone.</p>
+</li>
+<li><p><strong>[2025-05-26][Omni-R1] Omni-R1: Reinforcement Learning for Omnimodal Reasoning via Two-System Collaboration</strong> · arXiv 2025 · preprint · first submission · Read version: 2505.20256v1</p>
+<p><a href="https://arxiv.org/abs/2505.20256">Paper</a> · <a href="https://arxiv.org/pdf/2505.20256v1">PDF</a> · <a href="https://github.com/aim-uofa/Omni-R1">Code</a></p>
+<p>A low-resolution global model selects clips and rewrites local instructions; a high-resolution system localizes targets and propagates SAM2 masks, while end-task rewards train the global policy.</p>
+</li>
+<li><p><strong>[2025-03-27][JiT] Online Reasoning Video Segmentation with Just-in-Time Digital Twins</strong> · arXiv 2025 · preprint · first submission · Read version: 2503.21056v1</p>
+<p><a href="https://arxiv.org/abs/2503.21056">Paper</a> · <a href="https://arxiv.org/pdf/2503.21056v1">PDF</a></p>
+<p>Selects visual experts and generates an operation graph without LLM fine-tuning, applying semantic/spatiotemporal constraints over framewise digital twins.</p>
+</li>
+<li><p><strong>[2024-11-07][VideoGLaMM] VideoGLaMM: A Large Multimodal Model for Pixel-Level Visual Grounding in Videos</strong> · CVPR 2025 · published · first submission · Read version: 2411.04923v1</p>
+<p><a href="https://arxiv.org/abs/2411.04923">Paper</a> · <a href="https://arxiv.org/pdf/2411.04923v1">PDF</a></p>
+<p>Pairs generated video phrases with cross-frame pixel masks and builds video grounded-conversation training data and evaluation.</p>
+</li>
+</ul>
+<h3 id="background-surveys">Background surveys</h3>
+<ul>
+<li><p><strong>[2026][WordsToPixels-Survey] From Words to Pixels: A Comprehensive Survey on Large Language Models in Visual Segmentation</strong> · ACL 2026 · published · publication_year · Read version: ACL2026-2155</p>
+<p><a href="https://aclanthology.org/2026.acl-long.2155/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.2155.pdf">PDF</a> · <a href="https://github.com/wyzjack/Awesome-LLM-Visual-Segmentation">Project</a></p>
+<p>Reviews LLM segmentation along task goals, language/vision interfaces and information flow, discussing reasoning evaluation beyond pixel metrics.</p>
+</li>
+<li><p><strong>[2025-05-24][RS-Survey] Reasoning Segmentation for Images and Videos: A Survey</strong> · arXiv 2025 · preprint · first submission · Read version: 2505.18816v1</p>
+<p><a href="https://arxiv.org/abs/2505.18816">Paper</a> · <a href="https://arxiv.org/pdf/2505.18816v1">PDF</a></p>
+<p>Organizes early reasoning segmentation by image/video tasks, interfaces, supervision, temporal conditions and evaluation, distinguishing pixel quality from reasoning correctness.</p>
+</li>
+</ul>
+<h2 id="contributing">Contributing</h2>
+<p>Contributions of papers, author implementations and content corrections are welcome. See <a href="CONTRIBUTING.html">CONTRIBUTING</a> for the format.</p>
+</main></body></html>

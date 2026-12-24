@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Datasets, metrics and complete budgets</title><link rel="stylesheet" href="../style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+nav,header{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}hr{display:none!important}</style></head><body><main><h1 id="datasets-metrics-and-complete-budgets">Datasets, metrics and complete budgets</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="paper-notes.html">Paper analyses</a> · <a href="comparisons.html">Methods and budgets</a> · <a href="timeline.html">Timeline</a> · <a href="development.html">Development</a></p>
+<table>
+<thead>
+<tr>
+<th>Data and primary entry</th>
+<th>Measurement target</th>
+<th>Metrics and comparison conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/html/2308.00692v3">ReasonSeg</a></td>
+<td>Target masks from implicit textual queries</td>
+<td>Original train/val/test: 239/200/779. Report imagewise mean gIoU and accumulated-intersection/union cIoU separately. Here gIoU differs from box generalized IoU. Separate training on 239, 439 or additional LISA++ examples.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2409.10542v3">RefCOCO/+/g and gRefCOCO: SAM4MLLM experiments</a></td>
+<td>Explicit referring, multiple targets and absent targets</td>
+<td>Retain val/testA/testB and RefCOCOg U splits. Separate cIoU/gIoU and target-absent N-acc. COCO fine-tuning of SAM changes the setting.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2311.03356v3">GranDf/GCG</a></td>
+<td>Binding generated phrases to pixel masks</td>
+<td>Caption quality, mask AP/IoU and semantic-binding recall measure different components. Recall includes IoU/BERT thresholds and has a different scope from ordinary pixel recall.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2403.14598v1">COCO-Interactive</a></td>
+<td>Points, boxes, scribbles and mask conditions</td>
+<td>Separate human/simulated prompts, widths, counts and sampling. PSALM Table 10 distinguishes SEEM's official 600 samples from reevaluation.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2403.14598v1">DAVIS2017: PSALM evaluation</a></td>
+<td>Target propagation with a first-frame mask</td>
+<td>Report J/F/J&amp;F, video-training exposure, all/sampled frames and previous-prediction conditioning. This is separate from video-language referring.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2412.14006v1">ReVOS, Ref-YouTube-VOS and Ref-DAVIS17: InstructSeg</a></td>
+<td>Video-language referring and reasoning segmentation</td>
+<td>Separate reasoning/referring/overall. Retain reference-frame counts, training videos and task mixtures; whole-video offline access has its own protocol.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2503.13026v2">MME: HiMTok analysis</a></td>
+<td>General understanding after segmentation adaptation</td>
+<td>Prioritize before/after adaptation on the same backbone and detailed subtests. Mask quality and retained general understanding require separate endpoints.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="complete-cost-accounting">Complete cost accounting</h2>
+<p>For training, count mask annotation/filtering, visual/language adaptation and pixel-decoder training separately. For inference, count image encoding, language generation, point queries, mask decoding and video-frame processing. Record hardware, precision, resolution, batch, preprocessing and total wall-clock time. Mask-token length, language-module parameters and isolated decoder speed each describe only part of the cost.</p>
+<p>Distinguish image, object, video and frame aggregation units; adjacent video frames are correlated. Interpret cross-paper differences under their reported conditions until a common execution protocol supplies matched measurements.</p>
+<h2 id="additional-protocol-conditions-for-2026-methods">Additional protocol conditions for 2026 methods</h2>
+<ul>
+<li><strong>HISD</strong>: Trains on 3000 RefCOCOg examples with hints generated offline from GT. #Tok counts only valid, closed think spans. Record complete responses, invalid parses and the paired 762/779 subset separately. Replay after truncation differs from a generation-time length limit.</li>
+<li><strong>SCoSeg</strong>: GSEval is held out independently, and gIoU/cIoU rankings can reverse. Separate 17M LoRA from approximately 360M total trainable parameters, and one-A800 whole-system 1.5009 s from 6.4 ms readout.</li>
+<li><strong>LIRSeg</strong>: ReasonSeg-239 and 7K training are separate settings. The 4 latents exclude descriptions/boxes. RES Table 3 uses the source's gIoU, a different endpoint from other papers' cIoU. Latency 0.783 → 0.512 s is a 34.6% reduction.</li>
+<li><strong>IBISAgent</strong>: Separate medical-entity correspondence F1 and pixel IoU/Dice. Retain tool-baseline adaptation, GT-box references, at most 20 actions, 32k context and 28.70 s latency together.</li>
+<li><strong>GLUS</strong>: Separate MeViS valid/valid_u. Standard/additional SFT differ in training data and OC/KFS settings. Whole-video context and bidirectional keyframe propagation define offline access.</li>
+<li><strong>DR2Seg</strong>: Dual rollouts run only during training; the second answer still receives GT scoring. Zero-shot omits length reward, and 239-example few-shot training is separate. Short-think counts and training wall-clock time use different units.</li>
+<li><strong>AnchorSeg</strong>: Table 2 reports REC Precision@0.5. Separate v3, the formal ACL abstract and 7B/13B configurations. Total query count N includes the SEG anchor.</li>
+<li><strong>STAMP/SELF1E</strong>: Parallel mask stages, a single SEG and removal of an external dedicated decoder retain pixel supervision. Keep resolution, SAM postprocessing, resampling recipes and autoregressive limitations explicit.</li>
+<li><strong>DGSeg</strong>: The 3B fusion ablation differs from the 7B main table. Soft-weight GT broadcasts full-image-branch IoU; predicted weights are pixelwise. Excluding ReasonSeg training retains RefCOCOg pixel GT.</li>
+<li><strong>LENS</strong>: GS-Eval excludes GS-Train, while ReasonSeg has training exposure. Query ablations occur during alignment. Record main-text IoU and appendix squared-IoU reward descriptions together; gIoU/cIoU can reverse ranks.</li>
+<li><strong>ORVOSB</strong>: 210 videos/512 queries/12907 frames; only past/current frames are visible, and a fixed query can change target identity. Table 2 separates CUSP 58.1 and no-AGAF 55.1. Reading 32 historical tokens bounds the current input, with total storage requiring separate characterization.</li>
+<li><strong>Active video evidence</strong>: VideoSEG-O3 starts with whole-video context, permits at most 3 rounds and increases spatial sampling at test time. RCoT-Seg describes the whole video before at most 5 visibility checks. VideoSeg-R1 enables its hierarchical sampler only at inference. SDAM samples the whole video and propagates bidirectionally. Explain round counts and online access separately.</li>
+<li><strong>MedSeg-R</strong>: FLARE uses explicit organ-name segmentation; MedSeg-QA has qualitative validation. Keep these scopes separate from quantitative implicit reasoning. Open-ended VQA uses token recall; ± statistics and patient-level splits are incompletely specified.</li>
+<li><strong>Background survey</strong>: RS-Survey v1 Table 3 lists ReasonSeg 1238/test 799, versus body 1218/test 779. Use primary data sources for counts and preserve the discrepancy.</li>
+<li><strong>MedVol-R1/R2S</strong>: Separate voxel DSC/IoU from point-cloud scene-average gIoU. Record local-GT propagation rewards and training labels for related objects, respectively. R2S data increments and two-stage method increments are distinct; base/two-stage speed is 0.29/0.67 s.</li>
+<li><strong>Digital twins</strong>: JiT updates framewise; FastReasonSeg prebuilds the whole video. Count API planning, program execution, visual experts, precomputation and LLM inference separately. FastReasonSeg Table 5 FPS 4.07/1.87 gives approximately 2.18×, differing from the prose claim of 4×.</li>
+<li><strong>OMG family</strong>: OMG-Seg visual prompts derive from GT boxes/centers and evaluate a supplied-prompt task. OMG-LLaVA has a frozen-perception base and separate task-fine-tuned variants. Segmentation retention and VQA retention require separate tests.</li>
+<li><strong>Seg-Zero/SAM-R1/RISE</strong>: 9k GT-geometry examples, 3k GT-pixel-quality examples and 2k image/text CLIP feedback have different supervision costs. Separate RISE RefCOCOg training and ImageNet ClsOnly. Keep original Seg-Zero, other authors' reproductions and strict-format/rollout ablations in separate rows.</li>
+<li><strong>StAR</strong>: Separate original ReasonSeg, revised/combined ReasonSeg-R and new ReasonSeg-X. MV uses 32 responses. The 7B A6000 RS-X test cost 3.7 → 33.7 s differs from training REST 170 → 364 s/iteration.</li>
+<li><strong>FFSeg</strong>: Each host learns pixel-supervised fusion, with two additional VLM revisits and SAM2-Large by default. FLOPs 26.6 → 70.5T describes costs beyond the small parameter increment. Separate frozen models from training-free operation, and native hosts from Qwen VQA-backbone controls.</li>
+<li><strong>WeatherReasonSeg</strong>: 44,721 counts image-query pairs. Separate real/synthetic weather, intensity and 5 query dimensions. GT-position SAM2 is a privileged tool reference; bbox-only evaluates localization. Each has a different scope from pure reasoning correctness.</li>
+<li><strong>OpenEndedSeg/OPAL</strong>: LAC summarizes 4 strict-to-permissive lexical levels, including meronyms and GT-prioritized multiple matches. It differs from raw single-point PQ. LLM dictionary construction and vocabulary coverage affect scores; human review of disagreements has a conditional sample scope.</li>
+<li><strong>MLLM-For3D/video</strong>: Keep Acc, AP and mask IoU distinct; retain historical supervision of 2D pseudo-label models. Veason's 253-long-query ReasonVOS setting, Omni MeViS training and VideoGLaMM GCG/task data lists define different zero-shot conditions.</li>
+<li><strong>GeoScope/LaSeRS</strong>: Same-image Pair Success requires both requests to pass target/count/matching-IoU and change-relation conditions. Group Hungarian differs from Union. LaSeRS uses output order, repeats the last mask for missing predictions and truncates extras. Its 9-slice macro average differs from imagewise averaging over all examples.</li>
+<li><strong>MedSAM-Agent/SegAgent</strong>: GT-error simulated trajectories differ from measured expert clicks; PRM/stop uses predictions without GT at test time. Compare 5 tool rounds and 11 steps × 3 candidates as different call budgets. Single-round GT boxes constrain one reference policy. MedSAM clips process terms jointly with terminal quality.</li>
+<li><strong>WISE/search</strong>: WISE 50.0 m → 10.4 m is total evaluation time; reasoning tokens exclude complete outputs. Separate Seg-ReSearch's 100 annotations, 100/120 epochs and at most 5 search rounds. Public Google results vary over time; retain evidence timestamps/snapshots.</li>
+<li><strong>Remote-sensing supervision</strong>: Think2Seg uses GT-mask IoU. FIRM/SegEarth separately fine-tune on each dataset. Retain supervision/generalization conditions and distinguish EarthReason empty targets/semantic regions from RRSIS instance-boundary granularity.</li>
+<li><strong>DSRS</strong>: Separate offline relative depth from A800 online-model costs. Excessive noise can underperform RGB. Its zs setting excludes DSRS data while native training mixtures can still include ReasonSeg.</li>
+<li><strong>Survey proposals</strong>: WordsToPixels appendix step consistency, answer-conditional IoU and constraint satisfaction are proposals, with completed evaluation requiring separate evidence. Return to original papers for versions/training; cross-method 7B/13B averages change more than scale.</li>
+<li><strong>PS-Bench</strong>: 2,077 videos/16,250 queries; query-conditioned active/vacant proportions are 46.6%/53.4%. Separate spatial J&amp;F, greedy interval temporal mIoU, False Active/False Vacant and full-sequence accuracy. The 1 fps/120-context cap quantizes boundaries.</li>
+<li><strong>TCoVP/EVOG/STAC</strong>: Ordered chains and online visibility are different properties. Distinguish 16 whole-video frames, top-3 keyframes followed by Cutie, and complete-current/compressed-history access. STAC 32-frame ablation 49.6 differs from offline main 52.3. Approximately 200 ms/frame lacks complete timing boundaries for deriving system FPS.</li>
+<li><strong>SWiM</strong>: Separate training 16/GT-top-8, test-time 8 unranked working-memory responses, default memory-free single response and maximum 32 WM + 32 plain votes. RS/RS-R/RS-X macro averages use separate dataset weights.</li>
+<li><strong>Ambi-RVOS</strong>: 1500 test/120 training examples; 400 have 2 candidates, 600 have 3–5 and 500 have at least 6. Count 32B/human feedback quality and total response time. The 2.2 s automatic simulator has a different latency from a person.</li>
+<li><strong>SPIRE/SIRA/SurgReasonSeg</strong>: Location-explanation consistency, single-frame multiple instances and video-candidate indexing are different tasks. Retain PRScore Text2Centroid/LLM-judge reimplementations, original SurgRS splits, digital-twin candidate recall and oracle-index ceilings.</li>
+<li><strong>DPAD/Dr-Seg/DA-CoT</strong>: Separate GT-crop binary semantic rewards, GT-geometry historical ECDF quantiles and attention-based unlabeled calibration gates. Word counts, think tokens, format-valid recovery and IoU success use different denominators. Dr-Seg baselines substituting cIoU for missing gIoU require a separate ranking.</li>
+<li><strong>SetCon/STAMPlus</strong>: SetCon mixes video training and mask-level Hungarian matching. STAMPlus uses a 200-class head/dynamic IDs and excludes or truncates examples above 199 targets. Resolution and mask-token increases are joint interventions. <a href="https://arxiv.org/abs/2512.00395">Original STAMP</a> and its <a href="https://arxiv.org/abs/2608.02791">structured extension</a> belong to one lineage with separate experimental versions.</li>
+<li><strong>RSReasoner</strong>: 106,610 targets differ from 75,400 independent test images. Test uses 5800 fixed targets × 13 query conditions. Group by source image/OSM entity; random paraphrase splits test a different kind of generalization.</li>
+<li><strong>FloodReasonBench</strong>: 532 original training examples × 4 = 2128 augmented instances, plus 100 evaluation examples. Separate Jetson prefix/AE energy from remote/communication system costs. Qmin-constrained cut selection has different feasible sets at .79 and .80.</li>
+<li><strong>Two LENS papers</strong>: 2508.14153 unified reinforcement/64 queries and 2510.16785 frozen keypoint heads are different author teams. The latter has bootstrap cIoU 52.5–62.7 and routing on 1000 queries excluding Follow-up. External 668M heads versus internal 305M LoRA, and 256k versus 800k examples, have different budgets.</li>
+<li><strong>RSAgent/CoT-Seg/EVOL</strong>: Separate 8 learned-tool rounds, 4–8 self-questions/1–2 mask revisions and 4 candidates/2 prompt-evolution generations. Count commercial judges and final SAM execution. CoT-Seg Hard is a 75-image/213-query test subset; retain EVOL main/ablation validation discrepancies.</li>
+<li><strong>PixelThink/Seg-R1</strong>: Difficulty-val counts 51/102/45 total 198, differing from stated 199 by 1. SAT/RST/URSS depend on square-root tokens, parameters and weights rather than measured costs. Seg-R1 pure RL retains 7040 GT foreground masks; CAMO Eϕ differs from IoU, and SFT/foreground-pre-RL recipes use different data.</li>
+<li><strong>NOVO/HRSeg</strong>: Candidate-to-coarse-mask IoP differs from IoU. Separate 3 px boundary tolerance, instance mAP and imagewise g/c. Match model versions, resolution, ReasonSeg 239-example fine-tuning and additional refinement-candidate costs.</li>
+<li><strong>CoPRS</strong>: Pixel losses and GRPO train jointly, with prior-GT BCE, mask Dice/focal and offline visual encoding. Retain body lr 2e-6 versus appendix 1.6e-6 and loss-weight changes after 1500 steps.</li>
+<li><strong>RSVP</strong>: VLSM is supervised. Source units for 16000 epochs are unclear, and RefCOCO/RefCOCOg training descriptions differ. Timing on 754 images uses a different unit/set from 779 queries. Retain v1 LLaVA test 55.9 gIoU versus other literature's citation of 56.9.</li>
+<li><strong>REALM/TrajSeg</strong>: Figurines single-scene ablations differ from full REALM3D results. Separate scene/reconstruction costs from the 8.68 s query. TrajSeg 10-epoch ablations and 14-epoch main training, adjacent-mask IoU/GT J&amp;F and keyframe counts use separate conditions.</li>
+<li><strong>Medical source units</strong>: PRS-Med PosMed images/QA, MediSee image-masks/QA and MediRound conversations/source images count different units. Patient, conversation and template separation require separate controls. Additional fine-tuning continues exposure already present in main mixtures.</li>
+<li><strong>InterRVOS</strong>: 127K counts expressions. Training has 8,000 videos/122,188 expressions; evaluation 738/5,048. Separate actor/target. Conventional RVOS controls omit target outputs, while transfer to ordinary datasets uses AML-only. J&amp;F differs from joint correctness of both roles.</li>
+<li><strong>Refer-Agent/VIRST/StreamingRVOS</strong>: Whole-video reselection, global ST tokens with anchor memory and online INFO triggers see different evidence. Refer-Agent 4 rounds take 195 s; 6 take 212 s with slightly lower accuracy. VIRST nearest-3 anchors differ from 3 total frames. Keep Streaming MeViS valid/valid_u rankings separate.</li>
+<li><strong>VisHarness/OP-HRG</strong>: VisHarness uses policy 8 A100 plus expert 4 A100 and at most 12 rounds; retained visual tokens describe only part of total compute. OP-HRG L40/batch-32 timing 2.87 s covers only the MLLM. Separate box/point rewards, SAM2 mask scoring and external SAM3-trained baselines; retain plain no-RL 72.39 gIoU.</li>
+<li><strong>AG-VAS/R2-Seg</strong>: IoUnor counts normal images receiving empty masks. R2 balances positive/negative slices 1:1, defines any-pixel positivity and assigns both-empty Dice=1. F1-Max uses an optimal threshold, separate from fixed-threshold deployment. Retain sensitivity losses alongside fewer false positives and the BH test assumptions.</li>
+<li><strong>CG-Reasoner/FCLM</strong>: A learned centroid proxy shared by training/PRScore has a different scope from independent reasoning GT. Latent pseudo-targets derive from regional supervision. Stage-2 dual loss underperforms latent-only; retain frozen scope and available test inputs.</li>
+<li><strong>ST4R/GeoCGA/CoSMo3D</strong>: ST4R has 52 time-independent + 8 temporal queries, 6 scenes/26 objects, distinct from OVS category evaluation. vIoU uses the temporal union. GeoCGA +20.8% is relative 25 → 30.2, with offline LLM costs excluded. CoSMo LLMs canonicalize data; separate test words/composite phrases and poses.</li>
+<li><strong>OVB</strong>: Separate raw versus external-Gemma-rewritten ReasonSeg. Semantic ensemble R=20 × 28 generation steps has multiple passes. GT-oracle relabeling is diagnostic. Full-taxonomy random-draw and requested-class-only Set scoring differ. ZS excludes target training splits while retaining other segmentation training.</li>
+<li><strong>Objev</strong>: gRefCOCO exports 14229/16870 expressions use different compositions. Separate box accuracy, mask gIoU, candidate recall and oracle diagnostics. The 114.8 ms matched-CoDETR decision stage excludes full ReasonSeg mask generation. Group accuracy mixes correctness and consistency.</li>
+<li><strong>WalkGPT</strong>: 41k QA, 91 sessions and 8.5k training frames are different units, with 85/6-session separation. DepthAcc accepts 0.5–2 times GT; distance derives from the nearest pixel per semantic class. Body single-H100 and embedded 8-GPU statistics conflict.</li>
+<li><strong>InstructSAM/InstanceBench</strong>: Instance AP, union gIoU, cross-expression All@.7 and target-ID retention are distinct endpoints. Core InstanceBench has 2 expressions per target, with dense counted separately. The 73–81% failure fraction concerns low-IoU failures on relational expressions. Heterogeneous-supervision rankings describe transfer; causal comparisons rely on matched-supervision controls.</li>
+<li><strong>Rea2Seg/MV-GEL</strong>: GT selection of the best Top3 and GT-view inputs are oracle diagnostics. Rea2Seg additionally invokes an 8B evaluator in groups of 5 candidates. MV-GEL weights faces/edges by area/length; retain clean-mesh assumptions and caption viewpoint cues.</li>
+<li><strong>ConverSeg/InstructSAM</strong>: Body/embedded-appendix steps, accumulation and LoRA ranks conflict. Preserve source-specific statements as separate configurations. More queries/larger backbones have task-dependent returns.</li>
+<li><strong>GRTO/PixVL/MedPixel</strong>: Joint policy/tool optimization, mask/track language cycles and offline Dice preferences use different learning signals. Separate 32 votes, 12 + 12 rollouts and 8-candidate selection yielding 1786 pairs. EO evaluation includes 200 selection examples, retaining adaptive-use exposure.</li>
+<li><strong>LLMSeg/GenMask</strong>: Separate full ReasonSeg and Ref random-500/split evaluation, T8/T12, topology and backends. Removing SAM retains model/decoding costs. LLMSeg token lower bounds exclude reasoning tokens; GenMask one-step sampling excludes VLM clarification.</li>
+<li><strong>MedPixel</strong>: 24391 clips each contribute one evaluated frame; intermediate unannotated targets are replaced. T3 GT points/boxes differ from real clicks. NSD tolerance is 5 pixels, and 1.84M counts repeated sampling. Separate external micro/macro results and decoder conditions.</li>
+<li><strong>TerraScope/SegAnswer/OVCOS-Binding</strong>: GT-feedback training, final-answer RL and frozen offline-description pipelines use different supervision. Mask–answer correlations leave faithfulness open. Count offline descriptions, tools and visual re-encoding. Interpret normalization axes and correlations under their own definitions.</li>
+<li><strong>CycleGRPO/PixVL</strong>: Separate main-text IoU motivation from appendix/code token proxies. Mask matching, format and repetition terms have different roles from independent semantic GT. Retain quality-weight grouping and normalization order; conditional cancellation analysis has a narrower scope than complete-implementation failure. Higher GRES rejection N-acc can accompany different true-target quality.</li>
+<li><strong>GETok/PAYN/MedUP</strong>: Mask strings of 9.2 tokens, 192/72 visual tokens and 3.32 residual-region codes count different objects. Include delimiters, explanation text, SAM readout and caches. MedUP loses .65 Dice relative to 8 codes; PAYN removes 90% of visual tokens with approximately 1.44× full-system speedup.</li>
+<li><strong>VASA/PanoSeeker/SegBanana</strong>: A common 20-round cap leaves actual costs variable. Pano AS counts only successful cases, failures get IoU 0 and final alignment is separate. SegBanana counts valid generations with cap 2; controller/critic/retry costs are incomplete. Interpret state/critic ablations by their actual substitutions.</li>
+<li><strong>MTRS/CCRC</strong>: Supplied paired images and active fields of view define different tasks. Retain MTRS averages across 3 settings, NS in-domain counterexamples and concat-conv gains over selected fusion. Nearly half of CCRC samples are unsegmentable; empty-output rules affect g/c and attribution to boundaries.</li>
+<li><strong>MedUP/MedREAL/GroundedSurg</strong>: Answer correctness, mask accuracy, Joint.5 and textual overlap differ. Separate GT-box/GT-class/predicted-box-point inputs. Retain MedUP US 4.67 versus macro 41.54, MedREAL Box Guidance gaps and 2B/4B g/c reversals, and GroundedSurg threshold/table discrepancies.</li>
+<li><strong>EgoAfford/AgriScope</strong>: Separate empty/nonempty action-role triplets, before/after interfaces and validation-step robot experiments. The 503919 images differ from 11421148 task rows. External domain QA tests have a different scope from external mask transfer. Small-LLM counts exclude other system components.</li>
+<li><strong>VespaSeg</strong>: 3811 first expressions differ from the standard 10834-expression set. Cached-image throughput 22.8 queries/s excludes the MobileSAM encoder. Mean allocated memory 2.20 GB differs from physical-device capacity. Retain validation-set development selection and missing multiple-seed/independent-test conditions.</li>
+</ul>
+<h2 id="per-paper-protocols-and-controlled-results">Per-paper protocols and controlled results</h2>
+<table>
+<thead>
+<tr>
+<th>Method and tasks</th>
+<th>Protocol and denominators</th>
+<th>Controlled results</th>
+<th>Version and reading locations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.05647">Seg-RSI</a> · ReasonSeg; ReasonSeg-X, SGDR and LensBench; five medical OOD sets: BUSI/ISIC/Kvasir/CXRMask/BTCV.</td>
+<td>Complete-Dev fitness J averages per-task mask IoU and accepts strict gIoU improvement; repeated-selection adaptation and statistical intervals are separate considerations. Fixed boxes, signed points and image views are replayed to rank checkpoints by gIoU, with cIoU breaking ties. Replay retains valid candidates; final complete-agent comparison covers all Dev tasks. Nominal 4096 GT plus 4096 agent prompts count training presentations; an empty qualified-agent pool is filled from GT for both sources. Report BTCV 2D g/cIoU separately from MedVol volumetric Dice.</td>
+<td>ReasonSeg g/c: base 60.02/52.05→final 63.40/58.98; staged 62.02/58.69. On ReasonSeg-X, harness-only 44.43/35.63 and tool-only 43.83/33.26 both trail base 45.05/36.00; the complete system gives 46.17/37.39. A round-10 tool candidate with Dev −2.66 points is rejected. Table 1 gives equal-weight gains over Base of 2.19/4.77 percentage points in gIoU/cIoU across four benchmarks. In Table 2, fixed-pool staged evolution scores 42.58/33.48 on ReasonSeg-X, versus 45.05/36.00 for Base and 46.17/37.39 for full recursive evolution.</td>
+<td>2612.05647v1: 2612.05647v1: §3, Equations 1–10; §4, Tables 1–3; built-in Appendices A/C/D.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.03399">FFSeg</a> · EarthReason; RefSegRS/RRSIS/RIS remote-sensing referring zero-shot evaluation; VQA as a separate auxiliary task.</td>
+<td>Keep host-specific trained heads and three out-of-domain datasets separate. Table 3 VQA compares against original Qwen, a different control from the unchanged segmentation host. A complete matched-two-call and SAM-Large-only control is absent from the recorded comparisons.</td>
+<td>EarthReason Think-host Test g/c changes 73.36/75.60→75.68/77.65; ScaleFuse-only gives 74.61/76.18. The VisionReasoner host changes RRSIS gIoU 48.02→50.12. Across revisit k=1…6, variation is about 0.06g/0.12c, indicating rapid saturation with additional calls. In Table 1, methods without a dagger train only on EarthReason; the dagger marks multi-dataset training. In Table 2 zero-shot evaluation, adding FFSeg to VisionReasoner changes RRSIS-D gIoU/cIoU/P@0.5 from 48.02/52.19/51.04 to 50.12/55.49/53.37 and RefSegRS from 11.09/11.57/4.62 to 13.02/12.88/6.76. On EarthReason test, Table 5 reports Think2Seg-RS-7B at 26.6→70.5 T FLOPs and 5.3→6.2 s mean latency per image with FFSeg; VisionReasoner-7B changes from 26.9→70.8 T and 5.4→6.1 s.</td>
+<td>2612.03399v1: 2612.03399v1: §3.1–3.4, Equations 1–13; §4, Tables 1–5 and Figure 6; main paper PDF only.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.01507">SPIRE</a> · Six PosMed modalities; a built-in appendix adds 1,836 CT/MRI Test examples across five organs. Patient-level cross-center clinical outcomes define a separate evaluation.</td>
+<td>PRScore uses the authors' reimplementation of Text2Centroid; it measures a proxy distinct from reasoning causality. ACC uses an LLM judge. Most baselines are retrained for matched steps; PRS-Med uses one official checkpoint and is excluded from three-seed variance analysis.</td>
+<td>Table 6 full mDice/mIoU/PRScore/ACC: .924/.884/.924/.704; without feedback: .922/.881/.895/.527; shuffled feedback: .923/.883/.913/.595. In Table 1, polyp Dice is .824 for BiomedParse versus .802 here; breast-answer ACC is .655 for LISA7B versus .566 here. Table 2 groups paired per-sample Dice scores separately for each baseline: low if either is ≤0.5, high if both exceed 0.9, and middle otherwise. Contributions weight within-group gains by sample share. Against GD+SAM2D, the low group is 7.88% of samples and contributes 3.42 of the 4.48 percentage-point overall gain.</td>
+<td>2612.01507v1: 2612.01507v1: §3, Equations 1–20; §4, Tables 1–6; built-in Appendices B/D/F7–8/G/I.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.04416">Objev</a> · gRefCOCO RAS export, ReasonSeg, RefCOCO, MeViS, RefDAVIS, D3, MaskGroups and DanceTrack; ObjevBench Test has 3453 groups, 12321 questions and 8 types.</td>
+<td>The authors' gRefCOCO export has 14229 examples without single targets; RAS has 16870 including 3999 single-target cases. Keep these cohorts separate. Candidate oracle, predicted masks, box accuracy and mask gIoU are distinct outcomes. Group combines accuracy and consistency.</td>
+<td>4B gives ReasonSeg Test 62.7g and ObjevBench Test 64.6 exact/40.1 group. A matched-recipe RAS-style selector nearly ties on gRefCOCO; comparisons with published RAS also change training/backbone. Counterfactual absence training changes TestA Nacc +8.1 and Tacc −1.0.</td>
+<td>2612.04416v1: 2612.04416v1: §3–6, Tables 1–4; built-in §7/9, Tables 8–9, protocol controls and limitations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.35590">GeoScope</a> · GeoScope-Bench: 404 images, 851 pairs and 1692 distinct instructions; EarthReason; LaSeRS; RRSIS-D/RISBench/RefSegRS zero-shot.</td>
+<td>Identical unions can hide group-count or binding errors. Group uses Hungarian matching and unmatched penalties; Pair requires both requests to pass IoU≥.5, count/binding and relation rules. Paired requests run independently. GT-group controls apply only when counts match.</td>
+<td>Test Group g/c is 61.85/60.46 and Pair Success 49.33. Matched-backbone/data planning without joint readout gives Group g 57.26 versus 61.85 full; Membership Pair changes 6.25→40.63. GT plans on Dev change Pair 49.36→54.07; Test 49.33 is a separate cohort.</td>
+<td>2611.35590v1: 2611.35590v1: §3–5, Tables 1/4–6; built-in Appendix C Table S2 and Appendices E/F.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.32536">RSReasoner</a> · RSReasoner-Bench has 75,400 queries: 23,200 four-type queries plus 52,200 controlled variants; 2,784 same-class-competition and 3,016 no-competition targets.</td>
+<td>Control attribute type and noun granularity separately. Queries sharing an image represent repeated target conditions. Auditing 90,708 original queries gives .61% pure EI and 31.98% mixed attributes under this paper's definitions and model/manual audit.</td>
+<td>Nine-model mean EP/IP/EI/II gIoU is 57.04/50.79/47.66/41.90. Think2Seg7B II scores 41.73 with same-class competition versus 76.25 without it. Fixed-syntax Ctrl-EI 47.6 changes to mixed-attribute 56.4/55.1, near Ctrl-EP 56.4.</td>
+<td>2611.32536v1: 2611.32536v1: §3–5, Tables 1–5; built-in §7 geometric/quality construction details.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.14931">HISD</a> · ReasonSeg Val/Test; RefCOCO TestA, RefCOCO+ TestA and RefCOCOg Test; ReasonSeg-Diff.</td>
+<td>#Tok counts successfully parsed, closed think spans. Paired length plots retain 762/779 examples complete for all three models. Equal-budget analysis truncates existing responses and reparses them, scoring failures as 0; native length-constrained decoding is a separate experiment.</td>
+<td>Matched-recipe reproduced DPAD→HISD changes ReasonSeg Test gIoU/cIoU 57.45/53.94→60.45/57.49. Mean valid-think length changes 78.69→14.07 tokens; complete responses change 166.55→105.28.</td>
+<td>2611.14931v1: §3.1–3.4, Equations 1–10; §4.1–4.5, Tables 1–5; Appendix A Table A1 and Appendix B Table B1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.15844">OVB</a> · ReasonSeg Val gIoU; RefCOCOg UMD Val cIoU; Cityscapes/COCO-Object semantics; SA-CoGold instances; depth/normals and ImgEdit/GenAIBench.</td>
+<td>ZS excludes target-benchmark training splits/evaluation images while retaining segmentation training elsewhere. NonZS geometry VKITTI2 uses the same scenes with different Train/Test renders. Set scoring evaluates requested classes and ignores other pixels. Main formal results default to random-draw evaluation.</td>
+<td>4B ZS raw 41.2g→Gemma rewriting 67.9; nonZS raw 51.2→74.6. 9B Cityscapes single-pass 65.4→20-pass 73.9; oracle relabeling 85.9→85.6. 9B nonZS ImgEdit UGE changes 4.03→3.68 and GenAI VQAScore −.027.</td>
+<td>2611.15844v1: 2611.15844v1: §2–4, Tables 3–10; built-in Appendices B/C readout, splits and evaluation configuration.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.13785">PSG</a> · PS-Bench VT visibility transitions and TS query-valid target switches; MeViS. Spatial J&amp;F and interval temporal mIoU have distinct units.</td>
+<td>Temporal mIoU 57.79 uses greedy interval matching. Segment-count accuracy is 40.57% and exact-sequence accuracy 30.50%. Interval overlap, per-frame identity and complete-state recovery remain separate outcomes.</td>
+<td>PS-Bench J&amp;F is 61.99, versus 55.97 without the vacant threshold and 31.79 without states. False Active is 19.70% versus GLUS 31.44%; False Vacant is 12.09% versus 5.09%. Mixed-training MeViS gives 57.1; PS-only cross-domain gives 51.5.</td>
+<td>2611.13785v1: 2611.13785v1: §4–5, Tables 2–5; built-in Appendices A/D/E, Tables 6–7.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.06160">DSRS</a> · DSRS: 1561 RGB-depth-query-mask examples spanning spatial, risk, adverse-condition and traffic-rule tasks; RefCOCO/+/g; ReasonSeg.</td>
+<td>zs refers to excluding DSRS task data; the initial training list already includes ReasonSeg. Interpret ReasonSeg results under that initial mixture and Table III's separately reported additional 239-example ft condition. Depth is monocular relative geometry. Keep backbone comparisons and matched-backbone three-run ablations separate.</td>
+<td>InternVL DSRS Test zs g/c 54.9/53.1→ft 71.2/79.7. Matched LLaVAv1 ft: LISA 56.8/55.1 and DSRS 61.0/65.0. Full-depth g is 55.4±.16 versus RGB 53.0±.18; normalized-depth noise σ=.5 lowers it to 48.8 and σ=.8 to 40.2.</td>
+<td>2611.06160v1: 2611.06160v1: §§III/IV, Tables I–V; built-in Appendices E/F, Tables IX–XV.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.04472">EVOG</a> · Separate ReVOS referring/reasoning; MeViS, RefDAVIS, RefYTVOS and four image datasets.</td>
+<td>Table 7 and its narrative differ in counting initial/revision steps R. The body default is Train 4/Test 2, corresponding to 59.9 in that table. Appendix cross-backbone reruns use separately recorded conditions, so 60.1 results retain their own protocol labels.</td>
+<td>MeViS J&amp;F 60.1; removing SPGR/points/boxes gives 45.5/49.5/57.4. Forced pointwise alignment gives 57.6 versus point-set distribution 60.1. ReVOS reasoning/overall is 63.3/66.2. Further box revision leaves the 60.1 result unchanged.</td>
+<td>2611.04472v1: 2611.04472v1: §3, Equations 1–10; §4, Tables 1–10; built-in S1, Tables S1–S2.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.41618">DA-CoT</a> · ReasonSeg Val/Test and RefCOCO/+/g; additional LogicVista/MMVP and cross-proxy calibration.</td>
+<td>97.2% is format validity within triggered cases. Attention entropy correlates with CoT benefit at ρ=.60, or .57 after controlling target area; these are associations under the recorded settings.</td>
+<td>The second elbow uses CoT for 35% of Test examples and gives 64.0g versus median-threshold 61.9. BiReT triggers on 4.6%; among triggered cases, 97.2% recover valid formatting while 22.2% recover IoU&gt;.5 correctness. Improvement over matched-strategy random retry is at most 2.8%.</td>
+<td>2610.41618v1: 2610.41618v1: §3–5, Tables 6–11; built-in A.2–5, B.4, C Tables 18–19 and D.4.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.29409">LLMSeg</a> · Full ReasonSeg 200 Val/779 Test; random 500 examples per referring split at seed 0. Four of ten benchmarks use full splits; others include LVIS/COCO 1500 and ADE 1000 subsets.</td>
+<td>Matched-subset reruns and cited full-split results form separate blocks. ADE uses oracle class unions. T12 ablation Val 74.7±1.62c/14.6 calls retains its configuration separately from main-table T8 71.5c.</td>
+<td>Full ReasonSeg Val g/c is 69.6/71.5 and Test 68.3/65.8. Without refinement these are 64.9/64.6 and 62.7/58.2. Cityscapes 53.3m trails matched SAM3 63.7; LVIS cgF1 is higher while mask AP 47.2 trails 62.2.</td>
+<td>2610.29409v1: §2–4; built-in Appendices C.6/D, Tables 6/12. Repeated experiments and call-cost statistics have separate scopes.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.28776">SurgReasonSeg</a> · EndoVis-ReasonSeg semantic/spatial/temporal; RefEndoVis17/18; Cholec80 transfer.</td>
+<td>Each query is constructed for exactly one candidate; set-like wording is rewritten to one instance. Removing the router also removes length specialization. Candidate recall of 90.5–92.4% bounds the reachable targets.</td>
+<td>Three-task J&amp;F is .771/.717/.654. Without memory: .753/.698/.611 at 20 FPS; without router: .726/.663/.590 at 12.5 FPS. Oracle candidate indices give .852/.841/.829. Template holdout gives .746/.692/.628; Cholec80 transfer gives .721/.665/.583.</td>
+<td>2610.28776v1: 2610.28776v1: §3–4, Tables 2–5 and limitations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.25090">TCoVP</a> · GroundMoRe action intervals; Long-RVOS, ReasonVOS, ReVOS and MeViS; zero-/multi-target cases account for 2.5%/14.7%.</td>
+<td>Context objects in entity chains and final targets have different roles. Motion-query propagation is span-limited, while general VRS permits multiple targets. Uniform 16-frame observation fixes the available temporal evidence.</td>
+<td>Matched Qwen3B/data/training: Text-CoT+answer-VP five-dataset macro J&amp;F 57.8→TCoVP 62.7. GroundMoRe SFT-only 43.8→RL 53.7. 4B Molmo gives GroundMoRe 55.37 and MeViS 65.2 under its separate backbone setting.</td>
+<td>2610.25090v1: 2610.25090v1: §3, Equations 1–14; §4, Tables 1–4; built-in A.1–2.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.23416">GeoReason</a> · EarthReason; RRSIS-D; appendix GeoSeg-Bench; auxiliary GeoChatInstruct/VRSBench.</td>
+<td>Keep original implicit queries separate from an oracle diagnostic using a stronger model to rewrite direct references. Unioning all SEG masks changes output policy and costs. Prefix experiments truncate and replay one previously generated GeoReason trajectory; native generation-length interventions are a separate setting.</td>
+<td>Matched-backbone EarthReason Test g/c 75.32/70.45→78.61/80.60. Prompt-SEG-only gives 78.02/78.87; AP+PTA 77.39/77.18. Component additions have configuration-dependent effects. RRSIS Test g 67.32 accompanies c 79.39, below GeoPixel 84.90.</td>
+<td>2610.23416v1: 2610.23416v1: §3 Equations 1–7; §4 Tables 1–5; built-in Appendices A/B Table 6.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.09478">InstanceBench</a> · Deduplicated RefCOCO-family/OpenImages sources. Test has 2000 images, 2918 sets and 7370 expressions:5836 core expressions, 2 per set, plus 1534 dense diagnostic expressions;5 logic families and 9 canonical categories.</td>
+<td>All requires both expressions for one target to succeed. Conditional mask IoU 97.48 applies only when both are correct. The 73.45–80.79% identity-failure denominator comprises relational-expression failures with IoU&lt;.7. Bootstrap retains TCES dependence; expressions within a set are repeated conditions.</td>
+<td>SAMTok mIoU 67.14/P@.7 71.18/All@.7 59.60; X2SAM65.92/56.60. All@.9 reverses the ordering:32.42 versus 38.73. Across 988 matched triplets, retention changes 97.55→88.47, ΔNCI−.414 with CI[−.621, −.242].</td>
+<td>2610.09478v1: §3–5, Equation 2 and built-in E/F: training-source audit, matched triplets, TCES bootstrap and three-seed controls.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.34863">SWiM</a> · Unweighted macro gIoU/cIoU across ReasonSeg, RS-R and RS-X; additional referring and multitarget evaluation.</td>
+<td>Training memory has privileged GT quality selection; deployed memory lacks that ranking. WM contains candidates for the same question. Separate matched-data/recipe controls from added teacher computation.</td>
+<td>8B reproduced StAR macro g/c 64.6/58.4→WM warmup 65.7/60.6→single-pass distilled 66.5/62.0→WM 67.0/62.9→WM+MV 67.8/63.0. Joint-loss RS-X c 49.3 trails warmup 50.0 despite the higher overall mean.</td>
+<td>2609.34863v3: 2609.34863v3: §4–5 Table 2; built-in Appendices A/C/E Table 6 and K.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.34235">SegBanana</a> · Eight datasets:TNBC/RAVIR/Drishti/ISIC/BUS-UCLM/Kvasir/ACDC/BraTS. Reports mean per-dataset mDice and out-of-domain support diagnostics; complete 3D volumes are a separate setting.</td>
+<td>The critic ablation merges evaluation into the controller; the state ablation supplies full history. Best candidates follow model preferences, while true Dice can change independently. Oracle candidates are diagnostic. Reaching round 3 in 40.1% of cases and actively choosing Accept measure different events.</td>
+<td>Mean Dice 77.45 versus raw generation 57.69; removing retrieval gives 72.52, independent critic 72.33 and compact state 72.72. ACDC 61.68 trails BiomedParse 89.03. Without retrieval, TNBC 76.26/RAVIR 81.22 exceed full 74.75/80.93.</td>
+<td>2609.34235v1: §4–5 and built-in B.1–B.6: support provenance, state projection, RGB conventions, critic, stopping and call counting.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.30783">LIRSeg</a> · ReasonSeg, MUSE, MMR and RefCOCO/+/g.</td>
+<td>Unstarred main-table entries use 239 training examples; starred entries use 7K. RES Table 3 retains the paper's gIoU label. Difficulty strata use the explicit baseline's median think length 68, an internal model-derived grouping.</td>
+<td>Matched Qwen2.5-VL/SAM3 ReasonSeg Test gIoU/cIoU 65.5/59.2→70.4/63.8; Val explicit reasoning tokens 64.8→4. At K=0/4/8, Val gIoU is 67.6/71.7/68.1.</td>
+<td>2609.30783v1: v1 PDF pages 2–7, Method/Experiments; Tables 1–7; Figures 2/4.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.21402">SIRA</a> · SurgRS radical-prostatectomy data with ten query types; complete temporal procedures and transfer across procedure types are separate settings.</td>
+<td>The source calls cIoU complete IoU; retain its metric column separately from box-regression CIoU. The recorded formula detail supports no new cross-study aggregation. Frame-based inputs originate from video; continuous identity is a separate evaluation.</td>
+<td>Matched 7B VRS-HQ baseline g/c/Dice 70.79/80.60/79.61→SIRA 72.24/81.78/80.93. TQA-only gives 71.40/81.23; QVA-only 71.93/81.62.</td>
+<td>2609.21402v1: 2609.21402v1: §2 Equations 1–6; §3 Tables 2–3.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.20325">AgriScope</a> · AgriGround 14 tasks. External PlantVillage-VQA/AGMMU/CDDM largely measure QA/text; cross-dataset pixel segmentation requires separate evaluation.</td>
+<td>The body first describes cumulative IoU and later class IoU; preserve the RES aggregation label separately from ReasonSeg cIoU. Task rows exceed images by 22.66×. Dataset/case near-duplicate isolation remains incompletely specified.</td>
+<td>Semantic mIoU 66.1/Dice 78.4; RES J&amp;F 67.30 and author-labeled cIoU 72.65. Removing DINOv3 gives RES 65.40c; removing SEG 63.10. Negative-presence QA 87.4 measures answers, with empty-mask rejection evaluated separately.</td>
+<td>2609.20325v1: §3–4, Tables 3–8: data teachers, update scope, domain-encoder ablations and complexity.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.08867">SCoSeg</a> · RefCOCO/+/g and ReasonSeg; independently held-out GSEval; evaluation-image SHA256 exclusion.</td>
+<td>Unified/specialized interface controls have 741.7M/318.5M parameters. Interventions substitute same-class instance semantics or shift predicted boxes; effects are larger in spatially overlapping-target subsets.</td>
+<td>Matched-backbone/recipe unified→specialized interface changes ReasonSeg Val gIoU 64.3→66.0; Test gIoU/cIoU 59.6/58.8. GSEval versus LENS:gIoU 68.4 exceeds 67.0, while cIoU 75.2 trails 78.3.</td>
+<td>2609.08867v2: v2 Method/Experiments, Tables 1–5; Appendix A Tables A 2–A 4, B Table B1 and C Tables C1–C4.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.26856">MedREAL</a> · MedRAVS four-modality QA/segmentation; source-specific Train/Val counts are provided, while patient/original-image isolation and multi-QA splitting are incompletely specified.</td>
+<td>Box-only gives 45.02g; Box+R2V without SARP 23.22, showing strong interactions. GT-category prompts and autonomous QA have different access. BLEU-4 96.26/ROUGE-L 96.69 measure dataset-specific textual matching.</td>
+<td>2B overall 68.49g/70.47c versus LISA 55.70/56.05; GT-category-prompted MedSAM3 gives 70.99/78.28 under different access. 4B raises g to 75.96 while c decreases to 70.26. SARP+R2V without Box gives 36.24g versus full 68.49.</td>
+<td>2608.26856v1: §3–5, Tables 1–5: approximately parameter-matched SARP/R2V/Box substitutions and 2B/4B aggregate metrics.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.22885">DRAgent</a> · RefCOCO/+/g cIoU. Main training uses RefCOCO; original-MLLM pretraining provenance remains unknown for transfer claims.</td>
+<td>Candidate prescreening and individual verification use a different budget from one coordinate-generation pass. K=4 is selected using Val/Test averaging; retain its selection conditions separately from peak Test scores. Self-consistency filtering also accesses GT correctness.</td>
+<td>Refg Val/Test cIoU 76.78/77.54. One-stage mean 66.84→two-stage 75.42→filtered SFT 77.16. No-CoT SFT 72.51/raw CoT 74.59 trail SFT-free 75.42. K=3 Test 77.83 exceeds selected K=4 Test 77.54.</td>
+<td>2608.22885v1: §§III–IV, Tables I–IV: no-CoT/raw-CoT/filtered-CoT controls, candidate K and overlap thresholds.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.15410">FloodReasonBench</a> · FloodResponseSeg people/buildings/vehicles; ReasonSeg 200-Val for generic split references;100 flood examples from a separate task distribution.</td>
+<td>Augmentation expands training instances to 2128; independent-scene counts remain a separate unit. ReasonSeg split-point spread 18.24pp and adapted-flood 4.26pp concern different evaluation sets.</td>
+<td>Flood unadapted SAM g/c .7223/.7385→fine-tuned .8423/.9013; MobileSAM fine-tuned .8202/.8572. Split-aware flood g ranges .7599–.8025. At Qmin=.79, Block 1 gives .7941g, loses .84pp versus Block 9 and reduces prefix latency by 50.5%.</td>
+<td>2608.15410v1: 2608.15410v1: §§II–V, Tables I–III and Figures 4–6.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.13980">FIRM</a> · Nine LaSeRS slices; EarthReason; DRSeg; RRSIS-D/RISBench; LHRS-Bench general-capability retention.</td>
+<td>LaSeRS aligns generated order, repeats the last mask for missing predictions and truncates excess predictions; Avg equally weights nine slices. These rules differ from GeoScope Hungarian Group/Pair Success and affect missing/excess-target penalties.</td>
+<td>LaSeRS r=2 g/c 70.5/80.5 versus 59.1/73.7 without PACR; r=3 with PACR gives 76.1/83.0. LHRS Base 74.54→tuned 68.25, a 6.29-point decrease. EarthReason Test 76.2/75.9.</td>
+<td>2608.13980v1: 2608.13980v1: Method Equations 1–12; Experiments Tables 1–6; built-in Appendices B/D/E.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.10635">MedUP</a> · MedGround-Bench 84 datasets and 260280 class-union queries; five combined tasks. External MeCoVQA retains 1243 cases after identifiable overlaps, using five-modality macro averages. MD5 matching leaves near-duplicate-case control as a separate condition.</td>
+<td>NSD tolerance is 5 pixels. Multiregion AllC.5 requires correct count and every mask IoU≥.5; relation text is outside that score. Keep physician masks separate from box-derived masks. Offline 2791 regions/4056 queries give 40.30 Dice under a different protocol from main 63.36. Table 3 compares 2,791 reference regions and 4,056 downstream queries. Shuffling adaptive lengths preserves the 4.612-code mean but violates fidelity tolerance for 37.76% of masks. Reconstruction Dice falls 91.19→87.43 and downstream Dice 40.30→30.48. This offline comparison is separate from Table 4’s 3.32 generated codes.</td>
+<td>Adaptive Dice 63.36 versus fixed 8-code 64.01, QA 64.75 and 3.32 mean codes. Evidence-QA answer accuracy 70.89% accompanies Joint.5 of 7.55%. In 383 physician-freehand cases, answers are 81.20% correct while Joint is 7.05. External macro 41.54 includes US 4.67 versus MedPLIB 33.94.</td>
+<td>2608.10635v3: §3–4, Tables 1–6: oracle prefixes/generated length, fixed budgets, four-checkpoint controls with matched background tasks/updates, and same-checkpoint inference.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.09818">MedPixel</a> · T1:one frame from each of 24391 clips. T2/T4:2500 each; T3:2000, with 1000 point/1000 box cases. T5 QA:10267. External MeCoVQA-G+2719 and U-MRG 2480.</td>
+<td>T1 clips score one representative frame; target-absent middle frames can be replaced by annotated frames. T3 points/boxes derive from GT; real clinician click difficulty is separate. NSD uses pixel tolerance, with metric physical distance a different unit. Appendix D evaluates 24,391 T1 clips with one middle or annotated fallback frame each. Dataset-balanced single-frame T2/3/4 sets contain 2,500/2,000/2,500 samples; T3 is half point and half box, averaged in the main table. TGA requires all reference target-phrase tokens in the response. PLPO ranks candidate responses offline by Dice against the ground-truth mask.</td>
+<td>7B T1 Dice 85/NSD 61.7; T2 Dice 66.7/TGA 70.8/MET 51.3. SFT→PLPO 3B T2 Dice 58.2→62.7 while MET 50.5→50.2. External micro/macro Dice 41.1/47.4. U-MRG 37.91 versus MedReasoner 37.78 uses different decoder conditions.</td>
+<td>2608.09818v1: §3–4, built-in Appendices C/D, Table 11 and explanation alignment. NSD tolerance 5 pixels; clip construction can replace target-absent middle frames.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.04533">EgoAfford</a> · EgoAfford role c/g, nonempty NE-mIoU and presence F 1. LIBERO uses 51 validation steps; real robots use 3 tasks×10 setups×4 conditions=120 rollouts.</td>
+<td>Zero-shot general models use three independent role queries; trained models use joint adaptations. cIoU ignores double-empty cases, gIoU gives them 1, and NE-mIoU uses GT-present roles. Action substitutions retain original GT scoring, testing action influence under that reference.</td>
+<td>Sa2VA real c 61.12 versus Astra-SAM2 59.78; synthetic 67.16 trails 70.87. Real O/I/D NE-mIoU 68.82/68.16/54.03. LIBERO 41/51→45/51; robot full-task success Luna 5/30→14/30 and Astra 21/30→22/30.</td>
+<td>2608.04533v2: §3–7, built-in B training/C inference/D diagnostics/E manipulation; main Tables 3–9 and resource Table 35.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.01354">PixVL</a> · GS, RefCOCO-family, GCG and DLC, with description and segmentation outcomes separate. Low-quality cases, invalid confusers and zero-reward-variance groups are filtered.</td>
+<td>An incorrect chooser sets semantic reward to 0 while geometric rewards can remain. The two directions sample separately before a shared update. Mask-only loss still updates shared parameters; language retention is a separate outcome. In Eqs. 3–7, semantic reward is target probability times the correct-choice indicator; box/mask/semantic weights are .25/.25/.5. The best caption’s total reward w multiplies normalized reverse advantages, preserving within-group ranking. Reverse rewards do not recompute caption advantages, and verification and selection carry no gradient.</td>
+<td>GS 56.1→64.8; referring Val cIoU 82.2/77.2/78.3→82.7/77.9/78.7. Removing the chooser gives 61.7/57.8/58.0. Training with all 12 descriptions takes about 12× time, gives GS 64.5 versus 64.8 and Ref 82.9 versus 82.7, with equal DLC.</td>
+<td>2608.01354v2: §3–4 and built-in Appendices B/D/E; Table 4 rollouts, quality gating, credit assignment and failure conditions.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.01077">VespaSeg</a> · RefCOCO Val uses the first expression from each of 3811 records, versus 10834 expressions in the standard full set. Matched comparisons use the first 500; TestA/TestB are separate unreported splits.</td>
+<td>GT-box mask ablations and predicted-box complete pipelines have different access. Val supports development/selection; independent holdout and multiple seeds are unspecified. Two Moondream rows change both components. Retain cached-encoder and mean-allocated-memory definitions.</td>
+<td>Custom 3811-case results:mIoU 73.64, P@.5 84.60, 22.8 queries/s and 2.20 GB allocated. Matched 500 cases:base 73.73/22.2 queries/s versus large 72.82/13.0. In 1000 GT-box cases, MobileSAM changes 82.22→86.61. Reducing 64→32 tokens preserves quality and changes 22.50→22.78 queries/s.</td>
+<td>2608.01077v1: Main v1 PDF §§3–6, Tables 1–4 and limitations. The current body clarifies artifact-related timing and sample-count definitions; Table page 3 provides the recorded comparison.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.15374">OP-HRG</a> · InstructPart Train/Test; cross-dataset PascalPart/PartImageNet; PascalObject; RefCOCO box accuracy@.5; ReasonSeg mask gIoU.</td>
+<td>RL scores boxes/points while final outcomes score masks. SAM3 supplies a training baseline; SAM2 converts predictions at evaluation. Appendix clip .2/.3 configurations and main clip(ρ, −ε, +ε) notation differ; retain built-in Table 9 settings separately.</td>
+<td>InstructPart 75.56g/77.01c; removing hierarchy/reflection gives 73.77/73.98g; PartImageNet 56.87g. Plain non-RL prompting already gives 72.39g, while structured non-RL prompting gives 31.45. RefCOCO mean box accuracy changes 89.7→86.5.</td>
+<td>2607.15374v1: 2607.15374v1: §3–4, Tables 1–7; built-in 0.C–0.I, Tables 9–12; fixed-commit reward/README selected source locations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.11581">CycleGRPO</a> · DLC-Bench, GroundingSuite, GRES, GCG and GAR-VQA. Main DLC Llama3.1-8B judging without images and GPT4o judging with images retain separate conditions.</td>
+<td>Appendix full/prefix/boundary token proxies differ from pixel IoU. The function returns 1/.8/.4/0; combined branches add repetition/format terms. A parent-quality constant applied before group standardization can cancel, depending on full configuration and actual grouping.</td>
+<td>GS overall 57.5→67.6g; DLC 61.9→67.7. GRES Avg g 71.2→78.2, N-acc 58.7→92.1; ordinary GRPO has higher N-acc 97.9 with g 70.8. GCG Test AP 35.2/mIoU 68.6 slightly trail GRPO 35.3/68.9. GAR Position/Relation also decrease.</td>
+<td>2607.11581v2: §3–4, Tables 1–10 and built-in A/C/D/E. Author snapshot projects/rl/reward_function/text2mask.py contains selected graded-match and combined-reward implementations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.05798">SegAnswer</a> · V*, HR-Bench, MMBench, POPE and RefCOCO-family. QA accuracy and segmentation tables retain distinct metrics.</td>
+<td>Keep S2 answer supervision and S1 pixel supervision separate. The recorded comparisons lack matched-data/budget no-RL and box-versus-mask controls, limiting component attribution.</td>
+<td>V*77.5→86.4, trailing ChainFocus 88. MMBench 83→87.5; POPE 86→87.8. RefCOCO Val/TestA/TestB 79.9/82.3/76.9 and Refg 76.0/76.4. Table 3 lacks sufficiently explicit aggregation to assign a new cIoU label.</td>
+<td>2607.05798v1: §3–4 and main Tables 1–3.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.04779">DGSeg</a> · ReasonSeg zero-shot Val/Test; RefCOCO TestA, RefCOCO+ TestA and RefCOCOg Test.</td>
+<td>Keep 3B fusion ablations separate from 7B main results. MoE Test 60.6 exceeds dynamic-gate 60.0. Soft supervision broadcasts whole-image branch-IoU weights; predicted gates act per pixel, with no per-pixel best-branch GT labels.</td>
+<td>7B Table 1 ReasonSeg Val g/c 69.6/65.5, Test 67.3/63.6. 3B Table 3 without fusion Val/Test 60.8/55.7, dynamic gating 66.0/60.0, MoE 65.6/60.6; oracle soft weights 67.9/62.8.</td>
+<td>2607.04779v1: §3.1–3.2, Equations 1–8; §4.1–4.4, Tables 1–6/Figures 3–5.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.02922">STAC</a> · RefDAVIS, MeViS, RefYTVOS, ReVOS and ReasonVOS; referring-to-reasoning transfer with online/offline conditions separate.</td>
+<td>Fixed 32-frame ablation 49.6 and main offline 52.3 use different configurations. Causal features and complete answers to future-dependent queries have separate evidence requirements. Retain complete-video offline access and online latency separately.</td>
+<td>ReasonVOS 32-frame ablation:without enhancement/compression 48.1 J&amp;F→spatial/temporal enhancement+merge 49.6, pruning 47.9, bidirectional time 42.7. Online/offline ReasonVOS 48.8/52.3 and RefDAVIS 72.5/73.6.</td>
+<td>2607.02922v1: 2607.02922v1: §3 Equations 1–8; §4 Tables 2–4 and online comparisons; Equation 8 retention normalization.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.02497">PanoSeeker</a> · APRS EGO/UNIQ/ALLO/MULTIHOP with targets initially outside FoV. Full-panorama and active-local access differ. The stated 7:3 split has incompletely specified scene isolation and τ.</td>
+<td>Failed episodes receive IoU 0, so mIoU includes search failure. SPL also depends on relative shortest geodesic paths. SR requires both angle/IoU conditions; successful-only AS and all-episode costs retain different denominators.</td>
+<td>Full SR 75.4%, AS 4.8, SPL .57, mIoU 55.8. Zero-shot 41.6/12.4/.14/28.5→memory 56.5/8.7/.26/39.9→SFT 70.3/6.2/.40/50.7→full RL.</td>
+<td>2607.02497v1: Main 14-page PDF §§3–5, Tables 1–4; Tables 3/4 on page 11. Main-text experiment and metric conditions are retained.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.00544">GEAR-Seg</a> · ReasonSeg Val; LLM-Seg 40k Val; GEAR-131K; three long-tail fruit-instance datasets; LISA 13B distillation.</td>
+<td>ncIoU size normalization differs from g/cIoU. Fruit mAP has a different task denominator. DAM's 78.93% in cascade analysis is the composition of StrawDI errors. Image-level data splitting and Test GT review have separately recorded conditions.</td>
+<td>ReasonSeg Val g/c/nc 57.5/47.5/54.0 versus fine-tuned LISA 13B56.2/62.9/52.8. On 239 images, human labels give 55.6g and pseudo-labels 51.4; expanding pseudo-labels to 1.2k images gives 57.2. Gemini raises ReasonSeg to 58.2g while LLM-Seg 48.5 trails DeepSeek 52.2.</td>
+<td>2607.00544v1: 2607.00544v1: §3–4; §5 Tables 1/3–7; cascade errors and efficiency §5.3.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.31533">MV-GEL</a> · 218 meshes and 1535 queries:655 faces plus 880 edges. Face IoU is area-weighted and edge IoU length-weighted.</td>
+<td>Query captions include GT best-visible-view hints. GT-view is a candidate-limited oracle. Top3 ViewNMS face .372 trails .419 without NMS, so nearby alternatives can help.</td>
+<td>FiLM top 1 face/edge IoU .501/.284 versus CLIP .305/.160 and random .196/.071; GT-view .529/.311. Vanilla LISA with FiLM gives .293/.046, showing a separate domain-adaptation contribution.</td>
+<td>2606.31533v2: §3–4, Tables 1–2 and Figures 5–6; main-text view/adaptation ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.28724">CCRC</a> · CLEVR-Change has 39803 segmentable/39803 nonsegmentable cases, total 79606. Image-Editing-Request has 2046/1893, total 3939. Splits and original-image grouping are incompletely specified; text/pixel metrics remain separate.</td>
+<td>Correct empty outputs receive gIoU 1 and leave cIoU; erroneous masks get g 0 and contribute area to c. LISA/CoReS use an empty threshold below 50 foreground pixels, while this method uses SF. Nearly half the data are nonsegmentable, so empty decisions affect aggregate gIoU.</td>
+<td>CLEVR g/c 54.4/48.7; IER 54.7/49.1. IER base 50.8/45.3→CCC 51.2/46.1→ICL 51.4/46.3→fusion 52.1/46.7→CCS 54.2/48.3→refiner 54.7/49.1. Caption CIDEr 139.4/55.8 is separate.</td>
+<td>2606.28724v1: §3–5, Tables 1–4: segmentability, two-image coarse/fine masks and incremental ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.26142">PAYN</a> · Eight RefCOCO/+/g splits averaged in cIoU. MME/ScienceQA/TextVQA diagnose positional perturbations, with general-capability retention a separate scope.</td>
+<td>Position-only describes selection criteria; encoders still supply semantics and neighboring information. Pre-encoder compression drops to 9.9. Quality-retention ratios and absolute percentage-point gains are different quantities.</td>
+<td>Text4Seg mean 74.9→192-token 66.4, retaining 88.6% quality. InstructSeg 81.9→145-token 77.7 or 72-token 71.7. At 192 tokens, removing position IDs changes 66.4→10.2; checkerboard 66.4 exceeds random 60.8.</td>
+<td>2608.26142v1: §3–5, Tables 1–9 and small-target/failure analysis; matched-token original-position controls and pre/post-encoder comparisons.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.09303">Rea2Seg</a> · SGDR 1190=279 discrimination+396 geometry+270 spatial+245 multistep cases. ReasonSeg Val/Test are separate; training includes ReasonSeg.</td>
+<td>LLaVA AMG IoU/stability .88/.9; Qwen .8/.88; semantic τ .8/.7. SGDR main 56.6g and ablation 54.6g use incompletely aligned reported settings. Removing CoT gives 55.7g above 54.6 while c is lower.</td>
+<td>Qwen Top1 SGDR 56.6g/48.2c versus best-of-Top3 64.5/55.2. ReasonSeg Test Top1 62.1g/62.3c versus best-of-Top3 66.6/65.5. Best-of-Top3 uses GT selection and represents a candidate ceiling.</td>
+<td>2606.09303v1: §3–5 and built-in Appendix B: AMG thresholds, groups of 5, LENS checkpoint, main tables and CoT ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.06819">VideoSEG-O3</a> · MeViS Val/val_u, Ref-YTVOS, Ref-DAVIS17, Ref-SAV, Long-RVOS and ReVOS; out-of-domain ReasonVOS/GroundMoRe.</td>
+<td>Turns acquire finer visual evidence; IBISAgent mask-overlay click correction is a different feedback interface. Initial complete-video context and keyframe propagation provide offline access. Table 4 gives the explicit overall comparison; Table 5's task/column correspondence remains ambiguous for component attribution.</td>
+<td>Table 4 CoT→RL six-dataset mean J&amp;F 57.07→60.29, with mean turns 2.79→2.23. Table 2 4B ReVOS overall 67.7 and ReasonVOS 62.9 J&amp;F.</td>
+<td>2606.06819v1: §3.1–3.4, Equations 1–8; §4 Tables 1–5; Appendix A Tables 6–9, B data generation, C rewards and E Table 14.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.00987">MTRS</a> · 9521 image pairs/20924 expressions:Train 5646/12438, Val 3875/8486. NS 1396 pairs/4654 expressions; RS 8125/16270, with buildings about 64.89% in RS. Uses two time points.</td>
+<td>Mean averages Train→Val, NS→NS and RS→RS configurations. NS→NS/RS→RS are within-domain settings. Combined cIoU/oIoU columns have insufficient aggregation detail for cross-study ranking.</td>
+<td>Three-setting mean mIoU 65.68/Pr@50 71.65. Train→Val 68.24, NS→NS 59.87, RS→RS 68.92. NS trails GSVA-7B61.55/FIANet 61.32. Concat-conv ablation 68.90/68.45 exceeds selected change-aware 68.24/67.82.</td>
+<td>2606.00987v1: §§III–V, Tables IV–X: change fusion, pretraining, update capacity and NS/RS results; main-text scope.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.29461">FlowSeg</a> · RES cIoU; ReasonSeg Test g/c; boundary gBIoU/cBIoU; additional COCO-panoptic evaluation.</td>
+<td>Table 6 prints Avg 4.6→49.2, a 44.6 percentage-point difference. Its three FlowSeg columns 42.9/46.1/51.7 have equal-domain mean 46.9; Avg aggregation is unspecified, so preserve the source-table entries separately. Table 5 GT-selected candidate references diagnose generation/selection bottlenecks. Measure failure-subset IoU gains and rescued-example proportions separately.</td>
+<td>Matched-backbone RES mean c 82.4→SR 82.9→bidirectional 83.9→BAR 84.2. Parameter-matched visual-attention 85.1/78.5/84.3 trails semantic 85.8/80.2/86.5. ReasonSeg Test g/c 60.5/54.7; both candidate oracles are about 91%. In v1 Table 8, epsilon=1.0 denotes no BAR. The selected epsilon=0.1 changes RefCOCO/+/g gBIoU from 70.6/67.4/72.0 to 72.2/68.1/73.5 and cBIoU from 67.8/63.0/68.7 to 70.0/64.1/70.4. At epsilon=0.15, RefCOCO+ gBIoU also reaches 68.1, while cBIoU is 63.7. These are validation-set boundary metrics.</td>
+<td>2605.29461v1: 2605.29461v1: §3–4, Tables 2–7; built-in A.2, Tables 9/11–12.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.29894">VisHarness</a> · gRefCOCO, ReasonSeg and REC8K. Dense200 is held out from its SFT/RL for transfer;300 nonrandom validation cases select checkpoints.</td>
+<td>The 0.76% figure covers only gRefCOCO's share, with expert pretraining and other seeds separately included. Main-model SFT distills teacher trajectories; RL-only is a distinct setting. Terminal union IoU measures coverage rather than instance splitting/overlap identity.</td>
+<td>ReasonSeg Test 73.8g/71.8c; Val c decreases SFT 62.7→joint 62.1. GRES visual tokens 4608.37→1080.70 and KV 7.66→5.05 GiB; g 56.24→55.82 while c 55.76→56.32. GRES/counting stabilize around 6/8 turns.</td>
+<td>2605.29894v2: 2605.29894v2: §3–5, Tables 1–5; built-in A.2–A.4/C and fixed-commit reward-function locations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.26621">MedVol-R1</a> · M3D-Seg AbdomenCT-1K, CT-ORG and KiTS23; KiTS23 Test queries additionally rewrite attributes/spatial relations.</td>
+<td>Voxel DSC/IoU, point-cloud scene gIoU and video J&amp;F have distinct units. KiTS23 changes both anatomy/lesions and query rewriting; matched original/rewritten queries on identical cases would separate those factors.</td>
+<td>Table 1 SFT→SFT+RL DSC:AbdomenCT-1K85.52→89.86, CT-ORG 83.23→85.43, KiTS23 36.21→45.46. Table 2 removes spatial/cross-slice rewards for 87.58/88.61 versus full 89.86; RL without SFT fails to converge. CT-ORG Δ=2/5/10/15 gives 84.41/85.43/85.16/83.99 DSC.</td>
+<td>2605.26621v1: §2.3–2.5 evidence anchors/four rewards; §3.1–3.4, Tables 1–2;2605.26621v1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.26102">InstructSAM</a> · Inst2Seg single/multi/no-target, ReasonSeg and RefCOCO-family; instance AP and union-mask gIoU remain separate.</td>
+<td>Instance AP measures separation, misses and duplicates; union IoU measures coverage. Table 8 data-engine ReasonSeg 63.0c/61.8g has a separate setting from main 65/62.5.</td>
+<td>Inst2Seg overall 31.5 AP/60.4 gIoU, single-target 52.6/66.8, multitarget 22.2/44.0. Agent overall 29.7/58.8, but multi AP 24.4 and no-target g 81.3 exceed 22.2/74.3. ReasonSeg Val 62.5g/65c, Test 61.1g/61c.</td>
+<td>2605.26102v2: §3–5, Tables 1–10, built-in Appendix A/Table A 1; source training/data-engine configuration differences retained.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.23500">GRTO</a> · ReasonSeg 779, ReasonSeg-X 773 and ReasonR 968. EO has 2371 Train images/14225 QA;200 of 6802 evaluation cases select validation, so the full EO cohort includes selection exposure.</td>
+<td>Boxes act as SAM3 prompts and hard crop boundaries. Mask rewards and tool-surrogate losses have different gradients. EO selection overlap, 32 votes, two seeds and paired-bootstrap/Holm conditions remain separate factors.</td>
+<td>EO 76.49g/78.95c versus GRPO about 74.29/76.15. ReasonSeg+MV 72.7g/67.6c versus 72.3/66.9; X 60.1/53.9 versus 59.9/52.9. Two-seed bootstrapped Reason mean(g, c) gain .63, CI[−.00, 1.24], p=.05 gives borderline evidence.</td>
+<td>2605.23500v4: 2605.23500v4, §3–5 and built-in C/D/F–H. Earlier B-GRTO and current GRTO are one renamed work.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.22658">SegCompass</a> · RefCOCO/+/g, gRefCOCO, ReasonSeg zero-shot and OBELICS SAE pretraining.</td>
+<td>Zero-shot refers to ReasonSeg only. SAE/heatmap overlap, OLS and topK coverage versus random provide observable associations. Concept naming accuracy and CoT fidelity are separate questions.</td>
+<td>ReasonSeg Test g/c:Qwen 7B 64.0/64.8, LLaVA13B 64.2/66.5. 13B RL-only 40.1c, supervised-only 59.3, joint 66.5. ViT-B/L/H gives 58.8/63.9/66.5c, with visual capacity changing.</td>
+<td>2605.22658v1: 2605.22658v1: §3 Equations 1–7; §4 Tables 3–6/Figures 4–6; built-in A/C.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.20110">SetCon</a> · gRefCOCO/MUSE, referring/ReasonSeg and seven video settings including MeViSv1/v2/Ref-SeCVOS. During no-target training, 50% are changed to no target.</td>
+<td>Main MUSE-Val +12.1g and Test ablation 53.2 are separate results. Some of seven video evaluations share training domains. t-SNE clustering is a representation diagnostic; old 7B/SAM3 comparisons change backends and models.</td>
+<td>Matched-component MUSE Test:baseline 43.6g/F1@.5 59.2→set-level 51.4/67.8→concept 53.2/69.3. Diverse-label-only g 50.0 trails original 50.3; hierarchy gives 53.2.</td>
+<td>2605.20110v2: 2605.20110v2: §3–4, Tables 3–5; built-in B/C/E, Tables 8–9/F.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.19410">VASA</a> · PARS 2021 images:937 ad-hoc/1084 common; complete RefCOCOm Val/Test and ReasonSeg. xIoU measures predicted regions falling into other annotated concepts, so conservative outputs require joint g/c interpretation.</td>
+<td>Table 3 Agent 46.4 matches Table 4's short-query row. Keep it separate from long-query full configurations. Recovery/inspection count toward 20 turns; network/rate-limit retries are outside that count. AS and actual calls/costs retain different scopes.</td>
+<td>Qwen overall 56.9g/66.5c/22.9x. Short→long queries change VASA 51→56.9g and SAM3 Agent 46.4→24.3. Working-mask-only 40g→strategy 44.9→inspection 48.3→full 56.9. ReasonSeg Test 70.6g versus Agent 69.4.</td>
+<td>2605.19410v2: §3–4, Tables 1–5, built-in B/C/D: action budgets, compact state, query construction and same-cap cost comparisons.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.17531">IC-Seg</a> · Ambi-RVOS 1500 Test:400 two-candidate, 600 three-to-five and 500 six-plus cases; ReasonSeg/ReasonVOS;150 cases×5 human participants.</td>
+<td>Main methods all access the user simulator and choose whether to ask. Efficiency baseline 25.1 is a noninteractive setting, distinct from main 4B 30.4. GLUS/UniPixel SFT controls change backbones/optimization.</td>
+<td>4B trajectory RL 46.4 J&amp;F→turn 48.9→step 52.0;8B baseline 36.5→55.1. The 150-case human subset gives IC 55.1 versus simulator 53.6, with separate conditions from full 1500-case 52.0/55.1 configurations.</td>
+<td>2605.17531v2: 2605.17531v2: §3–5, Tables 1–9; built-in A/D–F/J.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.14908">SteerSeg</a> · RefDAVIS, ReasonVOS, ReVOS, RefYTVOS and MeViS; transfer from RefYTVOS-only training remains separately labeled.</td>
+<td>Attention/GT correlation .19→.47 measures grounding alignment. α is selected through ablations; optimal weights can differ across backbones/tasks. Fixed-backbone and unsupervised adaptation are distinct conditions.</td>
+<td>Without soft prompts/CoT:DAVIS 65.7 and ReasonVOS 60.6 J&amp;F. CoT-only 66.6/63.6, soft-only 80.9/64.1, joint 81.4/65.9. Prompt 64→128 changes 81.4→81.3.</td>
+<td>2605.14908v1: 2605.14908v1: §3–5, Tables 3–4; built-in D Table 5 and §7.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.12953">Seg-Agent</a> · RefCOCO/+/g, ReasonSeg and Various-LangSeg explicit/salient/camouflaged/shadow/tampered/reasoning targets.</td>
+<td>The one-box-generation control matches backbone/SAM but changes calls. Overall follows an imbalanced 140/64/40 composition. Training-free denotes no added method training, with pretrained supervision and inference cost separately retained.</td>
+<td>7B ReasonSeg Test g/c 50.1/41.2→57.6/51.8. Various-LangSeg 7B g 68.2→70.6, c 65.4→68.5;3B g 64.7→68.8 while c 61.3→60.9. GM+SM 68.8g, GM+RM 69.0, full 70.6.</td>
+<td>2605.12953v1: 2605.12953v1: §3/4, Equations 1–8; §5 Tables 1–5 and limitations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.07334">RCoT-Seg</a> · ReVOS referring/reasoning/overall; ReasonVOS; Ref-DAVIS 17, Ref-YTVOS and MeViS.</td>
+<td>Self-checking learns visibility and GT largest-area frames provide a selection proxy. An appendix configuration samples 16 frames after a full-video pass, changing additional time 81%→40% while retaining initial full access. Keep its budget separate.</td>
+<td>3B ReVOS overall 61.2 and ReasonVOS 58.2 J&amp;F. Table 4 λ0→5 gives ReVOS 60.3→61.2, ReasonVOS 55.7→58.2; λ10 gives 61.2/58.2. Table 15 matched-interface Answer-Only→CoT gives ReasonVOS 55.1→58.2 and ReVOS 58.3→61.2.</td>
+<td>2605.07334v1: §3 Equations 1–15; §4 Tables 1–6; Appendix A Table 7/C Tables 10–12/D Tables 13–15; PDF pages 4–9 and 13–18.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.07141">Qwen3-VL-Seg</a> · RefCOCO-family; ORS-ID 9055 cases/four instruction types; six ORS-OOD categories with 200 each. Description filtering uses teacher-box IoU≥.8 and removes tiny targets, while OOD includes extreme sizes.</td>
+<td>Multitarget mask metrics follow Hungarian matching, with unmatched-instance penalties incompletely specified. Ref+Val main 76.2 and ablation 76.0, plus REC baselines 91.6/90.7, retain different reported settings.</td>
+<td>RefCOCO-Val 82.3c; Refg-Test 78.1c trails MLLMSeg 78.4. ORS-ID multi c 93.2 trails SAM3 94.6;risk-OOD cIoU is 8.64. Original Qwen→stage 2:MMStar 69.8→67.7, AI2D84.1→79.7, MMMU-Pro 53.2→51.3.</td>
+<td>2605.07141v1: §3–6, Tables 1–5 and Figure 11; stage-wise capability results, fixed-vision and original-image-branch controls.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.18562">AnchorSeg</a> · ReasonSeg; RefCOCO/+/g REC; gRefCOCO GRES; mixed semantic/referring data.</td>
+<td>Table 2 referring experiments use REC Precision@0.5. N=K+1 is total queries and gains are nonmonotonic. Formal ACL abstract values differ from corresponding v3 results; preserve versions separately.</td>
+<td>v3 Table 1 7B(ft239) ReasonSeg Val g/c 68.3/75.9, Test 64.6/65.9. Total queries N=4/8/16/32 give Val g 64.8/68.3/64.1/67.4. Bidirectional TMCC 68.3/75.9 exceeds one-direction 67.4/73.8 or 64.4/68.2.</td>
+<td>2604.18562v3: §3 method/TMCC; §4 Tables 1–7; limitations; Appendix B Table 10/C implementation.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.15670">PixDLM</a> · DRSeg spatial/attribute/scene axes; RRSIS-D mixed-training ablations; RefCOCO/+/g transfer.</td>
+<td>One target per image defines the evaluation. A 2000-image audit gives 95% uniqueness, CoT 2.83/3 and 97% mask alignment within that sample. Original-video/scene grouping of image splits is incompletely specified.</td>
+<td>Three-layer overall g/c 62.35/63.23 versus two-layer 56.43/58.01; spatial 62.51/62.80. Hierarchical SAM→CLIP fusion exceeds direct addition. Masking/shuffling/corrupting 10% CoT has limited effects under these tests.</td>
+<td>2604.15670v2: 2604.15670v2: §3–5, Tables 1–4; built-in A.3/B, Tables B.3/B.4.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.11411">ORVOS</a> · ORVOSB: 210 videos, 512 queries, 12907 annotated frames and 5 reasoning categories, with a mean of 3.66 referent shifts; also ReVOS.</td>
+<td>At time t only the prefix is visible, and past outputs stay fixed. For example, a watermelon described as already cut becomes eligible only after cutting. The correct object for the same text may change over time, in contrast to offline fixed-identity tracking. Evaluation source videos overlap with training data sources; cross-source video deduplication is insufficiently documented to determine whether leakage occurs.</td>
+<td>Table 2, ORVOSB: baseline 52.4 → CUSP 58.1 → uniform history 60.9 → dense-to-sparse history 61.3 J&amp;F. ReVOS counterparts are 52.0/53.7/54.1/54.3. Table 1 reports 61.3 overall, with interaction 40.0 versus attribute 63.8.</td>
+<td>2604.11411v1: Section 3: protocol/data; Section 4, Equations 1–11 and Algorithm 1; Section 5, Tables 1–3; PDF pp. 5–14.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.02040">WISE</a> · Zero-shot ReasonSeg; RefCOCO/+/g; additional unified-task validation with VisionReasoner.</td>
+<td>Table 3 default WISE RefCOCO+ cIoU is 74.0 versus baseline 74.8, showing a task-specific trade-off. Reasoning-token counts exclude the complete box/point output. Treat training order and inference-prompt changes as separate variables.</td>
+<td>ReasonSeg test g/c: reproduced Seg-Zero 57.7/54.4 → WISE 60.3/58.5 → WISE-S 60.3/58.3; the original Seg-Zero 57.5/52.0 is a separate result. A brevity-only baseline uses 57.9 tokens with 55.0 cIoU, versus WISE-S 22.7/58.3; aggressive L1-Max reaches 12 tokens but 49.7 cIoU.</td>
+<td>2604.02040v1: 2604.02040v1: Section 3, Equations 1–8; Section 4, Tables 1–9; embedded Appendix A.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.23906">GenMask</a> · ReasonSeg, RefCOCO/+/g, semantic segmentation and image generation; retain mIoU/oIoU and gIoU/cIoU separately for their respective tables.</td>
+<td>Equation 7 defines t=a*sqrt(u/(1-u)). A full uniform u in [0,1) permits t&gt;1, whereas the body describes t in [0,1]. Actual truncation/resampling remains unspecified; this is a formula/implementation condition.</td>
+<td>ReasonSeg val is 51.1 gIoU/50.9 cIoU and test 52.3/45.8. RefCOCOg val/test is 77.2/78.2 mIoU and 75.6/76.5 oIoU. The a=.05/.1/.5 ablation gives 77.7/73.7/57.5; removing the latent shortcut gives 72.4. Mixed generation gives 77.7 versus 76.7.</td>
+<td>2603.23906v2: Sections 2–3, Tables 1–6 and sampling Equations 6–7; the documented formulation leaves handling of the full t range unspecified.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.21488">TrajSeg</a> · ReVOS referring/reasoning; RefYTVOS, RefDAVIS and MeViS; text, trajectory and first-frame-mask supervision are distinct.</td>
+<td>The text describes a referring loss from Bi-Align, while Table III shows Bi-Align alone increasing 53.0 → 54.4; preserve each table/configuration separately. Adjacent-mask IoU measures stability, with target-identity correctness requiring its own measure. Whole-video context followed by framewise memory gives an offline-context protocol.</td>
+<td>With the same 10-epoch setting in Table III, the two components change ReVOS referring 53.0 → 55.0 and reasoning 42.8 → 45.5. Full Table II reports reasoning 46.1/overall 51.1. With 1/5/10 keyframes, reasoning is 46.2/46.1/45.6 and adjacent-frame IoU is 67.9/62.6/58.8.</td>
+<td>2603.21488v1: 2603.21488v1: Sections III–IV, Tables I–V; Bi-Align/FCI and failure analysis.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.19026">SELF1E</a> · RefCOCO/+/g, ReasonSeg, gRefCOCO, A150/Pascal and other open-vocabulary settings, plus VQA.</td>
+<td>Separate base and SEG-resampled versions. In open-vocabulary tables, the asterisk marks exclusion of target data from training. Independent class queries followed by maximum similarity require a class-dependent call budget. A single SEG still relies on the complete output pathway and high-resolution feature processing.</td>
+<td>Table 3, SELF1E-8B ReasonSeg val is 65.9/69.7 and test 65.7/67.0 gIoU/cIoU. Table 4 A150 is 50.2 mIoU with target-data training and 24.0 for the version excluding it. Table 9, InternVL3-8B → SELF1E: TextVQA 78.9 → 72.3, MMB-en 83.4 → 74.6 and VizWiz 63.4 → 69.9.</td>
+<td>2603.19026v1: Sections 3.2–3.4, Equations 1–6; Sections 4–5, Tables 1–4; Section 8.1, Table 9; Tables 8/12 for training/speed; Limitations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.19039">TerraScope</a> · TerraScope evaluation contains 3,837 items across 6 spatial tasks; some MCQs derive from GT masks. Evaluate optical and SAR fusion separately.</td>
+<td>Report QA accuracy and segmentation IoU separately. Their correlation leaves the mask-to-answer causal explanation open. Equation 4 omits the Softmax axis: normalization along the subsequently averaged text axis would yield a constant mean, making the implemented axis consequential for interpreting the router.</td>
+<td>TextCoT + Seg achieves 60.6 overall, + Box 62.8, and the full system 68.9; InternVL3 trained on the same TerraCoT achieves 54.9. Mask IoU for correct/incorrect answers is .628/.443 with correlation r=.607. Concatenation CA 74.5/BRD 81.2 is slightly above the selected 74.3/80.7.</td>
+<td>2603.19039v1: Sections 3–5 and embedded Appendices C/F/G; Equation 4, fusion ablations, mask quality for correct/incorrect answers and efficiency.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.17680">WeatherReasonSeg</a> · Synthetic rain/snow/fog each have 2,937 pairs; real rain 8,680, snow 9,545, fog 7,465 and night 10,220. The 5 dimensions are function/application/structure/relationship/requirement.</td>
+<td>Separate real/synthetic data, weather/intensity, 5 query dimensions and g/cIoU. Bbox-only Seg-Zero* measures GT-box IoU, a distinct endpoint from mask IoU and from an isolated semantic-reasoning test. GT-position SAM2 receives privileged localization information. The paper defines gIoU as mean per-image IoU and cIoU as cumulative intersection divided by cumulative union. Its 44,721 image–query pairs comprise 8,811 synthetic and 35,910 real pairs. Queries about the same target are dependent.</td>
+<td>Table 2, Seg-Zero-7B clean test 57.5/52.0 g/c → heavy fog 49.9/44.0 and heavy snow 45.7/39.7. Seg-R1 fog test gIoU rises from light 46.9 to medium 47.8, demonstrating a nonmonotonic cell. Table 3 night Seg-Zero is 28.9/29.4 versus GT-prompted SAM2 74.8/84.4.</td>
+<td>2603.17680v1: 2603.17680v1 PDF: Section 3, dataset construction; Section 4, Tables 1–4; main-text pp. 5–14.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.14382">StAR</a> · Original ReasonSeg test; ReasonSeg-R with combined/revised original val/test; ReasonSeg-X train 240/val 156/test 773; MMR includes part-level scenes.</td>
+<td>RS-R revises 113 masks and 3 queries, removes 13 cases and combines old val/test, requiring a separate ranking from the original test. Report the 4 ReasonSeg-X reasoning categories and new splits independently. Separate multi-response MV from single-response results.</td>
+<td>Table 1, 7B: original ReasonSeg test 67.5/61.3 g/c, RS-R 69.7/66.2 and RS-X 49.2/43.6; MV RS-X is 50.3/44.9. For 8B, RS-X rises from 57.9/50.1 to 59.6/53.1. Table 4, n=16/64/128/256 non-MV gIoU is 48.4/49.2/49.4/49.2, with nonmonotonic returns.</td>
+<td>2603.14382v2: 2603.14382v2: Section 2; Sections 3.1–3.3; Section 4, Tables 1–4; Appendices A/G/I and Table S3.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.12382">SPARROW</a> · Ref-DAVIS17, Ref-Youtube-VOS and other video benchmarks; keep J&amp;F, proposer recall and FPS including end-to-end generation tied to their respective tables.</td>
+<td>With 300 candidates, recall@0.5 is approximately 93% and recall@0.75 approximately 70%; match candidate budgets before comparing single-box regression. A result of 74.3 with 20% training identity noise tests that setting, with long-horizon identity drift requiring separate evaluation.</td>
+<td>VideoGLaMM DAVIS improves 69.5 → 76.8. BOX without TSF gives 72.5, training TSF 76.8 and test TSF 77.7. End-to-end FPS changes VideoGLaMM 2.40 → 2.40, UniPixel 15.38 → 15.04 and GLUS 6.374 → 6.29.</td>
+<td>2603.12382v1: Sections 3–4 and embedded Appendices D/E/F, Tables 7–15; extra supervision, proposal recall, identity noise and cost ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.10703">WalkGPT</a> · PAVE session-separated navigation QA/semantic masks and the RefCOCO family; depth is the minimum per semantic class, distinct from distance to an instance center.</td>
+<td>DepthAcc accepts .5–2 times GT, a broad factor-2 range; δ1=1.25 is a distinct criterion. AbsRel is worse for 13B at 70.66 than 7B at 67.88. A unified semantic map ignores instance IDs; disconnected regions of the same class share the nearest distance.</td>
+<td>13B PAVE: 20.16 mIoU/32.71 Recall/48.95 DepthAcc; 7B: 19.95/31.55/41.97. Removing distance gives 20.01 mIoU but DepthAcc 38.77. SwinUNETR reaches 20.60 mIoU versus WalkGPT 20.16, with lower recall 30.65.</td>
+<td>2603.10703v1: 2603.10703v1: Sections 3–4, Tables 1–5; embedded Sections 6.1–6.4/8.1, retaining the hardware discrepancy.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.04002">DPAD</a> · ReasonSeg val/test, RefCOCO/+/g, attribute/relation/logic categories and easy/hard strata.</td>
+<td>The caption is described as anchored to the model prediction, while Rdpad actually uses a GT-box ROI. This reward therefore includes ground-truth perceptual information beyond model-observable predicted crops. SNR/TSNR share CLIP space with the optimization scorer, limiting their independence as faithfulness measures.</td>
+<td>Reward ablation on test: baseline 57.7 gIoU/54.4 cIoU → binary 60.8/57.5; continuous difference declines to 57.6/54.3. Hard cases improve 45.19 → 47.48 but remain below easy cases 68.37 → 73.04. Tables 7/8 delimit the body claim that all variants improve.</td>
+<td>2603.04002v1: 2603.04002v1: Section 3, Equations 1–6; Section 4, Tables 3–8; additional qualitative Sections 6–7.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.01545">SDAM</a> · Ref-YTVOS, Ref-DAVIS17, MeViS val_u, ReVOS and ReasonVOS.</td>
+<td>SAM scores are predicted IoU, distinct from test-time GT IoU. Joint weight a=0.75 is best on DAVIS and a=0.6 on ReasonVOS; the preferred MLLM weight is benchmark-dependent. Whole-video sampling and bidirectional keyframe propagation define an offline method.</td>
+<td>Table 4, Global → MDS: Ref-DAVIS17 J&amp;F 73.4 → 76.0 and MeViS val_u 54.4 → 55.8. Table 6, global sampling with n=3/2/1 keyframes gives 68.6/70.7/73.4, showing decreasing accuracy with more keyframes here. Table 3 reports ReasonVOS 55.1 J&amp;F.</td>
+<td>2603.01545v1: Method Equations 1–10; Tables 1–6/Figure 4; Sampling Strategy, Confidence Weight and Temporal Stability Analysis.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.02329">HAMMER</a> · PIAD/PIADv2 seen, unseen-object and unseen-affordance splits; report per-point aIoU separately for each split.</td>
+<td>Unseen-affordance gain is 0.50 percentage points. Seen GEAL 22.50 exceeds 22.20 under different input information, requiring a conditional comparison. Listen/lay/pour and other affordances have mixed results against GREAT.</td>
+<td>PIAD seen/unseen is 22.20/13.71. PIADv2 seen/unseen-object/unseen-affordance is 40.06/24.28/13.28 versus GREAT 37.61/19.16/12.78. Removing category priors gives unseen 12.35; additionally removing affordance labels gives 8.78. Frozen MLLM is 7.55 versus LoRA 13.71.</td>
+<td>2603.02329v1: Sections 3–4; embedded S1.1–1.2 and S2.4–2.5; per-affordance tables and category-prior ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.01305">AG-VAS</a> · Industrial MVTec-AD/KSDD2/RSDD and medical ISIC/ClinicDB/ColonDB; training/test classes are disjoint, with no medical training.</td>
+<td>Zero-shot refers to unseen target classes/domains; the model already has anomaly supervision. IoUnor is the fraction of normal samples receiving completely empty masks, distinct from background-pixel IoU. F1-Max selects an optimal threshold; report it separately from fixed-.5 deployment.</td>
+<td>MVTec AP 51.0/F1max 52.7/IoUnor 87.7/IoUano 44.8; removing NOR/ANO gives IoUnor 52.1. Direct prediction gives 44.8, prior description 43.6 and external normal-appearance priors 45.1; SAM-FT anomaly IoU is 32.3.</td>
+<td>2603.01305v2: 2603.01305v2: Sections 3–4, Tables 1–4; embedded Appendices B–E, Tables 6–7.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.01108">GroundedSurg</a> · GroundedSurg instrument-level image-query pairs; record mask IoU/Dice, BBox IoU and NDE separately. Dataset size and coverage limit surgical generalization claims.</td>
+<td>Task formula f(I,T,B,C) includes auxiliary spatial inputs, while the experimental prose describes model-predicted boxes/points, leaving the actual input-exposure boundary incompletely specified. Metric definitions mention .5/.9 while the main table uses .1/.3. VisionReasoner IoU@.3 is .20 in the main table and .08 in the prompt table; retain them separately.</td>
+<td>Qwen2.5-VL-7B main-table mask IoU/Dice is .20/.20. VisionReasoner-7B is .26/.33, with BBox IoU .34. Switching SAM2 → SAM3 lowers Qwen .22/.26 → .20/.20 but raises VisionReasoner .17/.19 → .26/.33.</td>
+<td>2603.01108v1: Sections 2–3, main Tables 2–5; SAM2/SAM3 and 2 prompt ablations. Complete-budget appendix details are unavailable.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.00152">Dr-Seg</a> · RefCOCO/+/g ID and ReasonSeg OOD; COCONut contains 665 images averaging 5.14 targets. COCO detection/counting uses separate protocols.</td>
+<td>Some main-table baselines substitute cIoU when gIoU is unavailable, so macro-average rankings mix metrics. Detection AP ranks by box-area proportion as a confidence proxy, a different ordering from model confidence; appendix P/R/F1 provides a clearer complementary endpoint. The pinned static implementation returns r1+r2+r3, while Equation 12 averages 3 dimensions, changing accuracy-reward scale relative to format rewards. The implementation corresponding to the reported experiments is unspecified.</td>
+<td>On the reproduced VisionReasoner baseline, ReasonSeg val is 65.5 → look 66.1, rank 65.5 and joint 67.8. Raw continuous reward gives 64.4 versus rank 67.8. FIFO 8192 improves ID results but gives ReasonSeg 65.2 versus 2048 at 67.8. Keep test 65.6 separate from val 67.8.</td>
+<td>2603.00152v2: 2603.00152v2: Sections 3–5, Tables 2/4–6; embedded Appendix A, Tables 7–10.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.13195">ConverSeg</a> · Conversational evaluation: 1,687 items = 1,194 SAM-seeded + 493 human expressions, sourced from COCO val. Also RefCOCO-family results and transfer without ReasonSeg training.</td>
+<td>Score human expressions and SAM-generated seeds separately, and report positive/negative targets independently. Excluding ReasonSeg training leaves possible overlap of other data sources as a separate issue. Conversational segmentation and independently retained general VQA are different capabilities.</td>
+<td>For 3B, human expressions improve 56.5 → 67.4 while Ref average changes 75.1 → 74.5. Sparse prompts give 67.3 and adding dense prompts 67.4, a 0.1 gain. For 7B, human expressions reach 67.9, but affordance 63.5 is below 3B 64.4. ReasonSeg test gIoU is 52.2/57.0.</td>
+<td>2602.13195v1: Sections 3–7, Tables 1–5; embedded Appendix C validation procedure and D.2 configurations; reflection, single-valid-object and bed/blanket ambiguity failures.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.04454">Seg-ReSearch</a> · New OK-VOS: 1000 queries/150 videos/500 objects, with 229 one-hop, 495 multi-hop and 276 relational queries; also ReasonSeg and ReasonVOS.</td>
+<td>OK-VOS excludes queries answerable without search by selected LLMs, defining a model-dependent knowledge filter. Cross-dataset scores also change SeC/SAM2 backends, confounding a retrieval-only attribution. Whole-video context is an offline setting. Search results change over time; retain retrieval dates/snapshots for comparable testing.</td>
+<td>OK-VOS 8B: base 35.8, same API/prompt 37.6 and full system 50.0 J&amp;F. For 4B, sparse/rigid/hierarchical rewards give 41.3/43.6/46.0. Search-round maxima of 1/5/10 give 42.6/50.0/50.4; text/image counts 3+1 versus 3+3 give 50.0/50.8.</td>
+<td>2602.04454v1: 2602.04454v1: Section 3, Equations 1–7; Section 4; Section 5, Tables 1–9; embedded Appendices A/C, Table 10.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.03320">MedSAM-Agent</a> · 21 datasets across 6 modalities: CT/MRI/X-ray/US/Fundus/Endoscopy; BTCV/PolypGen cross-tool transfer.</td>
+<td>GT-center/box references are privileged single-round prompts, with other interaction policies potentially accessing different information. Cross-tool BTCV MedSAM2-based performance is .690 IoU and substitution with IMIS gives .682: this tests tool transfer, separate from unseen patients/modalities.</td>
+<td>Table 3: SFT hybrid IoU .686/2.35 rounds → SFT+RL .705/2.11; RL-only .593/2.23. Removing overshoot gives .693/2.24, removing cost .696/2.26. Table 1 MedSAM GT-box average IoU .797 exceeds agent .705, limiting a universal advantage over static prompting.</td>
+<td>2602.03320v1: 2602.03320v1: Section 3; Section 4, Tables 1–3; embedded Appendix B, Equations 8–10 and implementation settings.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.03595">Refer-Agent</a> · ReasonVOS, ReVOS, MeViS, RefYTVOS and GroundMoRe; one query may refer to multiple objects.</td>
+<td>ReasonVOS and ReVOS are distinct datasets. For the paper's consistency ground-truth terminology, the pinned inference script obtains expected answers from query QA and answers questions on box crops. Exposure through the full data-generation chain remains unspecified; that terminology alone leaves GT-mask use undetermined.</td>
+<td>ReasonVOS improves from 64.5 without reflection to 69.8 J&amp;F at 4 rounds; 6 rounds drops to 69.3. Dynamic mosaics give 69.8 versus single frame 67.0/uniform sampling 67.7. ReVOS reasoning/overall/R is 57.7/61.3/28.6; GroundMoRe is 33.4.</td>
+<td>2602.03595v2: 2602.03595v2: Sections 3–4, Tables 1–6; relevant pinned-commit inference-script sections.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.17420">CoT-Seg</a> · ReasonSeg test/Hard and RefCOCO; optional retrieval demonstrations are separate from configurations in the main tables.</td>
+<td>Hard selects multiple queries on 75 images from existing test; compare separately from all 779 test queries. The source expands cIoU as complete without supplying box CIoU. Retain the authors' pixel cIoU column, distinct from regression CIoU.</td>
+<td>Hard g/c: without CoT 51.5/53.5 → CoT 56.7/54.4 → 1 round 58.6/57.4 → 2 rounds 58.4/57.3. Original test changes 66.0/58.8 → self-correction 66.7/60.4. The Qwen evaluator gives Hard 42.4/51.2 versus GPT 58.6/57.4.</td>
+<td>2601.17420v1: 2601.17420v1: Section 3, Equations 1–9; Section 4, Tables 1–7; embedded Appendix E dataset construction.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.09981">DR2Seg</a> · ReasonSeg val/test and the RefCOCO family; 7K mixture of LVIS/RefCOCOg/gRefCOCO/LISA++; 239 ReasonSeg training examples.</td>
+<td>Token counts cover reasoning chains, with full responses and wall-clock time requiring separate measurement. Separate zero-shot from 239-example training. SAM3 additionally receives the description and uses mask-IoU rewards, defining a different setting from SAM2 spatial-answer experiments.</td>
+<td>Table 3 ReasonSeg val, no added reward → description reward → both: reasoning tokens 81.5 → 56.1 → 26.9; gIoU/cIoU 64.9/58.8 → 67.6/63.1 → 68.5/65.8. Table 1 few-shot test is 66.1/63.6 with 27.2 tokens; zero-shot test is 64.8/62.8 with 55.4 tokens.</td>
+<td>2601.09981v2: Sections 3.2–3.4, Equations 1–8; Section 4, Tables 1–7; Appendix D.1, Table 10 and training efficiency.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.03054">IBISAgent</a> · BiomedParseData-derived Dtest approximately 9k; MeCOVQA-G+ approximately 3k; a 3-center private set of 1k; medical VQA.</td>
+<td>Click rewards use GT FN/FP from the previous mask. Progress reward is I(ΔIoU&gt;0), distinct from gain magnitude. Format/answer/click/progress/length rewards are averaged across 5 terms. GT provides training supervision; inference uses predicted masks and history.</td>
+<td>Private-set IoU: prompt 11.77, SFT 53.42, SFT + reflection 57.16, SFT + RL 68.92 and full system 72.09. Adding length reward to the click-plus-progress setting changes IoU 72.05 → 72.09 and mean steps 9.68 → 4.89.</td>
+<td>2601.03054v4: v4 Sections 3.1–3.3; Sections 4.1–4.3, Tables 1–5; Appendices A/B/C and D.2–D.3, Tables 9–10.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.24702">EVOL-SAM3</a> · ReasonSeg val/test/short/long and RefCOCO/+/g; no added task-parameter training.</td>
+<td>Generation ablation also labels val but changes gIoU from 71.35 to 72.50 across 0 → 2 generations. Missing configuration details require keeping 72.5 separate from the main validation result. Two-order judging reduces position bias; disagreement fallback remains a heuristic with separate correctness/safety evaluation.</td>
+<td>Main-table 7B ReasonSeg val is 70.7/63.4 and test 72.5/67.4; the same-7B SAM3Agent test is 63.0/53.5. Arena ablation direct/single/dual gives 71.0/64.45, 69.42/66.50 and 72.50/67.40, but labels this table validation, differing from main val 70.7/63.4.</td>
+<td>2512.24702v1: 2512.24702v1: Section III, Equations 2–8; Section IV, Tables I–III and generation-count ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.24023">RSAgent</a> · RefCOCO/+/g and ReasonSeg; ReasonSeg is excluded from training, while SA1B/RefCOCOg and GT-pixel rewards remain.</td>
+<td>RefCOCOg main-table test is 81.8 cIoU, the abstract gives 81.5, and an ablation heading says testA where this dataset commonly uses U/G protocols. Preserve the original labels separately. RSAgent-single limits deployment to one step, distinct from retraining under a matched total budget.</td>
+<td>ReasonSeg test is 66.5 gIoU/57.9 cIoU. With the same tool, an untrained agent gives 30.1 cIoU → SFT 55.4 → RL-only 54.3 → joint 57.9. Removing process reward gives 55.9 cIoU, removing final reward 48.3; substituting SAM2-tiny gives 53.1 cIoU.</td>
+<td>2512.24023v1: 2512.24023v1: Sections 3–4, Tables 1–5; embedded Appendix C, Equations 7–10.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.20013">SegEarth-R2</a> · LaSeRS: 9 slices/122 classes; RRSIS-D, RefSegRS, RISBench and EarthReason, with separate training per dataset.</td>
+<td>Each benchmark's official training set receives separate SFT; cross-dataset generalization here differs from one checkpoint evaluated on unseen target data. LaSeRS averages 9 slices, distinct from a micro-average over all examples. Native output-order protocols and Hungarian set metrics require separate reporting.</td>
+<td>LaSeRS average g/c is 57.2/67.9; multi-target is 38.3/56.2. EarthReason test is 73.5/69.5. Attention λ=0 → .01 changes gIoU 72.9 → 73.5, while λ=.1 lowers it to 71.8. Joint replacement of SAM+ViT with M2F+Swin changes encoder and decoder together.</td>
+<td>2512.20013v1: 2512.20013v1: Sections 3–5, Tables 2–6; embedded Section 7 dataset details and Section 8.1, Table 8.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.19302">Think2Seg-RS</a> · EarthReason train/val/test 2731/1135/1928; RRSIS-D/RISBench/RefSegRS zero-shot; val/test contain 20/39 empty targets.</td>
+<td>Main-table multi-run means and the single-seed ablation 73.73/75.83 are distinct results. Empty-target test rejection precision/recall: 3B 90.5/48.7 versus 7B 77.4/61.5, a trade-off. Zero-shot RefSegRS 7B gIoU is 15.13, retaining its low absolute performance.</td>
+<td>Main-table 7B EarthReason test is 73.36 ± .68/75.60 ± .64 g/c; 3B is 70.81/74.21. Single-seed Small gives 71.09/74.13 versus Large 70.43/72.39. Increasing 2 to 4 positive points changes test cIoU 74.13 → 72.45; adding 2 negative points gives 72.16.</td>
+<td>2512.19302v2: 2512.19302v2: Section 3; Section 4, Tables 1–9; embedded Appendix B failure analysis.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.10554">GETok</a> · ReasonSeg, Ref family, gRES, region captioning, pointing and a custom driving task. Driving train/test has 1988/980 images and 29825/14524 annotations, respectively.</td>
+<td>Mask/box rewards, point hit/dispersion and offset gain are distinct terms; Hungarian assignment uses box/point geometry. Internal Table K ReasonSeg 60.1/62.8 differs from main 65.9/64.2 and stays separate. The 9.2 count covers only the mask string, with complete responses counted separately.</td>
+<td>ReasonSeg SFT val/test gIoU is 59.2/55.8; R1 is 65.9/64.2. Ref testA 80.8/77.4 and Refg test 75.2 retain main-table conventions. A 32-grid mask uses 8.7 tokens, increasing to 9.2 with offsets while RES changes 67.2 → 68.2. Additional offset think changes gIoU by only 0.1.</td>
+<td>2512.10554v2: Sections 3–4, Tables 1–5 and embedded A.3/C reward details; grid resolution, offsets, GT matching and failure visualizations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.00395">STAMP</a> · RefCOCO/+/g, gRefCOCO, ReasonSeg and MMBench/MMMU/TextVQA, among others.</td>
+<td>Original 2512.00395v1: distinguish the 8-column RES average, 4-item ReasonSeg average and individual test scores. Resolution, SAM postprocessing and training recipes jointly affect accuracy/latency. Training chiefly targets single objects, and whole-dialogue costs include autoregressive generation. Original and extension share one bibliographic lineage/entry. The extension specifies a 200-class head with bounded target capacity. Look-twice feeds attention, distinct from feeding predicted masks back into VQA.</td>
+<td>Original 2512.00395v1 Table 2, 7B mean RES cIoU is 76.2 without SAM and 80.7 with SAM. Table 4, 2B ReasonSeg test is 62.7/60.9 gIoU/cIoU. Table 5, Qwen2-VL VQA-only → mixed training: MMMU 38.3 → 37.8, TextVQA 70.7 → 69.7. Extension Table XI, same checkpoint: RRSIS-D gIoU 58.1 → 63.6/EarthReason 69.4 → 74.3. Table VIII human-provided boxes change mean RES cIoU 77.4 → 89.1 under privileged prompting. Same-protocol look-twice gives Qwen 68.5 → STAMPlus 71.1, alongside additional segmentation data.</td>
+<td>2512.00395v1: Sections 3.1–3.3, Equations 1–2; Section 4, Tables 2–6; S1 training strategy/data Tables S1–S2; extension 2608.02791v1 Sections III-B/IV-C–E, Tables VII–XI.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.16077">VideoSeg-R1</a> · Ref-YTVOS, Ref-DAVIS17, MeViS and ReVOS; transfer to ReasonSeg/RefCOCO-family tasks.</td>
+<td>Length budgets depend on training difficulty, with test-time stopping independent of GT difficulty. Negative-point rewards require points outside targets and within 40 px of GT regions, retaining labeled supervision. The sampler runs only at inference, so GRPO directly trains the prompting model rather than the full multi-round frame-selection policy.</td>
+<td>Table 7 ReVOS with/without length penalty: 61.1/57.3 J&amp;F and 56.1/89.9 reasoning tokens. Table 4 SFT without CoT/RL without CoT/RL with CoT gives 50.9/58.9/61.1 ReVOS J&amp;F. Table 5 removing key-interval/target-frame selection gives 53.9 versus both at 61.1.</td>
+<td>2511.16077v1: Method, Tables 1–7; Implementation; Appendices D–F/H, Tables H3–H6, and Appendix I failures.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.12368">FastReasonSeg</a> · JiTBench: 200 videos/895 queries; RVTBench reasoning subset; ReasonSeg short/long queries; LLM-Seg40K.</td>
+<td>The digital twin D={D1…DT} is prebuilt over the whole video, defining an offline-context protocol even on a benchmark named JiT. Existing-mask selection depends on candidate geometry ceilings. Rankings across backbones/tool budgets confound an isolated distillation effect.</td>
+<td>Table 3, full 1.7B JiTBench mean J is 0.760 versus no digital-twin revision 0.699, SFT-only 0.716, direct RL 0.669 and no reasoning reward 0.736. Table 4, 0.6B ReasonSeg short/long gIoU is 0.696/0.762, each using its own query subset.</td>
+<td>2511.12368v1: Section 3: digital twins, teacher training and two-stage distillation; Section 4, Tables 1–5; 2511.12368v1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.12110">MediRound</a> · MR-MedSeg: 5 entity-relation categories, regular/hard settings; SA-Med2D-20M single-turn reference; turns 2–8.</td>
+<td>The 177k scale counts conversations, with independent images counted separately. Conversation allocations alone leave patient/source-image overlap unresolved. SegLLM is fine-tuned while other combinations are largely zero-shot, giving different training conditions. Ratings from 15 medical students evaluate subjective educational usability.</td>
+<td>Val Dice/g/c changes 55.8/46.5/55.8 → JCM 58.4/49.0/58.9. Turn 8 cIoU changes 46.1 → 54.8. Crop-only cIoU 56.0 exceeds crop+box 55.8, while crop+box gIoU 46.5 exceeds 45.8, showing a metric trade-off.</td>
+<td>2511.12110v5: 2511.12110v5: Sections 3–5, Tables 1–5; Algorithm 1, quality-target Equations 4–6 and human evaluation.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.06651">NOVO</a> · ReasonSeg; RISeg uses COCO2017 val: 918 images/2533 instances/74 classes. B-IoU/B-F1 use 3 px boundary tolerance; instance AP is separate.</td>
+<td>Visual-only describes SAM's inputs within a language-conditioned system. Overlap uses IoP, distinct from IoU, and can retain overly fine/incomplete candidates. Spatially disjoint masks also require semantic-instance verification.</td>
+<td>7B test gIoU 62.4 → refined 62.7 and B-IoU 33.6 → 39.1. For 13B, gIoU slightly falls 65.3 → 65.2 while boundary IoU rises 36.5 → 40.6. RISeg READ+R and NOVO+R both have mAP 27.2; READ+R AP-L 38.6 exceeds NOVO 37.0.</td>
+<td>2511.06651v1: 2511.06651v1: Section 4, Equations 1–8; Sections 5–6, Tables 1–4.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.19592">DecAF</a> · RefDAVIS, ReasonVOS, ReVOS, MeViS and RefYTVOS; direct-attention-mask and SAM-refined protocols stay separate.</td>
+<td>Thresholds .9/.9 give ReasonVOS 66.4 versus default 63.9 but RefDAVIS 74.2 versus 75.2. Defaults are a cross-dataset compromise. Raw attention masks and SAM-refined masks evaluate different pixel-output pathways.</td>
+<td>Qwen2.5 ReasonVOS raw-attention J&amp;F 20.6 → complete SAM pipeline 63.9. RefDAVIS video 65.9/frame 67.4 → fusion 75.2. Vision-max rollout gives 75.2/63.9 versus standard 68.4/56.8. InternVL-14B ReVOS 47.0 is below 8B 47.4.</td>
+<td>2510.19592v2: 2510.19592v2: Section 3, Equations 1–8; Section 4, Tables 1–8; embedded prompt/robustness/part analysis.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.16785">LENS-Keypoints</a> · ReasonSeg/RefCOCO; MME/MMBench/MMMU/MMStar; routing on 1000 queries and a 140-small-target subset.</td>
+<td>Here LENS means Leveraging kEypoiNts, distinct from 2508.14153 Learning to Segment Anything with unified reinforcement. Frozen-feature access excludes APIs exposing only text outputs. The 256k training samples versus LISA 800k also define different budgets.</td>
+<td>ReasonSeg test is 56.5 gIoU/57.3 cIoU, with bootstrap cIoU 95% CI 52.5–62.7. The .4 difference from LISA 56.9 cIoU leaves significance unestablished. LLaVA MMBench declines 66.5 → 64.0, by 2.5. Small-target gIoU 40.8 → crop 43.9 uses another forward pass. Routing on 1000 queries gives 96.4% overall accuracy for LLaVA and 9.2% false activation. Follow-up is outside that routing evaluation.</td>
+<td>2510.16785v2: 2510.16785v2: Sections3–5, Tables2–9, routing and bootstrap; formal IJCV metadata gives online date2026-11-10.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.16410">REALM</a> · Relabeled LERF/3DOVS subsets and REALM3D; mIoU/mBIoU; 3D editing is chiefly qualitative.</td>
+<td>The single-scene .95 and aggregate REALM3D 82.30 use different scopes. LERF 92.88/3DOVS 93.68 describe relabeled subsets, distinct from full original benchmarks. Field-ID predictions depend on the existing instance partition.</td>
+<td>Main REALM3D results are 82.30 mIoU/70.37 mBIoU. In the same Figurines scene, GSGroup .32 → + Qwen .78 → global .89 → local .95 mIoU. Additional local iterations can overfit selected views.</td>
+<td>2510.16410v3: 2510.16410v3: Section 3, Equations 1–8; Section 4, Tables 1–4 and single-scene ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.11173">CoPRS</a> · RefCOCO/+/g cIoU, ReasonSeg g/c, and heatmap–mask/Gemini-judge correlation analyses.</td>
+<td>Correlations among same-image/query heatmap IoU, mask IoU and judge consistency leave a causal CoT-quality effect unidentified. The appendix reference worker decodes masks for rewards while the actor decodes supervised masks; scoring and updating modules have distinct roles.</td>
+<td>7B ReasonSeg test is 59.8/55.1 versus Seg-Zero 57.5/52.0; 3B gives 57.8/52.7 with metric-dependent comparisons against 7B baselines. Figure 6 favors joint GRPO/supervision but also changes the decoder, leaving multiple active factors.</td>
+<td>2510.11173v3: 2510.11173v3: Sections 3–4, Tables 1–4/Figure 6; embedded Appendix B implementation, workers and reward settings.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.06321">Text4Seg++</a> · RefCOCO/+/g, grefCOCO, ReasonSeg/MUSE, RRSIS_D/EarthReason and VQA.</td>
+<td>Separate 32²/64² resolutions, SAM use, task-specific Text4Seg and unified Text4Seg++. Averages across splits/metrics have different denominators from a single test score. grefCOCO target-absent behavior is a separate endpoint from box generalized IoU.</td>
+<td>Table II, 7B mean cIoU across 8 splits is 79.3 without refinement and 78.9 with it; RefCOCOg test changes 80.4 → 78.9. Table IV ReasonSeg test is 57.1/52.1 g/c. Table XI, the 32² brick ablation gives RefCOCO 79.7 → 79.7, with sequence compression as the main gain.</td>
+<td>2509.06321v1: 2509.06321v1: Sections III-B/C; Section IV, Tables I–XI; Section IV-E ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.14153">LENS</a> · RefCOCO/+/g, ReasonSeg val/test and GroundingSuite-Eval.</td>
+<td>The main text describes box/mask rewards as IoU, while appendix training curves specify squared IoU. Table 3 with 1/64/128 queries reports 85.9/87.9/87.2 during alignment, a different stage from final post-RL 82.7. GS zero-shot and ReasonSeg training exposure are distinct settings.</td>
+<td>Table 2, 3B ReasonSeg test is 57.2/58.0 gIoU/cIoU and GS-Eval 67.0/78.3. Seg-Zero-3B GS 67.3/68.9 reverses rank depending on metric. Table A3 with the same SAM2 incrementally adds context/alignment/RL: RefCOCO testA cIoU 79.3 → 80.4 → 80.9 → 82.7.</td>
+<td>2508.14153v2: LENS method Equations 1–7; experimental Tables 1–5; Appendix A, Tables A1–A4, More Module Details and Rewards.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.11538">Veason-R1</a> · ReVOS; ReasonVOS setting with 91 videos/253 long queries; MeViS zero-shot.</td>
+<td>MeViS 3B/7B 51.2/52.2 J&amp;F uses no training on that dataset. The ReasonVOS long-query subset differs from all 458 queries. Keyframe selection and propagation access the full video, defining an offline-context protocol.</td>
+<td>3B ReVOS referring/reasoning/overall J&amp;F is 63.0/56.8/59.9; 7B is 63.6/59.0/61.3. Removing spatial/unified/temporal rewards from 3B gives reasoning 53.9/56.1/54.9. Table 5 pure GRPO 54.2, CoT-SFT 41.6 and two-stage 56.8 show recipe-specific effects.</td>
+<td>2508.11538v1: 2508.11538v1: Section 4; Section 5, Tables 1–6; embedded Appendices A/B/D.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2507.12883">HRSeg</a> · ReasonSeg, LLM-Seg40K and RefCOCO/+/g; single-mask versus top-K=10 intersected with a predicted-IoP threshold.</td>
+<td>IoP is candidate∩GT divided by candidate area, distinct from IoU. Partial candidates can pass, and top-K semantic/intersection selection affects set completeness. Long/short-query tables differ from the gain narrative; retain table-specific results.</td>
+<td>Default ReasonSeg test without fine-tuning is 46.6/42.6 → fine-tuned 51.6/50.5. LLaVA1.6 plus fine-tuning gives 57.0/57.2. N=2 → N=4 raises val gIoU 57.4 → 59.3 with more cost. Top-1 similarity gives 52.4 gIoU → multi-selection 56.9 → threshold .7 at 57.4.</td>
+<td>2507.12883v2: 2507.12883v2: Section 3, Equations 1–16; Section 4, Tables 1/5–8.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.23120">R2S</a> · 3D ReasonSeg: 25185 train/3966 val, 29151 total; ScanRefer Acc@0.25/0.5; ScanQA language metrics.</td>
+<td>gIoU averages per-scene IoU, distinct from box generalized IoU. ScanRefer reports threshold accuracy. Compare data increments and R2S increments in separate rows. Related-object labels derive from training annotations; test priors are model predictions.</td>
+<td>Table 2, adding 3D ReasonSeg data → then adding R2S: ScanRefer Acc@0.5 43.6 → 48.7 and 3D ReasonSeg gIoU 29.2 → 33.1. Table 3 without prior refinement gives 27.5, text-only priors 29.8 and visual-instance priors 33.1.</td>
+<td>2506.23120v1: Sections 3.1–3.4, Equations 1–11; Section 4, Tables 1–5; Limitations; Appendices A/C, Table 6, and E implementation; 2506.23120v1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.22624">Seg-R1</a> · COD/SOD; cross-domain RefCOCO/+/g and ReasonSeg. CAMO Sα/Fβ/Eϕ/MAE are distinct from IoU.</td>
+<td>FCoT manual trajectories and pre-RL high-resolution data differ between routes, confounding a matched-data/compute RL-versus-SFT causal experiment. Cross-domain gains apply to the reported settings.</td>
+<td>7B ReasonSeg test is 56.7/53.7 and 3B 55.3/46.6; 3B SFT+RL gives 42.4/30.0. CAMO pre-RL+RL Sα .805 is below SFT+RL .810. IoU-only reward Eϕ .889 exceeds mixed .853, showing metric-dependent reward trade-offs.</td>
+<td>2506.22624v1: 2506.22624v1: Sections 3–4, Tables 3–6 and general-capability figures.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.10465">MedSeg-R</a> · MedSeg-QA train/val, VQA-RAD, SLAKE, PathVQA and FLARE2022 with 13 organs.</td>
+<td>Open-ended VQA uses recall of GT word tokens and closed-ended VQA accuracy. Match open-ended metrics before cross-paper comparison. FLARE explicit segment-class-name templates evaluate a different condition from complex implicit clinical reasoning.</td>
+<td>Table 4 FLARE2022: MedSeg-R DSC 0.8718 ± 0.1034 and NSD 0.9091 ± 0.0917; nnU-Net 0.8615 ± 0.0790/0.8972 ± 0.0824. This uses explicit organ-name templates. New implicit tasks have validation examples but no aggregate quantitative segmentation result.</td>
+<td>2506.10465v1: Sections 2.1–2.3: architecture/loss/data; Sections 3.1–3.2, Tables 2–4; 2506.10465v1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.04277">RSVP</a> · ReasonSeg, SegInW and others. The latency subset is labeled 754 images, separate from the usual 779 queries and other effective-sample definitions.</td>
+<td>Training-free refers to added reasoning control or target-domain fine-tuning; VLSM retains supervised training. Grid ROIs and object text change together, confounding a pure CoT-length intervention. Preserve commercial API versions gpt4o2024-08-06/Gemini1.5flash002.</td>
+<td>GPT4o test is 60.3 gIoU/60.0 cIoU. LLaVA test is 55.9/50.7; the corresponding-version 55.9 differs from other papers' citation of 56.9. Further GPT-VLSM fine-tuning lowers gIoU 60.3 → 57.5 but raises cIoU 60.0 → 61.6. Val visual-only/text-only/both cIoU is 33.7/56.6/63.1.</td>
+<td>2506.04277v1: 2506.04277v1: Sections3–4, Tables1–6 and Section6 limitations; formal ACL2025 proceedings metadata gives publication month2025-07.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.02356">InterRVOS</a> · InterRVOS-127K; MeViS valid/valid_u, RefYTVOS and RefDAVIS; report actor/target and conventional RVOS separately.</td>
+<td>Legacy single-target models leave the target column empty, indicating a different output interface from the dual-target model. Conventional RVOS appendix transfer uses the AML-only variant, separate from dual-role-token results. Cross-dataset zero-shot excludes target-dataset training.</td>
+<td>1B conventional RVOS J&amp;F: baseline 57.0, AML 58.5, dual roles 59.6 and joint 62.0. For 4B, actor/target/conventional scores are 74.5/68.3/64.5. Top 4 heads give 62.0 versus top 5 at 60.6.</td>
+<td>2506.02356v3: 2506.02356v3: Dataset/Architecture/Experiments, Tables 2–4; embedded Appendices A/C/D.3–4.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.23727">PixelThink</a> · ReasonSeg-Diff: 199 val/769 test, regraded from original ReasonSeg; short/long reference-chain scoring; RefCOCO/+/g.</td>
+<td>ReasonSeg-Diff val difficulty counts 51/102/45 total 198, while the text states 199, a discrepancy of 1. Keep split-specific effective sample counts. Separate retrained 3B Seg-Zero and official 7B weights. Explanation judges may prefer reference short/long chains, leaving causal faithfulness open.</td>
+<td>Test gIoU rises 58.20 → 60.17 and cIoU 52.37 → 55.77, while RScore declines 7.67 → 6.92. URSS .95 → 1.29 includes efficiency weighting, with explanation-score loss retained. Uncertainty-only val gIoU slightly declines 59.65 → 59.54; the full combination reaches 63.81.</td>
+<td>2505.23727v1: 2505.23727v1: Section 3, Equations 1–5; Section 4 metrics; Section 5, Tables 1–7; embedded Appendix A baseline reproduction; MathML definitions of the metrics and soft penalty.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.22596">SAM-R1</a> · ReasonSeg val/test zero-shot, RefCOCO/+/g and LISA-Grounding REC.</td>
+<td>Seg-Zero* is this paper's reproduction from supplied weights at 58.3/53.4, separate from the original Seg-Zero table. RefCOCOg remains in-domain. LISA-Grounding evaluates boxes/localization, a different endpoint from pixel segmentation.</td>
+<td>ReasonSeg test is 60.2/54.3 g/c. Table 5 GRPO 57.8/51.2 → token normalization 58.0/51.7 → upper clipping 59.1/52.8 → full 60.2/54.3. Fixed IoU threshold .8 gives 58.6/50.8 versus tiered 60.2/54.3.</td>
+<td>2505.22596v1: 2505.22596v1: Section 3, Equations 1–5; Section 4, Tables 1–5; Section 4.6 failure ablations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.20256">Omni-R1</a> · Ref-AVSBench seen/unseen, ReVOS, MeViS, OmniBench, VideoMME and MVBench.</td>
+<td>MeViS participates in training. The 7B and collaborative 8B/11B systems use different perception budgets. Global consistency compares against GT accuracy; GT-free temporal continuity is a separate measurement.</td>
+<td>ReVOS full-system 7B improves 36.6 → 47.6 J&amp;F. Combining 7B with Sa2VA-4B, 11B total, gives 58.9. Appendix same-4-keyframe rewards: R_K 35.2, K+A 36.3, K+G 39.9 and K+A+G 38.4, showing a loss when adding the box reward in that setting.</td>
+<td>2505.20256v1: 2505.20256v1: Section 3; Section 4, Tables 1–3; embedded Appendices B/C, Table 4, and E/F.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.18816">RS-Survey</a> · Reviews 19 image and 10 video datasets, including ReasonSeg, ReVOS, ReasonVOS, MeViS and JiT.</td>
+<td>gIoU averages imagewise IoU; cIoU accumulates intersections/unions. Separate video J/F from semantic/text metrics. Early online taxonomy labels in Table 1 use broader conditions than ORVOSB future-free dynamic targets; compare original model access protocols.</td>
+<td>Summarizes 17 image and 9 video methods across 29 datasets, distinct from 26 new controlled experiments. Table 3 lists ReasonSeg 1238/799 while Section 2.4 states 1218/779. Use primary dataset sources for counts because these survey statements conflict.</td>
+<td>2505.18816v1: Section 1/Table 1; Sections 2.2–2.4, Tables 2–3; Sections 3.2–3.4, Table 4; Section 5 discussion; 2505.18816v1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.11872">PRS-Med</a> · PosMed across 6 modalities; report mDice/mIoU, ROUGE and location accuracy separately. Anatomy accounts for 84.3% and tumors 15.7%.</td>
+<td>Joint losses share the MLLM, while each head has its own gradient. This alone leaves runtime mask-to-MLLM feedback unestablished. SPIRE reimplementations of same-named baselines use separate experimental conditions from this version's Table 1.</td>
+<td>Modality Dice scores are .817/.803/.968/.973/.843/.901. Lung-CT location accuracy 76.67 is below Huatuo 88.17 despite higher ROUGE. Fully trained TinySAM mean Dice .884 is slightly below fully trained SAM-Med .891; no pretraining gives .674.</td>
+<td>2505.11872v4: 2505.11872v4: Sections 3–6, Equations 1–7 and Tables 1–5.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.11008">MediSee</a> · MLMR-SD attribute/location and short/long queries; SA-Med2D ordinary referring. Separate box IoU/accuracy and mask g/c/Dice.</td>
+<td>Training-image deduplication and case-level separation are different controls. GPT4 annotation primarily sees captions/labels/box text and prioritizes labels, a different input condition from expert image reading. Further MLMR-SD fine-tuning continues exposure already present in the main mixture.</td>
+<td>Val: 1 hard candidate gives gIoU/cIoU 45.4/55.1 → 2 soft candidates at 1024 give 46.6/56.4; 3 soft candidates decline to 35.7/46.1. Additional fine-tuning gives 49.2/60.3. Ordinary referring is 50.4/70.8; GT-box MedSAM 67.1/81.0 uses privileged input.</td>
+<td>2504.11008v2: 2504.11008v2: Sections 3–5, Equations 1–5 and Tables 1–6.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.07962">GLUS</a> · MeViS, Ref-YouTube-VOS, ReVOS and ReasonVOS; additional SFT includes LV-VIS/DAVIS17.</td>
+<td>Memory is framewise, while context spans the whole video and optional keyframes propagate bidirectionally, defining offline access. Separate MeViS valid/valid_u. Additional SFT includes ReVOS training.</td>
+<td>MeViS valid J&amp;F: global-only 47.2, local-only 46.2; GLU 47.4 → memory 49.5 → contrast 50.3 → selector 50.3. Main-table standard/additional-SFT MeViS scores are 50.3/51.3.</td>
+<td>2504.07962v1: v1 Sections 4.1–4.4; Sections 5.1–5.4, Tables 2–7; Appendix B, Tables A–B.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.21056">JiT</a> · Custom JiTBench: 200 videos/895 human-written implicit queries, semantic/spatial/temporal tasks × 3 difficulty levels; ReVOS; ReasonSeg short/long queries.</td>
+<td>The design incrementally maintains the current frame and historical window, unlike FastReasonSeg whole-video prebuilding. JiTBench query-specific temporal GT semantics determine equivalence to ORVOS dynamic-target evaluation; online architecture alone leaves that equivalence open. Smoothing can delay event-driven switches.</td>
+<td>Table 2 JiTBench temporal L3 J/F is 0.690/0.737 versus 0.615/0.705 without temporal integration. Table 6 semantic L3: mini/mini 0.801, mini/4o 0.810 and 4o/4o 0.822. Table 5 ReasonSeg short/long gIoU is 64.2/69.5.</td>
+<td>2503.21056v1: Sections 3.1–3.4, Equations 1–3; Section 4, Tables 2–6; 2503.21056v1.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.18135">MLLM-For3D</a> · Reason3D ScanNet/Matterport3D; filtered Instruct3D train 1034/val 321 QA; Intent3D and VG-w/o-ON.</td>
+<td>Distinguish 3D+2D inputs, 3D labels and zero-shot markers in each table. Intent3D Table 2 labels 50.89/41.56 as Acc, while prose compares IntentNet AP 41.90/25.36; that metric mismatch prevents the stated AP-gain interpretation.</td>
+<td>Instruct3D label-free LISA-7B Acc@.25/.5/mIoU is 39.10/29.70/23.90; 8 views give 39.08/29.10/23.50. Adding 3D labels yields 45.50/38.70/31.90, a separate supervised setting.</td>
+<td>2503.18135v2: 2503.18135v2: Sections 3–4, Tables 1–4; embedded Appendix A, Table 5, and B.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.13026">HiMTok</a> · RefCOCO/+/g, gRefCOCO, ReasonSeg, LISA++, semantic/instance/part datasets and MME.</td>
+<td>Includes LISA++ reasoning-related training data. Appendix C SAM refinement is optional and stays separate from default SFM-free results.</td>
+<td>ReasonSeg test is 60.8 gIoU/66.2 cIoU. RefCOCO val 81.1 → task-fine-tuned 85.0. MME posters: original backbone 169, model 164 and task-fine-tuned model 57.</td>
+<td>2503.13026v2: Sections 3.1–3.3; Sections 4.1–4.8, Tables 2/4/7–8; Appendices A/C/G.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.08625">SegAgent</a> · RefCOCO/+/g; HRES uses high-quality complex boundaries from DIS5K/ThinObject5K; mask refinement/annotation filtering.</td>
+<td>Main RES and complex-boundary HRES differ from implicit ReasonSeg. SAM accepts an additional box, while SimpleClick accepts only points. PRM supplies predicted IoU without GT feedback at inference; calibration, premature stopping and call budgets are separate endpoints.</td>
+<td>RefCOCOg test Qwen+SClick reaches 75.20 cIoU and LLaVA+SAM 74.90 under different tools/policies. Appendix Table 2, steps 1/3/5/7 without PRM: 71.53/73.67/73.88/68.22; with PRM: 71.53/72.98/75.21/75.43. Step count alone has nonmonotonic returns.</td>
+<td>2503.08625v1: 2503.08625v1: Sections 3–5, Table 1; embedded Appendix A, Table 2, and C architecture/settings.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.06520">Seg-Zero</a> · RefCOCOg train 9k; ReasonSeg test zero-shot; RefCOCO/+ testA and RefCOCOg test.</td>
+<td>Default group-8/soft-format ablations differ from final group-16/strict-format training. Other papers' reproductions at 58.3/53.4 or 58.2/52.4 remain separate from this version's 57.5/52.0.</td>
+<td>Table 1, 3B gIoU: baseline 47.6 → SFT 44.9 → RL without CoT 51.3 → RL with CoT 53.8. Main strict-format/16-rollout results: 3B 56.1/48.6 and 7B 57.5/52.0 g/c. Points-only/box-only/combined gives 45.5/53.6/53.8.</td>
+<td>2503.06520v3: 2503.06520v3: Section 3; Section 4, Tables 1–10; embedded Appendices A/C/D, Table 11.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.01342">UFO</a> · COCO, ADE20K, RefCOCO/+/g, ReasonSeg, GQA, MMBench, MMVP and HallBench.</td>
+<td>ViT-B speed ablations and 8B reasoning segmentation evaluate different models. Embedding retrieval at 0.17 ms counts one A100 operation, separate from system inference latency.</td>
+<td>ReasonSeg test InternVL2.5 variants without/with reasoning data give 60.0/67.0 gIoU. ViT-B single-task mask counts 1/16/25 give mAP 38.9/42.6/42.9 and FPS 7.0/3.6/2.8.</td>
+<td>2503.01342v3: v3 Sections 3.3–3.4; Sections 4.1–4.2; Sections 5.1/5.3–5.4, Tables 4–7; Appendices B/E/I.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2412.14006">InstructSeg</a> · RefCOCO/+/g, ReasonSeg, ReVOS, Ref-YouTube-VOS, Ref-DAVIS17 and LLaVA150k.</td>
+<td>Removing OVP/VMTF gives ReVOS overall 52.9 versus both at 54.5, a component ablation. Module-training configurations and main-table budgets remain separate. Moving from 4 to 8 frames gains 0.1 with added cost.</td>
+<td>ReVOS reasoning/referring/overall J&amp;F is 51.9/57.0/54.5. With 0 → 4 → 8 reference frames, overall is 53.6 → 54.5 → 54.6.</td>
+<td>2412.14006v1: arXiv v1 Sections 3.1–3.4; Sections 4.1–4.2, Tables 2–3/6–9; Appendices A–B.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2411.04923">VideoGLaMM</a> · GCG test: 308 QA examples/826 objects/22,762 masks; MeViS valid; VidSTG interrogative.</td>
+<td>Training lists include MeViS/VidSTG, whereas the body calls corresponding evaluation zero-shot; this differs from a strict unseen-dataset definition. Table 2 and prose also require separate additional-fine-tuning conditions. Report GCG mask and language quality independently.</td>
+<td>GCG mIoU/recall is 62.34/0.375. Video-encoder-only mIoU is 64.62, but CLAIR 26.5 is below dual encoding 28.2. Increasing supervised frames 4 → 8 changes mIoU 63.82 → 62.34, CLAIR 27.2 → 28.2 and CIDEr 0.659 → 0.590, showing metric trade-offs.</td>
+<td>2411.04923v1: 2411.04923v1: Sections 3.1–3.3; Section 4; Section 5, Tables 1–6.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2409.10542">SAM4MLLM</a> · RefCOCO/+/g, gRefCOCO, VQAv2 and zero-shot ReasonSeg evaluation.</td>
+<td>PPG Section 3.2 summarizes top-K selection; Section 4.1 specifies retaining 16 of 64 groups, then randomly choosing 1. Preserve these description/implementation levels. RefCOCOg decoder fine-tuning changes 72.9/73.3 → 74.5/75.2.</td>
+<td>7B RefCOCOg test: PPG 74.3 versus PQPP 75.2. PQPP val cIoU at thresholds 0.6/0.9/0.95 is 69.5/74.5/73.8.</td>
+<td>2409.10542v3: Sections 3.1–3.3; Sections 4.1–4.3; Section 5, Table 6; Appendix Sections 7–8, Tables 7–9.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.19389">OMG-LLaVA</a> · RefCOCO/+/g cIoU; GranDf/GCG METEOR/AP50/mIoU; MME, MMBench, SEED, POPE and AI2D; retain OMG-Seg base-perception scope.</td>
+<td>Table 5 module ablations differ from Table 3 final fine-tuning. Failure to generate SEG counts as an empty mask, retaining parse failures. Point/box/mask-conditioned static outputs are distinct from automatic post-mask multi-turn correction.</td>
+<td>Table 5 RefCOCO cIoU: simple frozen interface 58.7 → perception prior 72.5 → added object inputs 74.4. Table 6 LLaVA-only → segmentation mixture: MMBench 67.5 → 47.9, SEED 68.9 → 56.5 and POPE 89.7 → 80.0. Table 3 base/task-fine-tuned with unfrozen decoder RefCOCO val is 75.6/78.0.</td>
+<td>2406.19389v2: Sections 3.1–3.3, Equations 1–5; Section 4, Tables 2–5; Appendices A.1/A.2, Tables 6–7, A.3, Tables 8–10, and A.5 limitations; 2406.19389v2.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.14598">PSALM</a> · COCO panoptic, RefCOCO/+/g, COCO-Interactive, LLaVA1.5, gRefCOCO, ADE20K and DAVIS2017.</td>
+<td>Video conditions the current frame on the previous predicted region, with a reference mask supplied on frame 1. This differs from language-referring video segmentation. Table 13 notes SEEM samples only 345 frames, while other methods use all frames.</td>
+<td>Main RefCOCO val is 83.6 cIoU. Mask-count ablation 1 → 100 changes 75.3 → 76.5. DAVIS2017 without video training gives J&amp;F 68.8, with J 65.9/F 71.7.</td>
+<td>2403.14598v1: Sections 3.1–3.4; Sections 4.1–4.5; Tables 2/4/6–8/10–13; appendix Tables 15–17.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2401.10229">OMG-Seg</a> · COCO PQ/mAP, VIPSeg VPQ, YT-VIS tube-mAP, ADE open-vocabulary PQ, DAVIS J&amp;F and COCO-SAM mIoU.</td>
+<td>COCO-SAM prompts derive from GT boxes/centers, evaluating supplied visual prompts rather than implicit intent or autonomous click correction. Separate open-vocabulary settings and versions with additional datasets. Identity-query matching leaves language-temporal reasoning as another task.</td>
+<td>Table 3 specialist → shared frozen model: ADE PQ 41.2 → 28.2, VIPSeg VPQ 42.3 → 46.9. Table 5 shared/separate decoder: COCO PQ 53.0/53.6 and VIPSeg VPQ 48.5/46.2, a task trade-off.</td>
+<td>2401.10229v2: Sections 3.1–3.3; Section 4, Tables 2–7; Appendices A/B, Table 10; 2401.10229v2.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2311.03356">GLaMM</a> · GranD, GranDf/GCG, RefCOCO/+/g, Visual Genome, Flickr30k and NoCap.</td>
+<td>GCG val/test contains 2.5k/5k images. Mask recall uses one-to-one matching and requires both IoU and BERT similarity &gt; 0.5 for a true positive; GT-mask count is the denominator.</td>
+<td>GCG test GLaMM mask mIoU/recall is 65.6/40.8 versus GCG-adapted LISA* 61.7/35.5. RefCOCO val is 79.5.</td>
+<td>2311.03356v3: Sections 3.1–3.2; Section 4; Section 5, Tables 3–4; Appendices A.1–A.3.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.00692">LISA</a> · ReasonSeg: 1218 image–instruction–mask samples from OpenImages/ScanNetv2, with short phrases and long sentences. Additional evaluation uses RefCOCO/+/g; training also uses ADE20K, COCO-Stuff and part datasets.</td>
+<td>ReasonSeg has 1218 image–instruction–mask samples, split 239/200/779 into train/validation/test. gIoU equally averages sample mask IoUs; cIoU pools intersections/unions, equivalently weighting sample IoUs by union size. Training excludes COCO images appearing in RefCOCO(+/g) validation sets. Report 239-sample training separately from the 439-sample train-plus-validation setting.</td>
+<td>ReasonSeg test LISA-7B gives 36.8 gIoU/34.1 cIoU, increasing to 47.3/48.4 after 239-example fine-tuning. These are original-LLaVA variants, separate from LLaVA1.5 results.</td>
+<td>2308.00692v3: Section 3.2; Sections 4.1–4.2; Sections 5.1–5.4, Tables 1/3/6.</td>
+</tr>
+<tr>
+<td><a href="https://ojs.aaai.org/index.php/AAAI/article/download/38382/42344">RISE</a> · ReasonSeg and RefCOCO/+/g; RefCOCOg-trained and ImageNet ClsOnly versions remain separate.</td>
+<td>RefCOCOg training uses 2k examples from that dataset, while ClsOnly supports an outside-target-dataset setting. Keep original Seg-Zero-7B 57.5/52.0 separate from this reproduction 58.2/52.4.</td>
+<td>Table 1 ReasonSeg test: 7B 58.7/52.5, 3B 52.9/45.1 g/c and ClsOnly-7B 54.5/44.0. Table 4 3B format-only gives 28.6/21.1, semantics-only 51.5/44.0 and full 52.9/45.1; without think, 48.7/41.1.</td>
+<td>AAAI2026-38382: AAAI2026-38382 formal PDF: Sections 3–4, Equations 1–6; Section 5, Tables 1–6; 9-page main text.</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/986125cd550dc80cbd9241410190f733-Paper-Conference.pdf">OpenEndedSeg</a> · ADE20K/Cityscapes open-description and cross-dataset evaluation; Osprey/OPAL outputs; noun-list coverage ablations.</td>
+<td>GT-prioritized many-to-many mapping is an evaluation convention, unavailable for selecting the correct deployment class. Meronym matching can count part descriptions as whole-object classes; report strict-to-permissive levels separately. The 84.4% support on disagreement samples has that conditional denominator.</td>
+<td>Table 1 Osprey → OPAL LAC-PQ summary: ADE20K 46.6 ± 1.1 → 48.8 ± .6; Cityscapes 50.2 ± 1.0 → 52.8 ± .6. Table 2 OPAL Cityscapes GPT4/Gemini mapping PQ is 52.4/48.3: ranking persists with a 4.1-point absolute difference.</td>
+<td>ICLR2026-986125cd: ICLR2026 formal 19-page PDF: Section 3 lexical mapping; Section 4 OPAL; Section 5, Tables 1–2/Figures 3–5; embedded Appendices A/B.</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.2155/">WordsToPixels-Survey</a> · RefCOCO/+/g, ReasonSeg, video referring and general segmentation resources; formal ACL Tables 4–7 review comparisons.</td>
+<td>Appendix step consistency, IoU conditional on correct subanswers and constraint satisfaction are proposed metrics, separate from new completed benchmark results. Report denominators for conditional metrics.</td>
+<td>Table 5 Seg-Zero test 57.5/52.0 matches its original table. LISA 61.3/62.2 lacks unified fine-tuning/version conditions and remains separate from version-specific cards. Table 6 cross-method 7B/13B means of 55.5/63.0 gIoU vary architecture/data as well as scale.</td>
+<td>ACL2026-2155: ACL2026.long.2155 formal 15-page PDF: Sections 3/4, Tables 1–3/Figures 1/2; Sections 10/11, Tables 4–6; embedded Appendix B.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shen_R2-Seg_Training-Free_OOD_Medical_Tumor_Segmentation_via_Anatomical_Reasoning_and_CVPR_2026_paper.html">R2-Seg</a> · 5 OOD MR tumor and 5 ID CT tumor datasets; AMOS22 CT/MR and M&amp;Ms organ-retention evaluation; main-table results are slicewise.</td>
+<td>Both-empty Dice equals 1, so negative-slice composition affects means. Any predicted pixel makes a slice positive; scan-level FROC is separate. Bladder Dice and several sensitivities remain below LoRA despite broad body improvement claims. BH guarantees depend on test/dependence assumptions and have a different scope from unconditional clinical false-positive guarantees. After Eq. 4 the smoothed permutation p is (count of statistics ≥ observed + 1)/(B+1), with minimum 1/(B+1). BH selects the largest rank i satisfying p(i)≤αi/K among K candidates. For the minimum p to cross the first-rank threshold, B+1≥K/α is necessary; rejection can also depend on later ranks. The main text does not fully specify B. FDR concerns the expected false-discovery proportion and does not directly give case-level false-positive rates. Section 3.2.3 subsamples each class to at most 4,000 pixel features and uses a median-heuristic Gaussian kernel bandwidth. Pixel spatial dependence and data-dependent candidate selection can challenge permutation exchangeability; BH alone does not establish valid p-values. Section 4.1 states additional tumor:normal slice ratios 1:2, 1:3 and 1:4 in the appendix; the 1:1 main protocol remains distinct.</td>
+<td>Bladder BioMedParse Dice/sensitivity/specificity .069/1.0/0 → R2 .297/.335/.536; LoRA .578/.960/.456. Prostate Dice .047 → .465 with sensitivity 1 → .645. Breast specificity .030 → .728 accompanies sensitivity .998 → .412.</td>
+<td>CVPR2026-R2-Seg: CVPR2026 official main PDF: Sections 3–5, Tables 1–3 and Figures 4–5.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Polamreddy_CG-Reasoner_Centroid-Guided_Positional_Reasoning_Segmentation_for_Medical_Imaging_with_a_CVPR_2026_paper.html">CG-Reasoner</a> · 6 PRS-Med-related modalities: breast ultrasound, brain MRI, lung CT, lung X-ray, polyp and skin; these are not all unseen-modality zero-shot settings.</td>
+<td>Brain MRI Dice .819 exceeds PRS .803 while IoU .731 is below .757, illustrating differing aggregate rankings. PRS baselines are retrained under the authors' setting, separate from original PRS recipes. Centroids omit multi-instance/contour information; PRScore is a proxy without direct reasoning-faithfulness labels. Equations 4–6 use ncos=(cos+1)/2, Sspatial=.5[ncos(pgt,ppred)+1−d(pgt,ppred)] and Svis=.5[ncos(ppred,m)+1−d(ppred,m)], with m the predicted-mask centroid. Ssem uses SBERT text embeddings; PRScore weights all three equally. T2C supervision uses [−1,1] coordinates, while the text describes distance on [0,1] coordinates. Raw 2D Euclidean distance can reach √2, so the stated score range requires a further normalization or clipping convention.</td>
+<td>Lung X-ray mDice/mIoU .977/.958. Polyp .716/.636 is below PRS .843/.791, and breast .765/.669 below PRS .817/.729. T2C changes breast PRScore .721 → .755 and skin .719 → .730.</td>
+<td>CVPR2026-CG-Reasoner: CVPR2026 official main PDF: Sections 3–4, Tables 1–6; two main-PDF tables on page 7.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Jin_CoSMo3D_Open-World_Promptable_3D_Semantic_Segmentation_through_LLM-Guided_Canonical_Spatial_CVPR_2026_paper.html">CoSMo3D</a> · 3Dcompat coarse/fine, ShapeNet-Part 16 classes and PartNet-E 45 classes; 4 protocols combine canonical/random rotation with single-word/part-of-object queries.</td>
+<td>LLM data alignment and online language-chain reasoning are different roles. New data/model changes require the retrained Find3D control. Unseen classes differ from arbitrary compositional implicit queries; most main tests use part names.</td>
+<td>Coarse canonical part-of-object: retrained Find3D 37.16 → 47.51; rotated 38.19 → 47.74. Full canonical progression: 36.89 → hard negatives 38.30 → map 41.71 → cross-data 43.34 → box 47.51. PartNet-E canonical single-word 17.19 is below PartSLIP++ 32.71.</td>
+<td>CVPR2026-CoSMo3D: CVPR2026 official main PDF: Sections 3–4, Tables 1–2.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Tao_Geometry-Aware_Cross-Modal_Graph_Alignment_for_Referring_Segmentation_in_3D_Gaussian_CVPR_2026_paper.html">GeoCGA</a> · Ref-LERF, LERF-OVS and 3D-OVS, using query-view mean IoU; open-category and complex-referring tables remain separate.</td>
+<td>The reported +20.8% is relative change from 25 to 30.2, distinct from percentage points. CLIP is the practical language encoder; BERT appears as a general problem illustration. The 304M → 128M comparison excludes the 8B LLM from total-system accounting.</td>
+<td>Ref-LERF ReferSplat 25.0 → 30.2 mIoU. LERF-OVS 52.6 → 55.6, with Figurines 64.1 → 63.1. 3DOVS 92.9 → 93.7, with bed 90.2 → 90.1/room 94.1 → 93.7. Ramen 28.3 → dual graphs 32.1.</td>
+<td>CVPR2026-GeoCGA: CVPR2026 official main PDF: Sections 5–6, Tables 1–6; Section 7 limitations.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Meng_ST4R-Splat_Spatio-Temporal_Referring_Segmentation_in_4D_Gaussian_Splatting_CVPR_2026_paper.html">ST4R-Splat</a> · HyperNeRF extension: 6 scenes/26 objects, 52 time-independent queries plus 8 temporal queries, with the latter spanning only 4 scenes.</td>
+<td>vIoU normalizes over the union of predicted/GT times, distinct from mean IoU over active frames. Novel-view 90.38 versus 51.92 is a special diagnostic supplying 4DLangSplat GT object masks, separate from full-pipeline main tables.</td>
+<td>Time-independent mIoU 77.67 versus ReferSplat 35.42/4DLangSplat 43.40. Time-dependent Acc/vIoU is 83.44/57.98 versus 52.24/12.14. Removing cross-attention gives 58.56, contrast 70.85 and instance loss 76.94.</td>
+<td>CVPR2026-ST4R-Splat: CVPR2026 official main PDF: Sections 3.3–3.6; Section 4, Tables 1–2 and novel-view diagnostics.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Hong_VIRST_Video-Instructed_Reasoning_Assistant_for_SpatioTemporal_Segmentation_CVPR_2026_paper.html">VIRST</a> · ReVOS, MeViS valid, RefYTVOS/RefDAVIS valid, image RefCOCO and ReasonSeg.</td>
+<td>Training data, backbones and whole-video visibility differ from Refer-Agent/Streaming. R 21.8 is below RGA3 28.6, separating J&amp;F accuracy from hallucination-rejection robustness.</td>
+<td>ReVOS reasoning/overall/R is 66.1/68.4/21.8. MeViS is 62.9 versus first-anchor 57.9, CLIP 59.3 and fixed uniform-3 at 61.9. Increasing nearby anchors 3 → 8 changes 62.9 → 63.2. ReasonSeg 60.8 gIoU/65.0 cIoU is below InstructSeg 61.9/65.2.</td>
+<td>CVPR2026-VIRST: CVPR2026 official main PDF: Sections 3–4, Tables 1–6.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Towards_Streaming_Referring_Video_Segmentation_via_Large_Language_Model_CVPR_2026_paper.html">StreamingRVOS</a> · RefDAVIS17, RefYTVOS, MeViS and ReVOS referring. Separate MeViS valid/valid_u; the main results exclude ReVOS reasoning.</td>
+<td>Table 1 MeViS 49.7/50.9 and Table 4 valid_u 59.5/60.2 use different splits. Motion can reduce adjacent-mask overlap; a stable wrong identity can retain high overlap. Measure semantic correctness separately.</td>
+<td>Same-training 1B Sa2VA 75.2/52.4/57.8 → full 76.4/59.5/59.7 for DAVIS/MeViS valid_u/ReVOS referring. OMCP and every-5-frame recall both give 6.7 FPS, with DAVIS 76.4 versus 75.2. Three INFO embeddings give DAVIS 74.6 versus single INFO 75.0.</td>
+<td>CVPR2026-StreamingRVOS: CVPR2026 official main PDF: Sections 3–4, Tables 1–6 and Section 4.3.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fan_SPOT_Spatiotemporal_Prompt_Optimization_for_Motion-Stabilized_MLLM-Guided_Video_Segmentation_CVPR_2026_paper.html">SPOT</a> · RefYTVOS, RefDAVIS17 and MeViS; A2D/JHMDB sentences; ReVOS referring/reasoning reported separately.</td>
+<td>GT bridge endpoints are training-only. A common center trajectory for all points, including background, differs from SAM's positive/negative prompting roles. The authors assume monotonic IoU with more points; general empirical/theoretical support for black-box SAM is unspecified.</td>
+<td>7B RefYTVOS is 70.5 J&amp;F, versus no bridge 65.2/no quality 62.7/no text 67.8; constant weights give 68.7 and endpoints only 67.3. For 13B, ReVOS reasoning/overall is 48.0/54.8; A2D overall 82.2 belongs to 7B. Table 1 J&amp;F on RefYouTubeVOS/RefDAVIS17/MeViS is 70.5/76.0/50.0 for 7B and 71.8/77.2/51.2 for 13B. Tables 2–3 report 7B IoUOverall 82.2/75.0 on A2D/JHMDB. Table 4 ReVOS overall J&amp;F is 52.7/54.8 and R is 16.5/18.0 for 7B/13B. Compare model scales and metrics separately.</td>
+<td>CVPR2026-SPOT: CVPR2026 official main PDF: Sections 3–4, Equations 1–10 and Tables 1–7.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.html">FCLM</a> · RefCOCO/+/g, ReasonSeg val, MUSE, DLC-Bench generated/manually revised DL-RES, LVIS/PACO ROC and GCG.</td>
+<td>DL-RES long descriptions differ in difficulty/splits from original RES. Position pseudo-targets come from GT-region training inputs; inference grounding has no such GT-mask requirement. The theoretical 1−cos range is [0,2]; the main-text [0,1] statement lacks a specified extra constraint.</td>
+<td>3B DL-RES baseline 61.4 gIoU/76.2 cIoU → cosine 66.1/80.3; KL gives 65.6/79.3 and MSE 64.7/77.9. 7B ReasonSeg is 64.1/62.5 and MUSE test 51.5/57.4. Stage-2 dual loss gives 63.4 gIoU versus latent-only 65.8.</td>
+<td>CVPR2026-Hugging: CVPR2026 official main PDF: Sections 3–4, Tables 1–6, especially 6c/d.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Ren_Training-Free_Open-Vocabulary_Camouflaged_Object_Segmentation_via_Fine-Grained_Object_Binding_and_CVPR_2026_paper.html">OVCOS-Binding</a> · OVCamo open-vocabulary camouflage evaluation; report cIoU and structural/pixel metrics with supervised and training-free controls separately.</td>
+<td>Count description generation, CLIP ranking and SAM separately. cIoU measures output quality; extra mathematical guarantees for ranking require separate evidence.</td>
+<td>cIoU .371 exceeds ResCLIP .144 but is below supervised SuCLIP .540. Removing LLaVA gives .333, boxes .346 and points .321.</td>
+<td>CVPR2026-OVCamo: CVPR2026 official main PDF: Sections 3–4, pp. 4–8; Equation 4 and main performance/module ablations.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

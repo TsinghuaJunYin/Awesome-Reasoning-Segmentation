@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mask representations and model interfaces</title><link rel="stylesheet" href="../style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+nav,header{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}hr{display:none!important}</style></head><body><main><h1 id="mask-representations-and-model-interfaces">Mask representations and model interfaces</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="paper-notes.html">Paper analyses</a> · <a href="comparisons.html">Methods and budgets</a> · <a href="benchmarks.html">Tasks and protocols</a> · <a href="interactive-rl.html">Interaction and rewards</a></p>
+<p>The representation carrying language intent into pixel modules determines supervision, model dependencies and information loss. Compare interfaces under their experimental conditions, with task-specific endpoints.</p>
+<table>
+<thead>
+<tr>
+<th>Work and read version</th>
+<th>Interface and foundations</th>
+<th>Controlled results</th>
+<th>Comparison conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/html/2406.19389v2">OMG-LLaVA</a> · 2406.19389v2</td>
+<td>Pixel/object visual tokens plus perception priors → LLM SEG → frozen OMG decoder. ConvNeXt-L OMG-Seg plus InternLM2-7B, with Phi3/Qwen2 comparisons; one visual encoder.</td>
+<td>Table 5 RefCOCO cIoU: simple frozen interface 58.7 → perception prior 72.5 → added object inputs 74.4. Table 6 LLaVA-only → segmentation mixture: MMBench 67.5 → 47.9, SEED 68.9 → 56.5 and POPE 89.7 → 80.0. Table 3 base/task-fine-tuned with unfrozen decoder RefCOCO val is 75.6/78.0.</td>
+<td>Distinguish LISA dual visual modules, SELF1E single-SEG feature readout and STAMP parallel patches. A single visual encoder can coexist with a dedicated decoder and language-capability trade-offs.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2401.10229v2">OMG-Seg</a> · 2401.10229v2</td>
+<td>Semantic/location queries → shared Mask2Former-style decoder → image/tube masks and CLIP classification. OpenCLIP ConvNeXt-L/XXL plus shared pixel/mask decoders, without a language-reasoning model.</td>
+<td>Table 3 specialist → shared frozen model: ADE PQ 41.2 → 28.2, VIPSeg VPQ 42.3 → 46.9. Table 5 shared/separate decoder: COCO PQ 53.0/53.6 and VIPSeg VPQ 48.5/46.2, a task trade-off.</td>
+<td>Record OMG-LLaVA language capability separately. A frozen shared perception module preserves its weights, with language-reasoning retention requiring independent evaluation.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2607.04779v1">DGSeg</a> · 2607.04779v1</td>
+<td>Readable descriptions/boxes drive independent SAM3 branches before pixelwise gated fusion. Qwen2.5-VL-3B/7B, dual SAM3 branches and convolutional dynamic gating.</td>
+<td>7B Table 1 ReasonSeg Val g/c 69.6/65.5, Test 67.3/63.6. 3B Table 3 without fusion Val/Test 60.8/55.7, dynamic gating 66.0/60.0, MoE 65.6/60.6; oracle soft weights 67.9/62.8.</td>
+<td>SCoSeg splits prompt readout before masks; DGSeg fuses independent mask outputs. Use matched-pipeline Table 6 for costs and retain SAM-version changes as a separate factor.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2604.18562v3">AnchorSeg</a> · 2604.18562v3</td>
+<td>Context query banks and SEG spatial anchors condition SAM through bidirectional TMCC. LLaVA1.5-7B/13B, CLIP ViT-L/14 at 336 and SAM ViT-H.</td>
+<td>v3 Table 1 7B(ft239) ReasonSeg Val g/c 68.3/75.9, Test 64.6/65.9. Total queries N=4/8/16/32 give Val g 64.8/68.3/64.1/67.4. Bidirectional TMCC 68.3/75.9 exceeds one-direction 67.4/73.8 or 64.4/68.2.</td>
+<td>LENS 64 post-CoT queries and SCoSeg split readout differ in training objectives and SAM versions despite adding interface capacity.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.19026v1">SELF1E</a> · 2603.19026v1</td>
+<td>Single SEG × residual-restored high-resolution image features → pixel mask. InternVL3-2B/8B, with RFR/RFA and pixel supervision in place of an external dedicated mask decoder.</td>
+<td>Table 3, SELF1E-8B ReasonSeg val is 65.9/69.7 and test 65.7/67.0 gIoU/cIoU. Table 4 A150 is 50.2 mIoU with target-data training and 24.0 for the version excluding it. Table 9, InternVL3-8B → SELF1E: TextVQA 78.9 → 72.3, MMB-en 83.4 → 74.6 and VizWiz 63.4 → 69.9.</td>
+<td>Distinguish UFO continuous multi-mask retrieval and STAMP parallel patch classification. The system retains added feature modules, pixel supervision and multi-turn constraints while removing the external dedicated decoder.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2512.00395v1">STAMP</a> · 2512.00395v1</td>
+<td>Dialogue SEG trigger → parallel patch classification → optional SAM refinement. Qwen2-VL-2B full fine-tuning or 7B LoRA, with optional frozen SAM-H.</td>
+<td>Original 2512.00395v1 Table 2, 7B mean RES cIoU is 76.2 without SAM and 80.7 with SAM. Table 4, 2B ReasonSeg test is 62.7/60.9 gIoU/cIoU. Table 5, Qwen2-VL VQA-only → mixed training: MMMU 38.3 → 37.8, TextVQA 70.7 → 69.7. Extension Table XI, same checkpoint: RRSIS-D gIoU 58.1 → 63.6/EarthReason 69.4 → 74.3. Table VIII human-provided boxes change mean RES cIoU 77.4 → 89.1 under privileged prompting. Same-protocol look-twice gives Qwen 68.5 → STAMPlus 71.1, alongside additional segmentation data.</td>
+<td>Distinguish UFO continuous retrieval and HiMTok discrete codebooks. Parallel masks retain pixel supervision and system costs that depend on the complete pipeline.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2508.14153v2">LENS</a> · 2508.14153v2</td>
+<td>64 contextual queries after CoT/boxes → Transformer connector → SAM2. Main Qwen2.5-VL-3B plus SAM2-Large; additional Qwen2-VL-2B.</td>
+<td>Table 2, 3B ReasonSeg test is 57.2/58.0 gIoU/cIoU and GS-Eval 67.0/78.3. Seg-Zero-3B GS 67.3/68.9 reverses rank depending on metric. Table A3 with the same SAM2 incrementally adds context/alignment/RL: RefCOCO testA cIoU 79.3 → 80.4 → 80.9 → 82.7.</td>
+<td>Distinguish AnchorSeg fixed-query banks by post-generation context reading and joint RL. DGSeg post-output fusion and SCoSeg pre-prompt branching are different interventions.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2609.08867v2">SCoSeg</a> · 2609.08867v2</td>
+<td>Separate label/box readout supports semantic-conditioned localization and joint SAM3 prompts. Qwen3-VL-4B/2B and SAM3; same-backbone unified-prompt controls.</td>
+<td>Matched-backbone/recipe unified→specialized interface changes ReasonSeg Val gIoU 64.3→66.0; Test gIoU/cIoU 59.6/58.8. GSEval versus LENS:gIoU 68.4 exceeds 67.0, while cIoU 75.2 trails 78.3.</td>
+<td>Matched-backbone controls assess the interface configuration. LENS latency tables change backbones; repeated timing of one image and complete-evaluation throughput are separate workloads.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2503.01342v3">UFO</a> · 2503.01342v3</td>
+<td>Mask hidden vectors × MLLM visual features → multi-token upsampling. UFO-ViT B/L/H, InternVL2.5-8B and LLaVA1.5-7B.</td>
+<td>ReasonSeg test InternVL2.5 variants without/with reasoning data give 60.0/67.0 gIoU. ViT-B single-task mask counts 1/16/25 give mAP 38.9/42.6/42.9 and FPS 7.0/3.6/2.8.</td>
+<td>HiMTok uses discrete mask codebooks; UFO uses continuous feature-retrieval vectors. Separate interface, mask count, grid parallelism and beam-search effects.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2503.13026v2">HiMTok</a> · 2503.13026v2</td>
+<td>Discrete hierarchical tokens → lightweight detokenizer. InternVL2.5-8B and TiTok-L-32. Default decoding uses a lightweight mask detokenizer without SAM.</td>
+<td>ReasonSeg test is 60.8 gIoU/66.2 cIoU. RefCOCO val 81.1 → task-fine-tuned 85.0. MME posters: original backbone 169, model 164 and task-fine-tuned model 57.</td>
+<td>Within the same model, compare token length and HML components; cross-model results also change backbones, data and resolution.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2403.14598v1">PSALM</a> · 2403.14598v1</td>
+<td>LLM mask proposals → Mask2Former plus conditional classification. Phi-1.5 1.3B, Swin-B and Mask2Former initialization.</td>
+<td>Main RefCOCO val is 83.6 cIoU. Mask-count ablation 1 → 100 changes 75.3 → 76.5. DAVIS2017 without video training gives J&amp;F 68.8, with J 65.9/F 71.7.</td>
+<td>The 1.3B count describes only the language model; include visual/pixel modules when comparing end-to-end costs.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2412.14006v1">InstructSeg</a> · 2412.14006v1</td>
+<td>Reference-frame OVP plus multigranular text → mask proposals. Mipha-3B with Phi-2 2.7B/SigLIP, Swin-B and Mask2Former.</td>
+<td>ReVOS reasoning/referring/overall J&amp;F is 51.9/57.0/54.5. With 0 → 4 → 8 reference frames, overall is 53.6 → 54.5 → 54.6.</td>
+<td>Separate video referring, video reasoning and first-frame-mask propagation protocols.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2409.10542v3">SAM4MLLM</a> · 2409.10542v3</td>
+<td>Textual boxes/points → SAM, without adding SEG tokens. Qwen-VL-Chat-7B, additional LLaVA1.6-7B/8B settings and EfficientViT-XL1-SAM.</td>
+<td>7B RefCOCOg test: PPG 74.3 versus PQPP 75.2. PQPP val cIoU at thresholds 0.6/0.9/0.95 is 69.5/74.5/73.8.</td>
+<td>Text-only loss describes MLLM-interface training, alongside separate segmentation-decoder fine-tuning in the full system.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2311.03356v3">GLaMM</a> · 2311.03356v3</td>
+<td>Phrase-level SEG plus region inputs → SAM-style decoder. Vicuna-7B, CLIP ViT-H/14, SAM encoding and SAM-style decoding.</td>
+<td>GCG test GLaMM mask mIoU/recall is 65.6/40.8 versus GCG-adapted LISA* 61.7/35.5. RefCOCO val is 79.5.</td>
+<td>Separate correct object mention, phrase binding and boundary accuracy, while retaining pretraining scale in comparisons.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2308.00692v3">LISA</a> · 2308.00692v3</td>
+<td>SEG hidden vector → SAM decoder. LLaVA-7B/13B with SAM ViT-H; additional LLaVA1.5 variants.</td>
+<td>ReasonSeg test LISA-7B gives 36.8 gIoU/34.1 cIoU, increasing to 47.3/48.4 after 239-example fine-tuning. These are original-LLaVA variants, separate from LLaVA1.5 results.</td>
+<td>First match original/LLaVA1.5, 7B/13B and 239-example fine-tuning settings, then compare interface effects.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2509.06321v1">Text4Seg++</a> · 2509.06321v1</td>
+<td>Ref/roi plus box plus binary run-length bricks → native mask; optional SAM refinement. Primarily Qwen2-VL-7B, with Qwen2.5-14B/InternVL and other settings; optional SAMRefiner ViT-H.</td>
+<td>Table II, 7B mean cIoU across 8 splits is 79.3 without refinement and 78.9 with it; RefCOCOg test changes 80.4 → 78.9. Table IV ReasonSeg test is 57.1/52.1 g/c. Table XI, the 32² brick ablation gives RefCOCO 79.7 → 79.7, with sequence compression as the main gain.</td>
+<td>HiMTok learned codebooks, UFO visual-token similarity and OMG-LLaVA query tokens use distinct discrete/continuous interfaces.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2612.03399v1">FFSeg</a> · 2612.03399v1</td>
+<td>Geometric prompts produce multiscale SAM masks, followed by dual-view revisiting and learned mask fusion. Fixed hosts such as Think2Seg-RS; SAM2-Small plus SAM2-Large; UNet widths 32/48.</td>
+<td>EarthReason Think-host Test g/c changes 73.36/75.60→75.68/77.65; ScaleFuse-only gives 74.61/76.18. The VisionReasoner host changes RRSIS gIoU 48.02→50.12. Across revisit k=1…6, variation is about 0.06g/0.12c, indicating rapid saturation with additional calls. In Table 1, methods without a dagger train only on EarthReason; the dagger marks multi-dataset training. In Table 2 zero-shot evaluation, adding FFSeg to VisionReasoner changes RRSIS-D gIoU/cIoU/P@0.5 from 48.02/52.19/51.04 to 50.12/55.49/53.37 and RefSegRS from 11.09/11.57/4.62 to 13.02/12.88/6.76. On EarthReason test, Table 5 reports Think2Seg-RS-7B at 26.6→70.5 T FLOPs and 5.3→6.2 s mean latency per image with FFSeg; VisionReasoner-7B changes from 26.9→70.8 T and 5.4→6.1 s.</td>
+<td>DGSeg uses dual-SAM3 gating and IBIS uses successive clicks. Separate extra visual evidence, tool capacity and fusion learning in these comparisons.</td>
+</tr>
+<tr>
+<td><a href="https://ojs.aaai.org/index.php/AAAI/article/download/38382/42344">RISE</a> · AAAI2026-38382</td>
+<td>Image/text → box/points; CLIP-crop training feedback → SAM2 inference masks. Qwen2.5-VL-3B/7B, frozen CLIP ViT-B/32 and inference-time SAM2-Large.</td>
+<td>Table 1 ReasonSeg test: 7B 58.7/52.5, 3B 52.9/45.1 g/c and ClsOnly-7B 54.5/44.0. Table 4 3B format-only gives 28.6/21.1, semantics-only 51.5/44.0 and full 52.9/45.1; without think, 48.7/41.1.</td>
+<td>Compare supervision sources with Seg-Zero/SAM-R1 GT geometry/pixel rewards, with full budgets beyond training-example counts.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.22658v1">SegCompass</a> · 2605.22658v1</td>
+<td>CoT/visual hidden states produce SAE concept/slot heatmaps before pixel decoding. LLaVA1.5-7B/13B or Qwen 2.5-VL-7B, fixed SAM ViT-H and a customized Two-Way mask decoder.</td>
+<td>ReasonSeg Test g/c:Qwen 7B 64.0/64.8, LLaVA13B 64.2/66.5. 13B RL-only 40.1c, supervised-only 59.3, joint 66.5. ViT-B/L/H gives 58.8/63.9/66.5c, with visual capacity changing.</td>
+<td>AnchorSeg query banks and SCoSeg semantic/geometric readout have different interfaces. Observable spatial pathways and independently verified reasoning are separate evidence levels.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.13980v1">FIRM</a> · 2608.13980v1</td>
+<td>Target SEG states produce parallel subgrid-pattern codes, a soft field and PACR masks. Qwen3-VL-4B with fixed vision; added code tokens, projections and PACR form a native mask backend.</td>
+<td>LaSeRS r=2 g/c 70.5/80.5 versus 59.1/73.7 without PACR; r=3 with PACR gives 76.1/83.0. LHRS Base 74.54→tuned 68.25, a 6.29-point decrease. EarthReason Test 76.2/75.9.</td>
+<td>STAMP uses one token per binary unit, Text4Seg++ autoregressive blocks, SELF1E continuous dot products and GeoScope cross-target context. Compare their readout and attention conditions.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2611.35590v1">GeoScope</a> · 2611.35590v1</td>
+<td>Target/group planning leads to joint mask-token readout, target masks and grouped unions. Qwen3.5-4B with a native pre-merge mask decoder and fixed visual encoder.</td>
+<td>Test Group g/c is 61.85/60.46 and Pair Success 49.33. Matched-backbone/data planning without joint readout gives Group g 57.26 versus 61.85 full; Membership Pair changes 6.25→40.63. GT plans on Dev change Pair 49.36→54.07; Test 49.33 is a separate cohort.</td>
+<td>Compare FIRM's cross-target mask-query attention isolation, SegEarth-R2's multiple SEG tokens and GEAR's candidate-ID unions through separate identity-deduplication and grouping tests.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.23416v1">GeoReason</a> · 2610.23416v1</td>
+<td>Question/answer SEG anchors plus PTA produce a union of SAM2 candidate masks. Qwen3VL-4B plus SAM2, initialized from SA2VA; fixed MLLM visual encoder.</td>
+<td>Matched-backbone EarthReason Test g/c 75.32/70.45→78.61/80.60. Prompt-SEG-only gives 78.02/78.87; AP+PTA 77.39/77.18. Component additions have configuration-dependent effects. RRSIS Test g 67.32 accompanies c 79.39, below GeoPixel 84.90.</td>
+<td>Compare AnchorSeg's multiple queries, SegEarth-R2 attention supervision and SELF1E pre-merge recovery under separate evidence-channel, decoding and token-position controls.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2604.15670v2">PixDLM</a> · 2604.15670v2</td>
+<td>High-/low-resolution alignment supplies Mask hidden tokens and three-layer mask reconstruction. LLaMA2-13B, CLIP/SAM dual-vision paths and a three-layer hierarchical decoder.</td>
+<td>Three-layer overall g/c 62.35/63.23 versus two-layer 56.43/58.01; spatial 62.51/62.80. Hierarchical SAM→CLIP fusion exceeds direct addition. Masking/shuffling/corrupting 10% CoT has limited effects under these tests.</td>
+<td>Separate FIRM zero-shot from DRSeg-specific SFT. Added visual detail and longer reasoning measure different mechanisms.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2512.20013v1">SegEarth-R2</a> · 2512.20013v1</td>
+<td>Multiple SEG hidden queries plus internal-attention supervision → Swin/M2F masks. Mipha-3B with a Phi2-2.7B language backbone, frozen visual encoder and Swin-B plus Mask2Former.</td>
+<td>LaSeRS average g/c is 57.2/67.9; multi-target is 38.3/56.2. EarthReason test is 73.5/69.5. Attention λ=0 → .01 changes gIoU 72.9 → 73.5, while λ=.1 lowers it to 71.8. Joint replacement of SAM+ViT with M2F+Swin changes encoder and decoder together.</td>
+<td>Distinguish GeoReason bilateral SEG/PTA, FIRM native codes/PACR and GeoScope target-group control.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2612.01507v1">SPIRE</a> · 2612.01507v1</td>
+<td>Paired multigranular latent maps/semantics drive reciprocal U-Net–MLLM exchange, producing masks and location answers. LLaVA-Med v1.5 with CLIP 336²; Stable Diffusion 2.1-base U-Net/VAE at 512². The default mask backend uses this generative architecture.</td>
+<td>Table 6 full mDice/mIoU/PRScore/ACC: .924/.884/.924/.704; without feedback: .922/.881/.895/.527; shuffled feedback: .923/.883/.913/.595. In Table 1, polyp Dice is .824 for BiomedParse versus .802 here; breast-answer ACC is .655 for LISA7B versus .566 here. Table 2 groups paired per-sample Dice scores separately for each baseline: low if either is ≤0.5, high if both exceed 0.9, and middle otherwise. Contributions weight within-group gains by sample share. Against GD+SAM2D, the low group is 7.88% of samples and contributes 3.42 of the 4.48 percentage-point overall gain.</td>
+<td>FlowSeg updates conditions within its decoder. SPIRE feeds intermediate visual features back to the MLLM. Evaluate mask/text agreement and their joint correctness separately.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.21402v1">SIRA</a> · 2609.21402v1</td>
+<td>Global QUERY semantics align jointly with visual and SEG representations before SAM2 multimask decoding. Chat-UniVi7B with LoRA r8 and SAM2; alignment modules/mask decoder train while SAM2's visual encoder stays fixed.</td>
+<td>Matched 7B VRS-HQ baseline g/c/Dice 70.79/80.60/79.61→SIRA 72.24/81.78/80.93. TQA-only gives 71.40/81.23; QVA-only 71.93/81.62.</td>
+<td>SPIRE feedback and SurgReasonSeg candidate indices use different mechanisms. Control added parameters, annotations and procedure domain alongside the 7B language-backbone size.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.29461v1">FlowSeg</a> · 2605.29461v1</td>
+<td>Phrase/SEG conditions and mask queries exchange semantics inside the decoder, followed by mask selection/BAR. Qwen 3-4B, SigLIP2-so400m, SAM-ViT-L pixel encoder and Mask2Former with 200 queries.</td>
+<td>Matched-backbone RES mean c 82.4→SR 82.9→bidirectional 83.9→BAR 84.2. Parameter-matched visual-attention 85.1/78.5/84.3 trails semantic 85.8/80.2/86.5. ReasonSeg Test g/c 60.5/54.7; both candidate oracles are about 91%. In v1 Table 8, epsilon=1.0 denotes no BAR. The selected epsilon=0.1 changes RefCOCO/+/g gBIoU from 70.6/67.4/72.0 to 72.2/68.1/73.5 and cBIoU from 67.8/63.0/68.7 to 70.0/64.1/70.4. At epsilon=0.15, RefCOCO+ gBIoU also reaches 68.1, while cBIoU is 63.7. These are validation-set boundary metrics.</td>
+<td>SPIRE returns visual feedback to the MLLM; FlowSeg updates conditions inside the decoder. Similar oracle scores support a selection comparison while complete candidate distributions remain a separate control.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.20110v2">SetCon</a> · 2605.20110v2</td>
+<td>Natural-language set concepts form global/subconcept masks, Hungarian labels and SAM3 tracking. Qwen 3-VL-8B plus SAM3. Image encoder/detector decoder stay fixed; multimodal decoder, projector and LoRA r128 train.</td>
+<td>Matched-component MUSE Test:baseline 43.6g/F1@.5 59.2→set-level 51.4/67.8→concept 53.2/69.3. Diverse-label-only g 50.0 trails original 50.3; hierarchy gives 53.2.</td>
+<td>GeoScope explicit group indices and STAMPlus dynamic class IDs encode different structures. Evaluate set completeness, instance deduplication and intent separately.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.14908v1">SteerSeg</a> · 2605.14908v1</td>
+<td>CoT attributes and soft prompts generate rollout hotspots, SAM2 tracks and correlation-based ranking. Four backbones including Qwen2.5VL7B plus SAM2-Hiera-Large, with learned soft prompts and fixed backbone weights.</td>
+<td>Without soft prompts/CoT:DAVIS 65.7 and ReasonVOS 60.6 J&amp;F. CoT-only 66.6/63.6, soft-only 80.9/64.1, joint 81.4/65.9. Prompt 64→128 changes 81.4→81.3.</td>
+<td>DA-CoT uses attention for difficulty gating; SteerSeg supervises attention as a geometric intermediary. Posthoc mask explanations use a different evidence interface.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2510.16785v2">LENS-Keypoints</a> · 2510.16785v2</td>
+<td>Frozen MLLM middle layer → external attention/keypoint head → SAM; separate agent routing. Main LLaVA1.5-7B layer 14 plus SAM-H; additional Qwen2-VL-2B/LLaVA-OV-7B settings; an external 668M head.</td>
+<td>ReasonSeg test is 56.5 gIoU/57.3 cIoU, with bootstrap cIoU 95% CI 52.5–62.7. The .4 difference from LISA 56.9 cIoU leaves significance unestablished. LLaVA MMBench declines 66.5 → 64.0, by 2.5. Small-target gIoU 40.8 → crop 43.9 uses another forward pass. Routing on 1000 queries gives 96.4% overall accuracy for LLaVA and 9.2% false activation. Follow-up is outside that routing evaluation.</td>
+<td>Distinguish LENS post-generation 64-query connection and RL. Both this method and SteerSeg supervise attention, while a 668M head and 64 soft prompts have different capacities/costs.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2510.11173v3">CoPRS</a> · 2510.11173v3</td>
+<td>CoT → REF_POS → query/key prior → trainable mask decoder. Qwen2.5-VL-3B/7B plus frozen SAM-ViT-H encoder and a 4.7M mask decoder.</td>
+<td>7B ReasonSeg test is 59.8/55.1 versus Seg-Zero 57.5/52.0; 3B gives 57.8/52.7 with metric-dependent comparisons against 7B baselines. Figure 6 favors joint GRPO/supervision but also changes the decoder, leaving multiple active factors.</td>
+<td>Distinguish SegCompass concept decomposition, LENS query connection and DPAD geometry interfaces. Reward and pixel gradients both contribute to updates.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2511.06651v1">NOVO</a> · 2511.06651v1</td>
+<td>SEG × patch similarity → mask/positive-and-negative points → SAM → IoP candidate filtering/merging. LLaVA1.5-7B/13B plus SAM-ViT-H; VLM LoRA and trainable SAM mask decoder.</td>
+<td>7B test gIoU 62.4 → refined 62.7 and B-IoU 33.6 → 39.1. For 13B, gIoU slightly falls 65.3 → 65.2 while boundary IoU rises 36.5 → 40.6. RISeg READ+R and NOVO+R both have mAP 27.2; READ+R AP-L 38.6 exceeds NOVO 37.0.</td>
+<td>Compare LISA hidden prompts, LENS-Keypoints supervised external heads and HRSeg proposal selection. Boundary gains can accompany lower per-sample IoU.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2507.12883v2">HRSeg</a> · 2507.12883v2</td>
+<td>SAM candidates plus DINO global/local features → HRP/HRE → SEG similarity/IoP selection and union. LLaVA-7B-v1.1, optionally 1.6; SAM proposals plus DINOv2-ViT-L.</td>
+<td>Default ReasonSeg test without fine-tuning is 46.6/42.6 → fine-tuned 51.6/50.5. LLaVA1.6 plus fine-tuning gives 57.0/57.2. N=2 → N=4 raises val gIoU 57.4 → 59.3 with more cost. Top-1 similarity gives 52.4 gIoU → multi-selection 56.9 → threshold .7 at 57.4.</td>
+<td>Compare NOVO IoP postprocessing and FlowSeg candidate oracles by separating proposal quality, conditional matching and boundaries, while matching input resolution.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2504.11008v2">MediSee</a> · 2504.11008v2</td>
+<td>Multiple candidates → independent segmentation/detection routers → boxes plus MedSAM masks plus text. LLaVA-Med-v1.5-Mistral-7B LoRA r8 plus MedSAM; both visual encoders are frozen while decoder/routers/detection heads train.</td>
+<td>Val: 1 hard candidate gives gIoU/cIoU 45.4/55.1 → 2 soft candidates at 1024 give 46.6/56.4; 3 soft candidates decline to 35.7/46.1. Additional fine-tuning gives 49.2/60.3. Ordinary referring is 50.4/70.8; GT-box MedSAM 67.1/81.0 uses privileged input.</td>
+<td>Compare SIRA fixed QUERY semantic anchors, AnchorSeg multiple queries and MediRound historical entities by token role as well as capacity.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2505.11872v4">PRS-Med</a> · 2505.11872v4</td>
+<td>GT-mask-derived spatial QA → MLLM-hidden/pixel fusion → mask plus location text. LLaVA-Med-7B LoRA r16/α16, fully unfrozen TinySAM encoder and a new prompt mask decoder.</td>
+<td>Modality Dice scores are .817/.803/.968/.973/.843/.901. Lung-CT location accuracy 76.67 is below Huatuo 88.17 despite higher ROUGE. Fully trained TinySAM mean Dice .884 is slightly below fully trained SAM-Med .891; no pretraining gives .674.</td>
+<td>Provides a baseline for SPIRE multigranularity/feedback and MediRound entity references. Separate geometric location QA, intent localization and pathological inference.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.pdf">FCLM</a> · CVPR2026-Hugging</td>
+<td>Input-region position token ⇄ output SEG; shared pixel-decoder supervision. Qwen2.5-VL-3B/7B plus SAM pixel encoder/decoder and a hybrid region extractor.</td>
+<td>3B DL-RES baseline 61.4 gIoU/76.2 cIoU → cosine 66.1/80.3; KL gives 65.6/79.3 and MSE 64.7/77.9. 7B ReasonSeg is 64.1/62.5 and MUSE test 51.5/57.4. Stage-2 dual loss gives 63.4 gIoU versus latent-only 65.8.</td>
+<td>Compare LENS-Keypoints frozen-feature heads and SCoSeg semantic/geometric branches by alignment location, trainable scope and independent capability retention.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.10703v1">WalkGPT</a> · 2603.10703v1</td>
+<td>Shared pixel features → 36 visual tokens; calibrated SEG decoding plus textual distance. Shared SAM-ViTH with LISA/PixelLM-derived 7B/13B initialization and MLLM LoRA; approximately 14.1B total system parameters.</td>
+<td>13B PAVE: 20.16 mIoU/32.71 Recall/48.95 DepthAcc; 7B: 19.95/31.55/41.97. Removing distance gives 20.01 mIoU but DepthAcc 38.77. SwinUNETR reaches 20.60 mIoU versus WalkGPT 20.16, with lower recall 30.65.</td>
+<td>Compare medical centroid text and AG-VAS anomaly anchors by the geometric proxy: centroid, minimum distance and regional mask define different language–geometry consistency targets.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.01305v2">AG-VAS</a> · 2603.01305v2</td>
+<td>NOR/ANO/SEG multi-anchor decoding → absolute/relative mask fusion. LLaVA-OneVision-7B, SigLIP384, frozen SAM-ViT-H pixel encoder and SPAM/AGMD.</td>
+<td>MVTec AP 51.0/F1max 52.7/IoUnor 87.7/IoUano 44.8; removing NOR/ANO gives IoUnor 52.1. Direct prediction gives 44.8, prior description 43.6 and external normal-appearance priors 45.1; SAM-FT anomaly IoU is 32.3.</td>
+<td>Compare R2-Seg using rejection units, true-positive losses and available priors. Normal-image rejection and anomaly detection require separate endpoints.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2612.04416v1">Objev</a> · 2612.04416v1</td>
+<td>External mask/track candidates become hybrid instance tokens plus coordinates for parallel decisions. Qwen3.5-.8B/4B/9B, rank-64 LoRA, an object adapter and a new 256-code readout; fixed image encoder; external SAM2.1/CoDETR candidates.</td>
+<td>4B gives ReasonSeg Test 62.7g and ObjevBench Test 64.6 exact/40.1 group. A matched-recipe RAS-style selector nearly ties on gRefCOCO; comparisons with published RAS also change training/backbone. Counterfactual absence training changes TestA Nacc +8.1 and Tacc −1.0.</td>
+<td>For RAS/NOVO selection and FCLM direct decoding, first match candidate recall, selection/rejection rules and data provenance, then interpret mask-IoU gains.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2611.15844v1">OVB</a> · 2611.15844v1</td>
+<td>Image generation produces RGB masks, followed by color readout and optional external rewriting/legend ensembles. FLUX.2-Klein-Base4B/9B plus deterministic mask readout; ReasonSeg adds Gemma4-31B and instance tasks add a Qwen3VL presence gate.</td>
+<td>4B ZS raw 41.2g→Gemma rewriting 67.9; nonZS raw 51.2→74.6. 9B Cityscapes single-pass 65.4→20-pass 73.9; oracle relabeling 85.9→85.6. 9B nonZS ImgEdit UGE changes 4.03→3.68 and GenAI VQAScore −.027.</td>
+<td>OVB, UFO and HiMTok replace the SEG-to-SAM projection through different output representations. Compare readout, training and explicit computation budgets.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2506.02356v3">InterRVOS</a> · 2506.02356v3</td>
+<td>Dual-role SEG hidden states → two SAM2 prompts and masks. Implemented with InternVL2.5-1B/4B plus SAM2. The general method describes a LLaVA-style interface, while the actual backbones are InternVL rather than LLaVA-7B.</td>
+<td>1B conventional RVOS J&amp;F: baseline 57.0, AML 58.5, dual roles 59.6 and joint 62.0. For 4B, actor/target/conventional scores are 74.5/68.3/64.5. Top 4 heads give 62.0 versus top 5 at 60.6.</td>
+<td>Distinguish MUSE multiple masks and PSG predicate states. Role direction, instance identity and temporally valid intervals define separate evaluation conditions.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Polamreddy_CG-Reasoner_Centroid-Guided_Positional_Reasoning_Segmentation_for_Medical_Imaging_with_a_CVPR_2026_paper.pdf">CG-Reasoner</a> · CVPR2026-CG-Reasoner</td>
+<td>Text → learned centroid proxy; semantic-conditioned FiLM → mask. LLaVA-Med with LoRA 16, enhanced ConvNeXt-Tiny and FiLM decoder; the final mask decoder is independent of SAM.</td>
+<td>Lung X-ray mDice/mIoU .977/.958. Polyp .716/.636 is below PRS .843/.791, and breast .765/.669 below PRS .817/.729. T2C changes breast PRScore .721 → .755 and skin .719 → .730.</td>
+<td>Compare PRS-Med GT-location QA and SPIRE runtime feature feedback. Centroid supervision and feedback loops have different information flow; text–centroid consistency leaves boundary accuracy separate.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2602.13195v1">ConverSeg</a> · 2602.13195v1</td>
+<td>All-hidden-state sparse prompts plus EOS dense prompt → SAM2. Conversational semantics condition one decoding pass without explicit long-chain readout. Qwen2.5-VL-3B/7B with SAM2 Hiera-L; MLLM LoRA r16/alpha32, frozen SAM image encoder and trainable prompt/mask decoders.</td>
+<td>For 3B, human expressions improve 56.5 → 67.4 while Ref average changes 75.1 → 74.5. Sparse prompts give 67.3 and adding dense prompts 67.4, a 0.1 gain. For 7B, human expressions reach 67.9, but affordance 63.5 is below 3B 64.4. ReasonSeg test gIoU is 52.2/57.0.</td>
+<td>Unlike InstructSAM parallel instance queries, ConverSeg improves intent-to-prompt mapping; independent multi-instance detection completeness requires separate evaluation.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.26102v2">InstructSAM</a> · 2605.26102v2</td>
+<td>Parallel instance queries and auxiliary phrases drive SAM3 instance decoding. Parallel query prediction and complete-system invocation counts are different scopes. Qwen 3-VL-2B plus SAM3; SAM3 vision stays fixed while MLLM vision/projection train. Phrase generation remains autoregressive before parallel queries.</td>
+<td>Inst2Seg overall 31.5 AP/60.4 gIoU, single-target 52.6/66.8, multitarget 22.2/44.0. Agent overall 29.7/58.8, but multi AP 24.4 and no-target g 81.3 exceed 22.2/74.3. ReasonSeg Val 62.5g/65c, Test 61.1g/61c.</td>
+<td>InstanceBench TCES evaluates same-target identity across logic. Match it with instance AP for full sets, and retain union IoU as a separate coverage metric.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.19039v1">TerraScope</a> · 2603.19039v1</td>
+<td>SEG → mask-selected visual tokens → KV evidence feedback. The 128-visual-token cap applies per step, with total context and system compute counted separately. InternVL3 plus SAM2, approximately 8.3B total including approximately 0.228B SAM parameters; segmentation interaction and dual-modality fusion share a remote-sensing model.</td>
+<td>TextCoT + Seg achieves 60.6 overall, + Box 62.8, and the full system 68.9; InternVL3 trained on the same TerraCoT achieves 54.9. Mask IoU for correct/incorrect answers is .628/.443 with correlation r=.607. Concatenation CA 74.5/BRD 81.2 is slightly above the selected 74.3/80.7.</td>
+<td>Like SegAnswer region-patch feedback, this interleaves visual evidence. Compare GT-feedback training, supervision stages and complete call costs.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Ren_Training-Free_Open-Vocabulary_Camouflaged_Object_Segmentation_via_Fine-Grained_Object_Binding_and_CVPR_2026_paper.pdf">OVCOS-Binding</a> · CVPR2026-OVCamo</td>
+<td>Offline text descriptions → CLIP ranks/prototypes → points/boxes → frozen SAM, a distinct interface from native mask tokens. Frozen LLaVA1.5-7B, CLIP ViT-L/14 and SAM ViT-H; the training-free pipeline retains pretrained models and offline descriptions.</td>
+<td>cIoU .371 exceeds ResCLIP .144 but is below supervised SuCLIP .540. Removing LLaVA gives .333, boxes .346 and points .321.</td>
+<td>Compare GRTO open-vocabulary/camouflage tasks using supervision/tool conditions: this uses frozen components with hand-designed prompts, while GRTO optimizes policies/tools with labels.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.23906v2">GenMask</a> · 2603.23906v2</td>
+<td>MLLM conditioning → continuous DiT latent → frozen VAE raster. Count generator steps separately from query-reasoning calls. Alongside the approximately 1.3B trainable DiT are a frozen 7B vision-language conditioner and a VAE. Removing external SAM retains a pixel readout and the costs of these components.</td>
+<td>ReasonSeg val is 51.1 gIoU/50.9 cIoU and test 52.3/45.8. RefCOCOg val/test is 77.2/78.2 mIoU and 75.6/76.5 oIoU. The a=.05/.1/.5 ablation gives 77.7/73.7/57.5; removing the latent shortcut gives 72.4. Mixed generation gives 77.7 versus 76.7.</td>
+<td>Compare with OVB RGB-color readout and LLMSeg spline rasterization, checking structural error sources, external query rewriting and separately retained generation capability.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.29409v1">LLMSeg</a> · 2610.29409v1</td>
+<td>Textual spline coordinates feed a deterministic rasterizer. Curve capacity, detection boxes and call budgets constrain boundary precision. Main experiments use fixed Gemini-3.7-Flash. Two initial calls plus at most 8 rounds give about 18 calls, with at most 200 instances and 6 focus boxes per instance. Main tables disable topology; backend studies use T12 with topology enabled.</td>
+<td>Full ReasonSeg Val g/c is 69.6/71.5 and Test 68.3/65.8. Without refinement these are 64.9/64.6 and 62.7/58.2. Cityscapes 53.3m trails matched SAM3 63.7; LVIS cgF1 is higher while mask AP 47.2 trails 62.2.</td>
+<td>Compare GenMask's continuous-VAE readout with parameterized curves, and match InstructSAM instance recall, holes and complete call counts.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2606.09303v1">Rea2Seg</a> · 2606.09303v1</td>
+<td>Attention/graph candidates pass to 8B group evaluation and deployed Top1 ranking; oracle best-of 3 has a different selection rule. A generator plus an extra 8B evaluator. LLaVA has a two-layer MLP; Qwen uses attention from the first of 64 LENS query tokens. The fixed SAM is one part of a trained system.</td>
+<td>Qwen Top1 SGDR 56.6g/48.2c versus best-of-Top3 64.5/55.2. ReasonSeg Test Top1 62.1g/62.3c versus best-of-Top3 66.6/65.5. Best-of-Top3 uses GT selection and represents a candidate ceiling.</td>
+<td>Match Objev candidate recall, same-box distinguishability and multimodel costs. MV-GEL ranks views rather than masks; oracle ceilings remain diagnostic.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.01354v2">PixVL</a> · 2608.01354v2</td>
+<td>Masks and discriminative descriptions form a bidirectional cycle, with mask-token loss and post-normalization quality weights. SAM-Tok-4B initialization already includes mask/track supervision and about 20K choose-one cold-start examples. Qwen3-VL-4B uses LoRA r128/α256.</td>
+<td>GS 56.1→64.8; referring Val cIoU 82.2/77.2/78.3→82.7/77.9/78.7. Removing the chooser gives 61.7/57.8/58.0. Training with all 12 descriptions takes about 12× time, gives GS 64.5 versus 64.8 and Ref 82.9 versus 82.7, with equal DLC.</td>
+<td>GRTO differentiates through tools. Match mask supervision, total rollouts and independent VQA retention when comparing mechanisms; cycle agreement and factual reasoning have separate evaluations.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.09818v1">MedPixel</a> · 2608.09818v1</td>
+<td>SEG pixel output and REF spatial prompts; offline Dice preferences affect fixed mask heads through shared hidden states. Language/visual LoRA r128/α256 and SAM2. Stage 1 can train SAM image/prompt/mask components; stage 2 updates LoRA, merger, tokens and related interfaces.</td>
+<td>7B T1 Dice 85/NSD 61.7; T2 Dice 66.7/TGA 70.8/MET 51.3. SFT→PLPO 3B T2 Dice 58.2→62.7 while MET 50.5→50.2. External micro/macro Dice 41.1/47.4. U-MRG 37.91 versus MedReasoner 37.78 uses different decoder conditions.</td>
+<td>R2-Seg rejection costs and CG centroid proxies supply complementary controls. Test real negatives, lesion sensitivity, patient splits and independent explanation evidence alongside Dice.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2512.10554v2">GETok</a> · 2512.10554v2</td>
+<td>2D grid plus discrete offset/delete → SAM spatial prompts; training labels use candidate-oracle information, inference uses no GT. Qwen2.5-VL-7B plus offline/inference SAM. The autoregressive architecture is retained alongside a segmenter; vocabulary expansion differs from a mask-token codec.</td>
+<td>ReasonSeg SFT val/test gIoU is 59.2/55.8; R1 is 65.9/64.2. Ref testA 80.8/77.4 and Refg test 75.2 retain main-table conventions. A 32-grid mask uses 8.7 tokens, increasing to 9.2 with offsets while RES changes 67.2 → 68.2. Additional offset think changes gIoU by only 0.1.</td>
+<td>Compare AnchorSeg/LENS multi-query representations and PixVL codecs using separate vocabulary-length, visual-token and complete-response budgets. Local corrections can work with short textual reasoning.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.07141v1">Qwen3-VL-Seg</a> · 2605.07141v1</td>
+<td>Predicted-box geometry and semantic queries drive a 17M native decoder, soft region gates and two-pass feedback. Qwen 3-VL-4B plus 17M added decoder parameters. The 0.4% figure concerns decoder/MLLM size; native masks retain dedicated pixel decoding and a shallow-image branch.</td>
+<td>RefCOCO-Val 82.3c; Refg-Test 78.1c trails MLLMSeg 78.4. ORS-ID multi c 93.2 trails SAM3 94.6;risk-OOD cIoU is 8.64. Original Qwen→stage 2:MMStar 69.8→67.7, AI2D84.1→79.7, MMMU-Pro 53.2→51.3.</td>
+<td>GenMask/LLMSeg have different native representations. Match InstructSAM instance rules, PAYN positional retention, missing-instance handling and complete update scope.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.10635v3">MedUP</a> · 2608.10635v3</td>
+<td>Variable-length residual mask codes interleave with text/multiple regions, sharing a decodable representation for inputs and outputs. Qwen3-VL-4B plus MedSAM2-style image-mask tokenizer. The downstream codec is fixed and image-conditioned. Region-code counts exclude delimiters and explanatory text.</td>
+<td>Adaptive Dice 63.36 versus fixed 8-code 64.01, QA 64.75 and 3.32 mean codes. Evidence-QA answer accuracy 70.89% accompanies Joint.5 of 7.55%. In 383 physician-freehand cases, answers are 81.20% correct while Joint is 7.05. External macro 41.54 includes US 4.67 versus MedPLIB 33.94.</td>
+<td>MedPixel fixed SEG/SAM and MedREAL one-way reasoning pooling use different interfaces. Match reconstruction fidelity, complete outputs and independently assessed medical joint success when comparing region-code efficiency.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.26856v1">MedREAL</a> · 2608.26856v1</td>
+<td>SEG-anchor pooling of preceding language states plus global vision conditions SAM; added Box Guidance has incompletely specified input provenance and connections. Default Qwen3-VL-2B-Instruct plus SAM, with 4B tests; two 48 GB A 6000 GPUs and AdamW lr 2e-4. SAM variant/update scope, epochs, batches and complete runtime budgets are unspecified.</td>
+<td>2B overall 68.49g/70.47c versus LISA 55.70/56.05; GT-category-prompted MedSAM3 gives 70.99/78.28 under different access. 4B raises g to 75.96 while c decreases to 70.26. SARP+R2V without Box gives 36.24g versus full 68.49.</td>
+<td>MedUP uses four-checkpoint factorial controls. Interpret Box/SARP/R2V interactions separately, and test joint correct answers with independently valid evidence alongside text overlap.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.26142v1">PAYN</a> · 2608.26142v1</td>
+<td>Retained visual tokens keep spatial positions before native RES execution; input compression is separate from think/mask-code compression. Text4Seg/LLaVA1.5-7B, InstructSeg/Mipha-3B and DeepSeekVL-7B tests; each backbone retains its text/embedding-mask output and pixel decoder.</td>
+<td>Text4Seg mean 74.9→192-token 66.4, retaining 88.6% quality. InstructSeg 81.9→145-token 77.7 or 72-token 71.7. At 192 tokens, removing position IDs changes 66.4→10.2; checkerboard 66.4 exceeds random 60.8.</td>
+<td>VisHarness visual history, MedUP region codes and LIRSeg latents compress different input/output/reasoning units. Compare complete wall time and quality loss.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2608.22885v1">DRAgent</a> · 2608.22885v1</td>
+<td>Detection candidates pass through SoM prescreening and per-instance decisions before SAM boundary decoding. Qwen3-VL-8B-Instruct at 4 bit, Grounding DINO and SAM. Visual/language LoRA r/α16 and sequence 2048; SAM variant and complete detection budget are unspecified.</td>
+<td>Refg Val/Test cIoU 76.78/77.54. One-stage mean 66.84→two-stage 75.42→filtered SFT 77.16. No-CoT SFT 72.51/raw CoT 74.59 trail SFT-free 75.42. K=3 Test 77.83 exceeds selected K=4 Test 77.54.</td>
+<td>Match candidate recall, representations and extra-model budgets for Objev single-prefill and Rea2Seg mask-ranking comparisons.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.01108v1">GroundedSurg</a> · 2603.01108v1</td>
+<td>Language query → VLM boxes/points → frozen SAM mask; evaluate grounding and pixel readout in stages. General, medical and reasoning VLMs plus frozen SAM backends; all are evaluated zero-shot without benchmark-task fine-tuning. The body title uses Localization while the arXiv title uses Segmentation; preserve that distinction.</td>
+<td>Qwen2.5-VL-7B main-table mask IoU/Dice is .20/.20. VisionReasoner-7B is .26/.33, with BBox IoU .34. Switching SAM2 → SAM3 lowers Qwen .22/.26 → .20/.20 but raises VisionReasoner .17/.19 → .26/.33.</td>
+<td>Complement MedREAL diagnostic QA and MedUP joint evidence success by first matching available spatial prompts, mask backends and clinical task units.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.34235v1">SegBanana</a> · 2609.34235v1</td>
+<td>Fixed UMM RGB-mask generation/editing feeds model comparisons and retained state; labels can combine different candidates. Fixed image generator and multimodal controller/critic; DINOv3 ViT-L/16 and MMR λ=.8. Task-posttraining and labeled support/pretraining are distinct information sources.</td>
+<td>Mean Dice 77.45 versus raw generation 57.69; removing retrieval gives 72.52, independent critic 72.33 and compact state 72.72. ACDC 61.68 trails BiomedParse 89.03. Without retrieval, TNBC 76.26/RAVIR 81.22 exceed full 74.75/80.93.</td>
+<td>OVB/GenMask native generation and VASA deterministic set editing have different interfaces. Like Rea2Seg, this system separates candidate ceilings from deployed choice.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls-for-interface-effects">Controls for interface effects</h2>
+<p>SCoSeg compares unified/separate interfaces under the same Qwen3-VL/SAM3, data and two-stage recipe: gIoU 64.3 → 66.0 supports that configuration. Interface capacity also changes 741.7M → 318.5M, an active factor. Semantic-substitution/box-shift diagnostics separate identity, localization and boundaries. Spatially disjoint examples' weak response to semantic substitution has that sample scope.</p>
+<p>LISA/GLaMM connect SEG states to pixels. PSALM/InstructSeg generate proposals for conditional classification. SAM4MLLM outputs spatial prompts. UFO retrieves visual features with continuous mask vectors; HiMTok learns discrete mask codebooks. Match output representations and readout procedures when comparing token interfaces.</p>
+<h2 id="compact-interfaces-and-complete-systems">Compact interfaces and complete systems</h2>
+<p>UFO removes a dedicated pixel decoder while retaining focal/Dice supervision; more mask tokens improve detail and lower FPS. HiMTok defaults to a detokenizer without SAM, with optional SAM training separate. SAM4MLLM text CE concerns MLLM-interface training, alongside COCO SAM-decoder adaptation. SCoSeg's 0.38% counts MLLM LoRA; Stage 2 trains approximately 360M parameters overall.</p>
+<h2 id="shared-perception-and-retained-capabilities">Shared perception and retained capabilities</h2>
+<p>OMG-Seg unifies image/video/visual-prompt query-mask classification without an implicit-language reasoner. As OMG-LLaVA's perception backbone, it supports a frozen pixel decoder and less duplicate visual encoding. OMG-LLaVA Table 5 cIoU improves simple frozen interface 58.7 → perception prior 72.5 → object inputs 74.4. Table 6 mixed segmentation training changes MMBench 67.5 → 47.9 and POPE 89.7 → 80.0, separating perception retention from general image/language behavior.</p>
+<p>OMG-Seg shared data/models reduce duplicated parameters, while ADE PQ changes 41.2 → 28.2 and VIPSeg VPQ 42.3 → 46.9. Table 5 separate/shared decoders have opposite task-specific effects on COCO/video. Retain task, freezing, data mixtures and epochs. The 1326M specialist total versus 221M shared model sums several systems; it has a different denominator from a 6× reduction of one single-task model.</p>
+<h2 id="metric-reversals-and-capability-retention">Metric reversals and capability retention</h2>
+<p>SCoSeg GSEval gIoU 68.4 exceeds LENS 67.0, while cIoU 75.2 is below 78.3. Target sizes/aggregation weights affect ranking. HiMTok task fine-tuning lowers some MME subtests; UFO MMBench changes 84.6 → 84.2. Retain these regressions. Smaller language modules, shorter mask strings and isolated 0.17 ms retrieval each cover only part of system efficiency.</p>
+<h2 id="single-tokens-parallel-patches-and-query-capacity">Single tokens, parallel patches and query capacity</h2>
+<p>SELF1E multiplies one SEG by restored visual features; RFR/RFA retain high-resolution processing and added modules. STAMP completes autoregressive dialogue before parallel patch classification. For 2B, without/with SAM gives mean cIoU 75.3/79.1 and 0.9/1.3 s. Count preceding text generation/postprocessing outside the mask forward. SELF1E custom attention limits multi-turn autoregression, with TextVQA 78.9 → 72.3; STAMP mixed training changes MMMU 38.3 → 37.8.</p>
+<p>AnchorSeg total query N=4/8/16/32 gives val gIoU 64.8/68.3/64.1/67.4. LENS 1/64/128 queries gives 85.9/87.9/87.2 during RefCOCO testA alignment, a different stage from final RL 82.7. Match backbones, SAM versions, training data and where queries read context.</p>
+<h2 id="branching-locations-and-controlled-variables">Branching locations and controlled variables</h2>
+<p>SCoSeg separates semantic/spatial prompting. DGSeg fuses masks after independent SAM3 branches; soft-gate targets broadcast full-image-branch IoU, with pixelwise correctness outside that labeling rule. DGSeg 3B MoE test 60.6 exceeds dynamic gating 60.0; keep 7B main results separate from 3B ablations. Pipeline FPS 0.280 → 0.275 records a small added fusion cost within expensive base inference. AnchorSeg formal ACL abstract and v3 retain separate version/model settings.</p>
+<h2 id="native-masks-geometric-prompts-and-region-readout">Native masks, geometric prompts and region readout</h2>
+<p>Text4Seg++ uses 126 semantic-brick tokens for binary runs inside boxes. At 64², it averages 150.4 tokens versus 283.0 without bricks and image-level descriptions 767.6. This differs from HiMTok learned codebooks and UFO feature retrieval. Native 7B mean cIoU across 8 splits is 79.3 versus SAMRefiner 78.9; RefCOCOg test changes 80.4 → 78.9. Include vocabulary, resolution and training-data changes alongside optional refinement.</p>
+<p>RISE generates geometry but trains with CLIP crop semantics, using SAM2 only at inference. FFSeg trains two pixel-supervised fusion heads outside frozen hosts and adds global/zoom revisits with SAM2-Large. Each removes a different training cost while retaining different supervision. FFSeg learns heads separately per host.</p>
+<p>Outputs can remain consistently wrong across paraphrases, making consistency and correctness separate endpoints.</p>
+<h2 id="spatial-expression-and-reasoning-depth">Spatial expression and reasoning depth</h2>
+<p>FIRM predicts complete r×r binary subgrid patterns per compressed visual position: r=2 needs 16 codes, r=3 needs 512. Probability marginalization yields a structural field. Default r2 LaSeRS g/c is 70.5/80.5 versus no PACR 59.1/73.7, showing a substantive continuous-renderer contribution. Fixed query counts for r1/r2/r3 coexist with different codebooks, granularities and memory; same-A800 times are 1.42/1.43/1.46 s.</p>
+<p>GeoScope addresses grouping: a correct foreground union can merge two instances into the wrong group. A planner defines indexed targets/groups; causal mask-token readout lets later targets access earlier context. Same-backbone/data Membership Pair improves 6.25 → 40.63. Compare that cross-target conditioning with FIRM's blocked cross-target attention inside the mask pass. GeoScope's two readouts receive identical inputs for one target; grouping/deduplication gains have a multi-target scope.</p>
+<h2 id="observable-concepts-attention-and-causal-explanations">Observable concepts, attention and causal explanations</h2>
+<p>SegCompass maps sparse SAE features into multislot heatmaps for inspectable intermediates. Top-K coverage, MSE and OLS associations with Dice leave unique concept semantics/CoT faithfulness open. Training also uses heatmap BCE, mask Dice and confidence BCE. The 13B RL-only 40.1 cIoU, supervised-only 59.3 and joint 66.5 show pixel supervision's role.</p>
+<p>GeoReason supervises prompt-/answer-side SEG and unions them at test time. Same-backbone EarthReason test changes 75.32/70.45 → 78.61/80.60 with latency 774.1 → 1223.6 ms. Prefix truncation replays already generated GeoReason trajectories, changing content as well as length. SegEarth-R2 foreground/background attention squared differences require separation while permitting either direction. Inspectability, supervised spatial anchors and reasoning correctness use different evidence.</p>
+<p>PixDLM injects high-resolution SAM structure into CLIP semantics and uses a 3-layer decoder for DRSeg, distinct from recovering a pre-merge MLLM grid. Its 1+sigmoid multiplies by 1–2, an enhancement range. Match datasets, dual backbones, decoder layers and CoT annotations when isolating components.</p>
+<h2 id="measure-capability-changes-against-the-backbone">Measure capability changes against the backbone</h2>
+<p>FIRM LHRS-Bench changes 74.54 → 68.25, a 6.29-point decline, while exceeding same-Qwen3-4B Text4Seg at 61.51. Better masks, smaller regressions and complete general-capability retention require separate conclusions.</p>
+<h2 id="locate-the-destination-of-feedback">Locate the destination of feedback</h2>
+<p>FlowSeg updates conditions/queries inside the mask decoder. SPIRE converts U-Net intermediate features into 64 tokens for the MLLM, then returns information to intermediate mask layers. SIRA uses one QUERY to modulate pixel features/SEG prompts, without a post-mask diagnostic loop. Compare traversed nodes, updated modules and deployment rounds.</p>
+<p>SPIRE Table 6 shuffles feedback while preserving 2D positional embeddings: Dice .924 → .923 and accuracy .704 → .595. No-feedback .922/.527 versus full .924/.704 further separates mask and location-answer bottlenecks. Polyp Dice .802 remains below BiomedParse .824, and breast answers .566 below LISA-7B .655. PRScore uses reimplemented Text2Centroid/LLM semantic scoring with its own model/tool assumptions.</p>
+<p>FlowSeg's parameter-matched visual-attention control 85.1/78.5/84.3 is below semantic conditioning 85.8/80.2/86.5. Both candidate oracles are near 91%, suggesting selection ceilings while leaving candidate distributions distinct. On the failure subset, mean IoU 4.6 → 49.2 is a 44.6-percentage-point gain. A success-recovery fraction requires a threshold and case counts.</p>
+<h2 id="dynamic-labels-set-concepts-and-bounded-heads">Dynamic labels, set concepts and bounded heads</h2>
+<p>STAMPlus first emits cls/label/optional-bbox lists. A 200-class head binds IDs to sample semantics; examples above 199 targets are excluded/truncated. This differs from SetCon global/subconcept mask sets with Hungarian labels and GeoScope group indices.</p>
+<p>SetCon MUSE test with matched components changes 43.6 gIoU/F1 59.2 → set-level 51.4/67.8 → concepts 53.2/69.3. Label diversification alone gives 50.3 → 50.0. STAMPlus jointly increases resolution/mask positions 1024–1280 → 2560–3200 and RRSIS gIoU 58.1 → 63.6. MUSE mean across 4 columns is 63.5 versus Text4Seg++ 63.8. Extension 2608.02791v1 continues 2512.00395v1; both share one STAMP entry.</p>
+<h2 id="optimized-attention-and-explanatory-evidence">Optimized attention and explanatory evidence</h2>
+<p>SteerSeg trains 64 soft prompts with GT-mask BCE/Dice so frozen-MLLM response attention becomes a spatial intermediate. DA-CoT gates CoT with SOS-attention entropy, calibrating layers/thresholds through unlabeled proxies. Both provide diagnostics; high correlations have a different scope from causal faithfulness.</p>
+<p>SteerSeg ReasonVOS gives no-soft/CoT 60.6 → CoT-only 63.6 → soft-only 64.1 → joint 65.9. DAVIS correlation .19 → .47 measures grounding. Frozen weights reduce one source of forgetting, while general before/after tasks test retained behavior. STAMPlus look-twice uses internal attention for a second pass. Same-protocol Qwen 68.5 versus STAMPlus 71.1 also changes segmentation training data.</p>
+<h2 id="distinguish-the-two-lens-studies">Distinguish the two LENS studies</h2>
+<p>LENS 2508.14153 appends 64 context queries after CoT/boxes with RL/pixel supervision. LENS-Keypoints 2510.16785, also named LENS originally, freezes the MLLM and trains an external middle-feature attention/keypoint head. Authors, mechanisms and formal sources differ. The latter's 668M trainable head exceeds its approximately 305M LoRA baseline; memory savings come from avoiding backpropagation through the full 7B graph.</p>
+<p>LENS-Keypoints one-A800 segmentation branch 182 ms versus LISA 1104 ms excludes complete agent routing/follow-up. Training 256k versus 800k also changes budget. MMBench 66.5 → 64.0 is a 2.5-point decline. On 1000 routing queries, LLaVA accuracy is 96.4% and false activation on non-segmentation requests 9.2%; Follow-up is outside that test. ReasonSeg 57.3 versus LISA 56.9 cIoU differs by .4, with bootstrap interval 52.5–62.7.</p>
+<h2 id="position-priors-and-their-supervision">Position priors and their supervision</h2>
+<p>CoPRS uses REF_POS for a supervised prior, with GT-prior BCE/mask Dice/focal and GRPO pixel-quality/format rewards. The 4.7M decoder count excludes the full 7B configuration at 8.93B. Offline feature precomputation adds training costs. CoT-judge/heatmap/mask-IoU correlations support diagnostics while leaving language-chain causality open.</p>
+<p>NOVO converts SEG–patch similarity into dense SAM masks/positive-and-negative points; visual-only describes the SAM interface within a language-conditioned system. HRSeg generates SAM 32²-point proposals, then selects with DINO global/local features and SEG. Both use IoP, whose denominator is candidate area. Small correct fragments can score highly; target-set completeness requires another measure.</p>
+<p>NOVO-13B refinement changes boundary IoU 36.5 → 40.6 but gIoU 65.3 → 65.2. HRSeg N=2 → N=4 raises val gIoU 57.4 → 59.3 with higher resolution/visual costs. LLaVA1.6 and ReasonSeg fine-tuning are additional variables. Alongside FlowSeg's near-91% candidate oracle, distinguish recall, selection, boundaries and user intent.</p>
+<h2 id="shared-medical-semantics-and-runtime-feedback">Shared medical semantics and runtime feedback</h2>
+<p>MediSee softly routes 2 hidden candidates through segmentation/detection heads. The 2-soft/1024 setting gives gIoU 46.6 versus 1-hard 45.4; 3-soft gives 35.7. SIRA's 64 QUERY tokens are global semantic anchors, a different capacity unit. MLMR-SD contributes 30% of MediSee main training, making later fine-tuning continued same-task exposure.</p>
+<p>PRS-Med derives location QA from GT-mask quadrants/center distances. Joint language/pixel losses share an MLLM, with runtime feature feedback different from SPIRE. PRS lung-CT ROUGE is higher while location accuracy 76.67 is below Huatuo 88.17. Separate mask/text scores leave same-example correspondence open. SPIRE-retrained PRS baselines and original PRS Table 1 retain different training conditions.</p>
+<h2 id="regional-alignment-and-capability-scope">Regional alignment and capability scope</h2>
+<p>FCLM reconstructs masks from input-region position tokens and uses them as latent targets for output SEG. Same-setting 3B DL-RES changes 61.4/76.2 → 66.1/80.3 g/c. Adding stage-2 self-reconstruction lowers gIoU to 63.4, consistent with unstable pseudo-targets. Independent general-VQA retention is outside its experiments.</p>
+<p>WalkGPT compresses shared SAM features into 36 visual tokens and generates masks/textual distances. Removing distance changes mIoU 20.16 → 20.01 but broad DepthAcc 48.95 → 38.77. AG-VAS likewise separates anchor roles: removing NOR/ANO lowers normal-empty rejection 87.7 → 52.1, and description-first anomaly IoU 43.6 is below direct 44.8. Evaluate geometry, rejection and text behavior separately.</p>
+<p>CG-Reasoner centroid proxies enter both spatial training and PRScore. Identical centroids can describe different contours/multiple lesions, motivating independent contour/location metrics. InterRVOS GT-mask attention supervision improves role masks; aligned attention still requires counterfactual explanation tests.</p>
+<h2 id="candidate-decisions-and-rgb-readout">Candidate decisions and RGB readout</h2>
+<p>Objev hybrid object tokens pool boxes, so masks sharing a box are indistinguishable through that representation. Candidate recall also bounds mask quality. ReasonSeg 62.7 gIoU follows SAM2 selection, while 114.8 ms prefill timing uses matched-CoDETR gRefCOCO decisions. A recipe-matched RAS-style selector nearly ties; data/backbones account for much of the comparison with released RAS.</p>
+<p>OVB generates RGB masks with color readout/external implicit-query rewriting. For 4B ZS, raw 41.2 gIoU → Gemma rewrite 67.9 changes external reasoning. Cityscapes 20-pass standard readout rises 65.4 → 73.9 while GT-oracle relabeling changes 85.9 → 85.6, suggesting color-binding gains. Basic editing ties coexist with 9B non-ZS UGE 4.03 → 3.68 and lower GenAI scores.</p>
+<h2 id="instance-sets-and-cross-expression-identity">Instance sets and cross-expression identity</h2>
+<p>InstructSAM parallel queries output instance sets. Inst2Seg overall is 31.5 AP/60.4 gIoU, with multi-instance AP 22.2 below same-2B Agent 24.4. Union masks can conceal misses, duplicates and merging, so report AP with union IoU. InstanceBench tests another axis: SAMTok mean IoU 67.14 versus All@.7 59.60, with X2SAM reversing rank at All@.9. Set completeness, boundaries and expression consistency are separate capabilities.</p>
+<p>ConverSeg sends all language states/EOS into sparse/dense prompts; adding dense changes 67.3 → 67.4. InstructSAM K=10 → 200 changes latency 1.1 → 2.1 s with slightly lower AP. Test marginal effects of extra prompt/query channels. Auxiliary phrases still require generation before parallel mask prediction.</p>
+<h2 id="oracle-ceilings-and-deployable-selection">Oracle ceilings and deployable selection</h2>
+<p>Rea2Seg uses at most 15 candidates and an InternVL3-8B IoU evaluator in groups of 5. SGDR Top1 gives 56.6 gIoU/48.2 cIoU. Top3 64.5/55.2 selects the GT-best among the top 3, diagnosing candidate potential. Compare Objev recall, MV-GEL GT views and best-of-3 as oracle tools with separate deployment settings. Attention hotspots supply candidates, with explanatory validity requiring separate evidence.</p>
+<h2 id="boundary-representations-after-removing-sam">Boundary representations after removing SAM</h2>
+<p>GenMask samples a VAE mask latent in one DiT step while retaining a frozen 7B conditioner. ReasonSeg first clarifies queries. LLMSeg rasterizes outer/hole splines, using 2 initial calls and at most 8 rounds with up to 2 calls each. Full ReasonSeg test 68.3/65.8 g/c versus no refinement 62.7/58.2 supports refinement under this backend; complete system size/cost remains separate.</p>
+<p>GenMask noise a=.05/.1/.5 gives 77.7/73.7/57.5 mIoU, showing training-distribution effects. Equations 6–7 define t=a*sqrt(u/(1-u)); full u in [0,1) can yield t&gt;1 while the body states t∈[0,1]. Truncation/implementation handling is unspecified. LLMSeg cannot recover targets outside the initial box, and stable stopping can retain a wrong target. Measure candidate recall, structural expressivity and boundaries separately.</p>
+<h2 id="intermediates-and-mathematical-definitions">Intermediates and mathematical definitions</h2>
+<p>TerraScope mask-selected visual tokens return through KV, using GT in training/predictions at test. Mask-IoU/answer correlation r=.607 leaves causality open. Equation 4 omits the Softmax axis: normalizing along the subsequently averaged text dimension produces a constant mean, making the axis consequential. OVCOS-Binding Equation 4 defines rank affinity 1−Σd²/[M(M²−1)], separate from standard Spearman ρ with coefficient 6.</p>
+<p>MedPixel freezes mask heads while preferences change upstream hidden states. PixVL restricts losses to mask-vocabulary tokens while shared parameters still update. Test language/segmentation retention independently of frozen modules or selected loss positions.</p>
+<h2 id="spatial-vocabulary-region-codes-and-visual-tokens">Spatial vocabulary, region codes and visual tokens</h2>
+<p>GETok grid/offset tokens prompt SAM; 9.2 counts mask strings, with complete responses/SAM costs separate. MedUP 3.32 counts image-conditioned residual-region codes, excluding delimiters/text. PAYN compresses visual inputs. MedUP uses 58.5% fewer codes than 8, with Dice 63.36 versus 64.01. PAYN cuts InstructSeg visual tokens 90% with approximately 1.44× complete-test acceleration.</p>
+<p>Qwen3-VL-Seg's 17M counts its added decoder; stage 2 fully tunes language weights. Predicted boxes condition queries/shallow pixel gates. MedUP instead puts region sequences in the autoregressive vocabulary. Control box priors, readout, visual-feature adaptation and data separately.</p>
+<h2 id="boundaries-target-discrimination-and-proposal-recall">Boundaries, target discrimination and proposal recall</h2>
+<p>DRAgent proposes with GroundingDINO, then asks an MLLM yes/no per candidate. Relative logits rank candidates, with calibration separate. K=4 also uses overlapping-candidate compensation; calls depend on the full procedure. Candidate recall and complete costs contextualize 77.16 cIoU. Two-stage without SFT gives 75.42, versus no-CoT SFT 72.51/raw-CoT 74.59; data filtering yields 77.16.</p>
+<p>GroundedSurg shows predictor/backend interactions: Qwen2.5 SAM2 → SAM3 mask IoU .22 → .20, while VisionReasoner .17 → .26. Control frontend/backend separately and retain box/mask metrics. Auxiliary spatial inputs in task formulas versus predicted inputs in experiments leave exposure conditions incompletely specified.</p>
+<h2 id="capability-recovery-after-specialization">Capability recovery after specialization</h2>
+<p>Qwen3-VL-Seg stage 2 mixes general/reasoning data for recovery, while MMStar 69.8 → 67.7, AI2D 84.1 → 79.7 and MMMU-Pro 53.2 → 51.3 remain below the backbone. Refg frozen-ViT cIoU 78.4 exceeds full tuning 78.2, with lower strict P@.9. Data, stage and endpoint differences clarify retention.</p>
+<p>MedREAL pools language states with a SEG anchor and concatenates global visual features. The main text incompletely specifies Box Guidance in ablations. Without boxes, SARP/R2V gives 36.24 gIoU versus full 68.49. For 4B, gIoU rises while cIoU slightly falls. Near-perfect BLEU/ROUGE measures synthetic-answer overlap, with clinical correctness/general retention requiring separate endpoints.</p>
+<h2 id="generated-mask-state-and-actual-quality">Generated-mask state and actual quality</h2>
+<p>SegBanana uses frozen UMMs for RGB label maps and a labelwise critic that can combine them. VASA applies deterministic Add/Remove/Replace. SegBanana best states follow model preferences; candidate oracles remain higher. Removing the critic merges evaluation into the controller; removing state switches to complete history. Interpret interfaces through actual substitutions, boundaries, candidate selection and failure controls.</p>
+<p>See <a href="paper-notes.html">paper analyses</a> for methods, training and table locations.</p>
+</main></body></html>
